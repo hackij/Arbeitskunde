@@ -309,6 +309,10 @@ details.more[open]>summary::before{transform:rotate(90deg)}
 .sg-side .sg{max-width:100%}
 .sg-pop-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
 @media (max-width:760px){.sg-pop-grid{grid-template-columns:1fr}}
+.draft-bar{background:rgba(255,241,214,.85)!important;border:1px solid rgba(176,106,0,.25)!important}
+.draft-note{font-size:.84rem;padding:8px 10px;border-radius:12px;background:rgba(255,241,214,.85);border:1px solid rgba(176,106,0,.2);margin:0}
+.sc-confirm{width:min(600px,calc(100% - 24px))}
+.sc-sum{margin:0;padding-left:1.1em;display:grid;gap:4px;font-size:.94rem}
 /* Ticker */
 .ticker{gap:12px}
 .tk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -566,7 +570,6 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
 .mopt input{margin-top:3px;accent-color:var(--uni)}
 .mopt>span{display:grid;gap:2px}
 .mopt.on{border-color:var(--uni);background:rgba(0,146,96,.07)}
-.mexpl{display:block;margin-top:6px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.85);line-height:1.45}
 .mopt.locked{opacity:.5;cursor:not-allowed}
 .budget{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:.88rem;padding:10px 12px;border-radius:14px;background:rgba(0,146,96,.07)}
 .budget-bar{height:8px;border-radius:999px;background:rgba(21,40,62,.08);overflow:hidden}
@@ -805,8 +808,8 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
 "topics": "Pubertät und Adoleszenz: Begriffe und Phasen (frühe, mittlere, späte, Post-Adoleszenz)\nEntwicklungsaufgaben nach Havighurst und Grob & Jaschinski\nPsychosoziale Entwicklung nach Erikson: Identität vs. Rollendiffusion, negative Identität\nIdentitätsstatus nach Marcia und berufliche Identität",
 "goals": "Die Studierenden unterscheiden Pubertät und Adoleszenz.\nSie ordnen die Auszubildenden der E10a Entwicklungsaufgaben und beruflichen Identitätsstatus zu.\nSie reflektieren, wie Lehrkräfte durch Zuschreibungen zu einer negativen Identität beitragen können.",
 "theory": "Entwicklungsaufgaben (Havighurst; Grob & Jaschinski 2003: intrapersonal, interpersonal, kulturell-gesellschaftlich)\nPsychosoziale Entwicklung (Erikson): Krise, psychosoziales Moratorium, negative Identität\nIdentitätsstatus-Modell (Marcia 1966): Exploration × Verpflichtung",
-"methods": "ca. 10 Min. Meldung und Klasse sichten · 25 Min. Input: Pubertät und Adoleszenz, Havighurst, Erikson in Kürze, Marcia · 40 Min. Teamsitzung: Fälle verstehen, gemeinsam über ein Maßnahmenpaket entscheiden und in die App eintragen · 10 Min. Reflexion: mein eigener beruflicher Identitätsstatus · 5 Min. Ausblick",
-"team": "Ihr seid das Klassenteam der E10a. Versteht Leon, Sarah, Max und Florian vor dem Hintergrund ihrer Entwicklungsaufgaben und ihres beruflichen Identitätsstatus nach Marcia. Entscheidet dann gemeinsam über ein Maßnahmenpaket von höchstens 6 Zeit-Token und begründet jede Maßnahme. Abwarten ist auch eine Entscheidung: Überlegt bei jedem Fall, was passiert, wenn diese Woche niemand handelt. Wer nur beobachten will, legt fest, was, wer und bis wann. Klärt auch, wie ihr als Lehrkraft auf den Spruch aus der letzten Reihe reagiert. Ihr dürft auch Maßnahmen beschließen, die darüber hinausgehen. Achtung: Die Hälfte der Klasse ist unauffällig.",
+"methods": "ca. 10 Min. Meldung und Klasse sichten · 30 Min. Input: Pubertät und Adoleszenz, Havighurst, Erikson, Marcia · 25 Min. Zuordnung der Patenfälle zu Identitätsstatus und begründete Maßnahmen · 20 Min. Reflexion: mein eigener beruflicher Identitätsstatus · 5 Min. Ausblick",
+"team": "Ordnet jedem eurer Patenfälle einen beruflichen Identitätsstatus nach Marcia zu und begründet es. Welche Entwicklungsaufgaben stehen an? Achtung: Die Hälfte der Klasse ist unauffällig. Und: Was ist seit den Herbstferien mit Lukas los? Beobachtet, statt zu diagnostizieren.",
 "prep": "",
 "lit": "Hoos, G.: Entwicklungspsychologie Jugendalter (Foliensatz Arbeitskunde).\nGrob, A. & Jaschinski, U. (2003). Erwachsen werden. Entwicklungspsychologie des Jugendalters. Beltz.\nErikson, E. H. (1973). Identität und Lebenszyklus. Suhrkamp.\nMarcia, J. E. (1966). Development and validation of ego-identity status. Journal of Personality and Social Psychology, 3(5), 551–558.\nLohaus, A. (Hrsg.): Entwicklungspsychologie des Jugendalters. Springer.",
 "cases": [
@@ -935,7 +938,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
 "goals": "Die Studierenden werten Daten aus der Partnerklasse aus und leiten Maßnahmen ab.\nSie begründen ressourcenorientierte Maßnahmen mit Motivationstheorien.",
 "theory": "PERMA-Modell (Seligman)\nCharakterstärken (VIA)\nSelbstbestimmungstheorie (Deci & Ryan)\nSelbstwirksamkeit (Bandura)",
 "methods": "Datenauswertung im Team · Input · Stärkenperspektive auf die Fälle",
-"team": "Ergänzt eure Förderpläne um die Stärkenperspektive: Welche Ressourcen haben die Auszubildenden der E10a (z. B. Yusuf, Florian, Sascha), und wie nutzt ihr sie? Stellt den Förderplan-Entwurf bis 19.01. in den Teamordner.",
+"team": "Ergänzt eure Förderpläne um die Stärkenperspektive: Welche Ressourcen haben eure Patenfälle (z. B. Yusuf, Florian, Sascha), und wie nutzt ihr sie? Stellt den Förderplan-Entwurf bis 19.01. in den Teamordner.",
 "prep": "",
 "lit": "Deci, E. L. & Ryan, R. M. (1993). Die Selbstbestimmungstheorie der Motivation und ihre Bedeutung für die Pädagogik. Zeitschrift für Pädagogik, 39(2), 223–238.",
 "cases": [
@@ -954,12 +957,12 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
 "lead": "Hoos, Hacker",
 "format": "Präsenz",
 "title": "Gesprächsführung: Das schwierige Telefonat",
-"topics": "Kurzinput: Grundhaltungen nach Rogers und das Kommunikationsquadrat\nNicos Ausbilder will die Ausbildung beenden: ein Telefonat vorbereiten und üben\nFörderplan-Steckbrief: je ein Fall aus der E10a in drei Minuten\nFragen zur Klausur",
+"topics": "Kurzinput: Grundhaltungen nach Rogers und das Kommunikationsquadrat\nNicos Ausbilder will die Ausbildung beenden: ein Telefonat vorbereiten und üben\nFörderplan-Steckbrief: je ein Patenfall in drei Minuten\nFragen zur Klausur",
 "goals": "Die Studierenden bereiten ein schwieriges Gespräch mit einem Ausbildungsbetrieb strukturiert vor und führen es.\nSie stellen einen Förderplan knapp und fachlich begründet vor.",
 "theory": "Personzentrierte Gesprächsführung (Rogers)\nKommunikationsquadrat (Schulz von Thun)",
 "methods": "ca. 15 Min. Input · 35 Min. Vorbereitung und Rollenspiel zu zweit, die dritte Person beobachtet (Wechsel) · 20 Min. Förderplan-Steckbriefe · 20 Min. Klausurfragen",
 "team": "Nicos Ausbilder ruft an und will die Ausbildung beenden. Legt fest: Was ist euer Gesprächsziel, welche Fakten habt ihr, welche Unterstützung bietet ihr an? Übt das Telefonat reihum (Lehrkraft, Ausbilder, Beobachtung).",
-"prep": "Förderplan-Steckbrief für eine Auszubildende oder einen Auszubildenden der E10a (eine Seite: Beobachtung, Erklärung, Maßnahme, Zuständigkeit, Überprüfung)",
+"prep": "Förderplan-Steckbrief für einen eigenen Patenfall (eine Seite: Beobachtung, Erklärung, Maßnahme, Zuständigkeit, Überprüfung)",
 "lit": "Schulz von Thun, F. (1981). Miteinander reden 1. Rowohlt.",
 "cases": [
 "nico"
@@ -1144,7 +1147,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
 "work": "Der Ausbilder beschreibt ihn als ruhig, zuverlässig und technisch interessiert.",
 "life": "Eltern haben sich im Sommer getrennt, lebt beim Vater. Kaum Freunde außerhalb der Schule.",
 "strengths": "Technisch interessiert (Smart Home, Programmieren), sorgfältig, freundlich.",
-"questions": "Woran erkennen wir eine depressive Entwicklung? Wie reagieren wir auf die Äußerung? Wie sprechen wir ihn an, ohne ihn bloßzustellen? Wer aus der Klasse weiß, was los ist?",
+"questions": "Woran erkennen wir eine depressive Entwicklung? Wie reagieren wir auf die Äußerung? Wie gehen wir gegen das Video vor, ohne ihn bloßzustellen?",
 "av": {
 "skin": 0,
 "hair": "hood",
@@ -1613,6 +1616,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     else if (ui.tab === "ideen") h += renderIdeas();
     h += '<footer class="foot"><span>' + esc(state.meta.course) + ' · ' + esc(state.meta.semester) + '</span><span class="mono">Version ' + esc(saved.rev) + '</span></footer></div>';
     if (ui.editing) h += renderDrawer();
+    else if (ui.seatConfirm && ui.seatDraft) h += renderSeatConfirm();
     else if (ui.soziShow) h += renderSozio();
     else if (ui.wahlShow) h += renderWahl();
     else if (ui.popup) h += renderPopup();
@@ -1808,10 +1812,10 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     function fact(l, v){ return '<div><dt>' + l + '</dt><dd>' + v + '</dd></div>'; }
     return '<div class="info-grid">'
       + '<section class="info-card info-wide"><p class="eyebrow">Wo wir im Schuljahr stehen</p><h3>' + esc(fmtDate(t, true)) + (wk ? ' · ' + wk + '. Schulwoche' : ' · vor Schuljahresbeginn') + '</h3>' + tl
-      + '<p class="small muted">Schuljahr 2026/27 in Bayern: Beginn am 15.09.2026' + (next ? ' · nächste unterrichtsfreie Zeit: ' + esc(next.label) + ' ab ' + esc(fmtDate(next.d)) : '') + '. Die Klasse lebt im selben Kalender wie ihr: Was in der E10a passiert, erfahrt ihr jeweils am Tag vor der Sitzung als Meldung.</p></section>'
+      + '<p class="small muted">Schuljahr 2026/27 in Bayern: Beginn am 15.09.2026' + (next ? ' · nächste unterrichtsfreie Zeit: ' + esc(next.label) + ' ab ' + esc(fmtDate(next.d)) : '') + '. Die Klasse lebt im selben Kalender wie ihr: Was in der E10a passiert, erfahrt ihr jeweils am Tag der Sitzung als Meldung.</p></section>'
       + renderTicker()
       + '<div class="ia-stack">'
-      + '<details class="info-card fold tint-mint" data-fold="aufgabe"' + foldOpen("aufgabe") + '><summary><span class="fold-head"><p class="eyebrow">Eure Aufgabe</p><h3>Ihr seid das Klassenteam der E10a</h3></span><span class="chev" aria-hidden="true"></span></summary><div class="fold-body"><p>Euer Ziel ist es, in der E10a ein lernförderliches und sozial tragfähiges Klassenklima zu schaffen. Dafür müsst ihr das Erleben und Handeln der einzelnen Auszubildenden vor dem Hintergrund entwicklungs-, arbeits- und berufspsychologischer Theorien verstehen: ihre Entwicklungsaufgaben, ihre Identität, ihre Belastungen und Ressourcen.</p><p>Erst wenn ihr die Klasse als soziales Gefüge mit Beziehungen, Rollen und Statuspositionen begreift, könnt ihr begründet und wirksam handeln. Ihr stimmt euch in Teamsitzungen ab, entscheidet gemeinsam und tragt eure Entscheidungen auch gemeinsam.</p><p>Leitend ist das Motto des Seminars: <i>Selbstverstehen ist die Voraussetzung für Fremdverstehen und Beziehungsfähigkeit.</i> Reflektiert deshalb stets auch eure eigene Rolle als Lehrkraft.</p>' + (teamList().length ? '<p class="small"><b>Klassenteam:</b> ' + esc(teamList().join(", ")) + '</p>' : '') + '</div></details>'
+      + '<details class="info-card fold tint-mint" data-fold="aufgabe"' + foldOpen("aufgabe") + '><summary><span class="fold-head"><p class="eyebrow">Eure Aufgabe</p><h3>Ihr seid das Lehrerklassenteam der E10a</h3></span><span class="chev" aria-hidden="true"></span></summary><div class="fold-body"><p>Ab heute schlüpft ihr in die Rolle der Lehrkräfte, die diese Klasse gemeinsam verantworten. Ihr beobachtet, deutet und handelt als Team, so wie es Klassenteams an beruflichen Schulen tun: Ihr teilt euch die Patenschaften für die Auszubildenden, stimmt euch in wöchentlichen Teamsitzungen ab und tragt eure Entscheidungen gemeinsam.</p>' + (teamList().length ? '<p class="small"><b>Klassenteam:</b> ' + esc(teamList().join(", ")) + '</p>' : '') + '</div></details>'
       + '<details class="info-card fold tint-lav" data-fold="ziel"' + foldOpen("ziel") + '><summary><span class="fold-head"><p class="eyebrow">Ziel des Lehrerklassenteams</p><h3>Eine lernförderliche Klassengemeinschaft gestalten</h3></span><span class="chev" aria-hidden="true"></span></summary><div class="fold-body"><p>Euer Ziel ist es, in der E10a ein lernförderliches und sozial tragfähiges Klassenklima zu schaffen. Dafür müsst ihr das Erleben und Handeln der einzelnen Auszubildenden vor dem Hintergrund entwicklungs-, arbeits- und berufspsychologischer Theorien verstehen: ihre Entwicklungsaufgaben, ihre Identität, ihre Belastungen und Ressourcen. Erst wenn ihr die Klasse als soziales Gefüge mit Beziehungen, Rollen und Statuspositionen begreift, könnt ihr begründet und wirksam handeln. Leitend ist das Motto des Seminars: Selbstverstehen ist die Voraussetzung für Fremdverstehen und Beziehungsfähigkeit. Reflektiert deshalb stets auch eure eigene Rolle als Lehrkraft.</p></div></details>'
       + '<details class="info-card fold tint-peach" data-fold="ablauf"' + foldOpen("ablauf") + '><summary><span class="fold-head"><p class="eyebrow">So arbeiten wir</p><h3>Beispielablauf einer Seminarsitzung</h3></span><span class="chev" aria-hidden="true"></span></summary><div class="fold-body"><ol class="steps">'
         + '<li><b>Meldungen lesen, Klasse sichten.</b> Was ist seit der letzten Sitzung passiert? Schülerakten, Sitzplan' + (socioOpen() ? ', soziometrischer Status' : '') + ' und Klassenklima zeigen den aktuellen Stand. <small class="muted">ca. 15 Min.</small></li>'
@@ -1819,7 +1823,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
         + '<li><b>Theorie anwenden &amp; Maßnahme ergreifen, online speichern.</b> Ihr deutet die Situation mit der Theorie, wählt begründet eine Maßnahme und speichert sie online. Erst dann gilt sie für alle. <small class="muted">ca. 30 Min.</small></li>'
         + '<li><b>Wirkung reflektieren.</b> Die Auszubildenden reagieren, das Klassenklima verändert sich. War die Maßnahme angemessen, und was folgt daraus? <small class="muted">ca. 15 Min.</small></li>'
       + '</ol></div></details>'
-      + '<details class="info-card fold tint-sky" data-fold="token"' + foldOpen("token") + '><summary><span class="fold-head"><p class="eyebrow">Zeit-Token</p><h3>Zeit ist eure knappste Ressource</h3></span><span class="chev" aria-hidden="true"></span></summary><div class="fold-body"><p>Lehrkräfte können nie alles tun, was nötig wäre. Deshalb kostet jede Maßnahme Zeit-Token: ein kurzer Anruf 1, ein Vier-Augen-Gespräch 2, ein Förderplan 3, ein Runder Tisch oder Klassenvertrag 4. Einzelne Schülerinnen und Schüler umzusetzen kostet nichts, eine ganz neue Sitzordnung (z. B. U-Form oder Gruppentische) 2. Jede Woche (vom Tag vor einer Sitzung bis zum Tag vor der nächsten) stehen euch nur wenige Token zur Verfügung; nicht genutzte verfallen. Manche Ereignisse bringen zusätzliche Zeit, etwa wenn die Schulleitung Förderstunden freigibt.</p>'
+      + '<details class="info-card fold tint-sky" data-fold="token"' + foldOpen("token") + '><summary><span class="fold-head"><p class="eyebrow">Zeit-Token</p><h3>Zeit ist eure knappste Ressource</h3></span><span class="chev" aria-hidden="true"></span></summary><div class="fold-body"><p>Lehrkräfte können nie alles tun, was nötig wäre. Deshalb kostet jede Maßnahme Zeit-Token: ein kurzer Anruf 1, ein Vier-Augen-Gespräch 2, ein Förderplan 3, ein Runder Tisch oder Klassenvertrag 4. Die Sitzordnung könnt ihr einmal pro Sitzung ändern: Plätze umsetzen kostet nichts, eine ganz neue Aufstellung der Tische (z. B. U-Form oder Gruppentische) 2. Jede Woche (vom Tag einer Sitzung bis zum Tag vor der nächsten) stehen euch nur wenige Token zur Verfügung; nicht genutzte verfallen. Manche Ereignisse bringen zusätzliche Zeit, etwa wenn die Schulleitung Förderstunden freigibt.</p>'
         + '<p class="tokline">' + (actionsOpen() ? '<span class="tokpill">⏱ ' + T.free + '<small>/' + T.total + '</small></span> diese Woche frei' : '<span class="tokpill">⏱ gesperrt</span> Am Tag von Sitzung 2' + (fs ? ' (' + esc(fmtDate(fs.date, true)) + ')' : '') + ' führt ihr die Klassensprecherwahl durch. Alle weiteren Maßnahmen, auch die Sitzordnung, stehen ab Sitzung 3 offen.') + '</p></div></details>'
       + '</div>'
       + '<section class="info-card ia-kern"><p class="eyebrow">Kerndaten der Klasse</p><dl class="kern">'
@@ -1932,7 +1936,8 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
       + '<div class="row2">' + f("m-semester","Semester",m.semester) + f("m-slot","Termin/Ort",m.slot) + '</div>'
       + '<div class="row2">' + f("m-foerderstunden","Förderstunden pro Woche (nach Freigabe)",m.foerderstunden || "4") + '<div class="field"><span style="font-weight:600;font-size:.88rem">Förderstunden</span><label class="checks" style="font-weight:400"><input type="checkbox" id="m-openEarly" data-metab="openEarly"' + (m.openEarly ? " checked" : "") + '> Maßnahmen und Sitzplan schon vor Sitzung 3 freigeben</label><label class="checks" style="font-weight:400"><input type="checkbox" id="m-foerderFrei" data-metab="foerderFrei"' + (m.foerderFrei ? " checked" : "") + '> Schon jetzt freigeben (sonst mit der Meldung der Schulleitung)</label></div></div>'
       + '<div class="field"><label for="m-wahlKandidaten">Klassensprecherwahl: Kandidaten und Stimmen</label><input id="m-wahlKandidaten" data-meta="wahlKandidaten" value="' + esc(m.wahlKandidaten || "max:6, yusuf:4, jonas:3, nico:2, sarah:1") + '"><span class="hint">Kürzel:Stimmen, durch Komma getrennt (zusammen 16). Die meisten Stimmen ergeben Klassensprecher/in, die zweitmeisten die Stellvertretung.</span></div>'
-      + '<div class="field"><label for="m-kritikSession">Einmalige Kritik an einer Maßnahme der Studierenden</label><select id="m-kritikSession" data-meta="kritikSession"><option value="aus"' + (m.kritikSession === "aus" ? " selected" : "") + '>Aus</option>' + state.sessions.slice(3, 13).map(function(x, i){ var v = x.id, sel = (m.kritikSession || "s11") === v; return '<option value="' + v + '"' + (sel ? " selected" : "") + '>Vor Sitzung ' + (i + 4) + ' (' + esc(fmtDate(x.date)) + ')</option>'; }).join("") + '</select><span class="hint">Am Tag vor der gewählten Sitzung kritisiert die Schulleitung, ein Betrieb, Eltern oder das Kollegium eine Maßnahme, die das Team zuvor ergriffen hat. Die App wählt die konfliktträchtigste Maßnahme aus, z. B. ein Elterngespräch über volljährige Auszubildende (Datenschutz), einen Anruf bei der Kammer, einen Verweis oder eine neue Sitzordnung ohne Absprache. Hat das Team nichts unternommen, fragt die Schulleitung kritisch nach.' + (function(){ var ku = kritikUpdate(); return ku ? ' <b>Aktuell würde erscheinen:</b> „' + esc(ku.title) + '“.' : ''; })() + '</span></div>'
+      + '<div class="field"><label for="m-suiFollow">Folgemeldung zu Lukas in Sitzung 8</label><select id="m-suiFollow" data-meta="suiFollow"><option value=""' + (m.suiFollow !== "aus" ? " selected" : "") + '>An: nur wenn niemand direkt nach Suizidgedanken gefragt hat</option><option value="aus"' + (m.suiFollow === "aus" ? " selected" : "") + '>Aus</option></select></div>'
+      + '<div class="field"><label for="m-kritikSession">Einmalige Kritik an einer Maßnahme der Studierenden</label><select id="m-kritikSession" data-meta="kritikSession"><option value="aus"' + (m.kritikSession === "aus" ? " selected" : "") + '>Aus</option>' + state.sessions.slice(3, 13).map(function(x, i){ var v = x.id, sel = (m.kritikSession || "s11") === v; return '<option value="' + v + '"' + (sel ? " selected" : "") + '>Vor Sitzung ' + (i + 4) + ' (' + esc(fmtDate(x.date)) + ')</option>'; }).join("") + '</select><span class="hint">Am Tag der gewählten Sitzung kritisiert die Schulleitung, ein Betrieb, Eltern oder das Kollegium eine Maßnahme, die das Team zuvor ergriffen hat. Die App wählt die konfliktträchtigste Maßnahme aus, z. B. ein Elterngespräch über volljährige Auszubildende (Datenschutz), einen Anruf bei der Kammer, einen Verweis oder eine neue Sitzordnung ohne Absprache. Hat das Team nichts unternommen, fragt die Schulleitung kritisch nach.' + (function(){ var ku = kritikUpdate(); return ku ? ' <b>Aktuell würde erscheinen:</b> „' + esc(ku.title) + '“.' : ''; })() + '</span></div>'
       + '<div class="row2">' + f("m-tokensPerSession","Zeit-Token pro Sitzung (Standard)",m.tokensPerSession || "6") + '<div class="field"><span style="font-weight:600;font-size:.88rem">Zusätzliche Zeit vergeben (gilt in der laufenden Woche)</span><div style="display:flex;gap:6px;flex-wrap:wrap"><input id="tb-n" inputmode="numeric" style="width:70px" placeholder="+2"><input id="tb-r" placeholder="Anlass, z. B. Studientag" style="flex:1;min-width:140px"><button class="btn sm" data-act="tokbonus">Vergeben</button></div>' + ((m.tokenBonus || []).length ? '<ul class="small" style="margin:6px 0 0;padding-left:1.1em">' + m.tokenBonus.map(function(b, i){ return '<li>' + esc(fmtDate(b.date)) + ': +' + esc(b.n) + ' ' + esc(b.reason || "") + ' <button class="linkbtn" data-act="tokbonusdel" data-i="' + i + '">entfernen</button></li>'; }).join("") + '</ul>' : '') + '</div></div>'
       + f("m-team","Klassenteam (Namen der Studierenden, mit Komma getrennt)",m.team || "")
       + '<div class="row2">' + f("m-lecturers","Dozierende",m.lecturers) + f("m-className","Klassenbezeichnung",m.className) + '</div>'
@@ -2053,6 +2058,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
   function measureAllowed(kind){
     if (editMode() || state.meta.openEarly) return true;
     var w = currentWindow(); if (!w) return false;
+    var mk = MKIND[kind]; if (mk && mk.from && w.no < mk.from) return false;
     if (w.no >= 3) return true;
     return w.no === 2 && todayISO() >= w.s.date && kind === "wahl";
   }
@@ -2074,7 +2080,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
   }
   function kritikUpdate(){
     var s = kritikSession(); if (!s || !s.date) return null;
-    var release = dayBefore(s.date), pick = kritikPick(release);
+    var release = s.date, pick = kritikPick(release);
     var task = "Nehmt die Kritik ernst, ohne euch sofort zu rechtfertigen: Was daran ist berechtigt, was nicht? Trennt Sach- und Beziehungsebene (Kommunikationsquadrat nach Schulz von Thun). Bereitet eine Antwort vor, schriftlich oder als Gespräch, und klärt, wen ihr einbezieht (Schulleitung, Betrieb, Kolleginnen und Kollegen). Was nehmt ihr für euer künftiges Handeln mit?";
     var gs = state.sessions.filter(function(x){ return /Gesprächsführung/.test(x.title || ""); })[0];
     if (gs && gs.date > s.date) task += " In Sitzung " + sessNo(gs.id) + " (" + gs.title + ") könnt ihr das Gespräch üben.";
@@ -2151,10 +2157,31 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     u.text += "\n\nBezieht sich auf eure Maßnahme " + lab + (fn ? " (" + cs.map(firstName).slice(0, 3).join(", ") + ")" : "") + " vom " + when + ".";
     return u;
   }
+  // Meldungen erscheinen am Tag der Sitzung. Ältere Meldungen mit dem früheren Standard (Tag vor der Sitzung) werden auf den Sitzungstag verschoben.
+  function sessById(id){ return state.sessions.filter(function(x){ return x.id === id; })[0] || null; }
+  function relDate(u){ if (!u) return ""; var s0 = u.session ? sessById(u.session) : null; if (s0 && s0.date && u.date && u.date === dayBefore(s0.date)) return s0.date; return u.date || ""; }
+  function relShift(u){ var d = relDate(u); if (d === u.date) return u; var o = {}; Object.keys(u).forEach(function(k){ o[k] = u[k]; }); o.date = d; return o; }
+  function suiSessions(){
+    var ss = state.sessions.filter(function(x){ return x.date; }).slice().sort(function(a, b){ return a.date.localeCompare(b.date); });
+    var i = -1; ss.forEach(function(x, j){ if (i < 0 && /Depression/.test(x.title || "")) i = j; });
+    if (i < 0 || !ss[i + 1]) return null; return {s7:ss[i], s8:ss[i + 1]};
+  }
+  function suiAskedBefore(date){ return allMeasures().some(function(m){ return m.kind === "suizid" && (m.students || []).indexOf("lukas") >= 0 && localDate(m.at) < date; }); }
+  function suiUpdate(){
+    var S = suiSessions(); if (!S || !caseById("lukas") || state.meta.suiFollow === "aus") return null;
+    if (suiAskedBefore(S.s8.date)) return null;
+    return {id:"sui-folge", auto:true, session:S.s8.id, date:S.s8.date, type:"Gespräch", students:["lukas","niklas"],
+      title:"Niklas fängt euch ab: Lukas verschenkt seine Sachen",
+      text:"Vor der ersten Stunde wartet Niklas auf dem Gang auf euch. Lukas hat ihm am Wochenende seinen Werkzeugkoffer geschenkt: „Brauch ich eh nicht mehr.“ Am Montag hat Lukas gefehlt, eine Entschuldigung liegt nicht vor. Heute ist er da, sitzt mit Kapuze in der letzten Reihe und hat noch kein Wort gesagt.\n\nNiklas ist durcheinander: „Hat eigentlich schon mal jemand richtig mit ihm geredet? Also, ob er sich was antun will?“\n\nAm Nachmittag ruft die Schulpsychologin an. Sie hat von der Nachricht im Klassenchat gehört und fragt, ob jemand im Klassenteam Lukas direkt auf Suizidgedanken angesprochen hat. Lukas habe ihren letzten Termin abgesagt.",
+      task:"Wer etwas verschenkt oder Dinge regelt, deutet womöglich einen Abschied an. Das ist ein ernstes Warnsignal. Handelt heute: Wer spricht Lukas an und fragt direkt nach Suizidgedanken? Wer informiert Schulleitung, Schulpsychologin und Vater? Wie entlastet ihr Niklas? Reflektiert im Team: Was hat euch in der letzten Woche davon abgehalten, Lukas direkt zu fragen?"};
+  }
   function allUpdates(){
-    var base = db ? (editMode() ? live.internUpdates : live.updates) : (state.updates || []).filter(visibleUpd);
+    var base = (db ? (editMode() ? live.internUpdates : live.updates) : (state.updates || [])).map(relShift);
+    if (!editMode()){ var t0 = todayISO(); base = base.filter(function(u){ return !u.date || u.date <= t0; }); }
     var kr = kritikUpdate();
     if (kr && (editMode() || kr.date <= todayISO())) base = base.concat([kr]);
+    var su = suiUpdate();
+    if (su && (editMode() || su.date <= todayISO())) base = base.concat([su]);
     return base;
   }
   function sessOpen(s){ return editMode() || !s || !s.date || todayISO() >= s.date; }
@@ -2181,7 +2208,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     var today = todayISO(), ops = [];
     live.internUpdates.forEach(function(u){
       var pub = live.updates.filter(function(x){ return x.id === u.id; })[0];
-      var due = u.date && u.date <= today;
+      var due = relDate(u) && relDate(u) <= today;
       if (due && (!pub || JSON.stringify(pubShape(pub)) !== JSON.stringify(pubShape(u)))) ops.push(function(){ return db.doc("updates/" + u.id).set(pubShape(u)); });
       if (!due && pub) ops.push(function(){ return db.doc("updates/" + u.id).delete(); });
     });
@@ -2196,7 +2223,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
   function releasedUpdates(){ var t = todayISO(); return allUpdates().filter(function(u){ return u.date && u.date <= t; }).sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); }); }
   function freshUpdate(){ var r = releasedUpdates(); if (!r.length) return null; var d = new Date(r[0].date + "T12:00:00"); return (Date.now() - d) < 3 * 864e5 ? r[0] : null; }
   function checkPopup(){
-    if (!ui.entered || editMode() || !classOpen() || tour || ui.popup || ui.wahlShow || ui.soziShow || ui.editing || ui.measure || ui.seatDecide || ui.viewUpd || ui.ghLogin) return;
+    if (!ui.entered || editMode() || !classOpen() || tour || ui.popup || ui.wahlShow || ui.soziShow || ui.seatConfirm || ui.seatDraft || ui.editing || ui.measure || ui.seatDecide || ui.viewUpd || ui.ghLogin) return;
     var r = releasedUpdates(), unseen = r.filter(function(u){ return !seenIds[u.id]; });
     if (!unseen.length) return;
     unseen.sort(function(a, b){ return String(b.date).localeCompare(String(a.date)) || ((b.kritik ? 1 : 0) - (a.kritik ? 1 : 0)); });
@@ -2287,6 +2314,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
   var MCATS = [
     {id:"gespraech", label:"Gespräche", items:[
       {k:"vier", label:"Vier-Augen-Gespräch", d:"Ruhiges Einzelgespräch nach der Stunde, ohne Publikum.", react:"gespraech", eff:{zug:2,konf:1}},
+      {k:"suizid", label:"Nach Suizidgedanken fragen", d:"Vorbereitetes Einzelgespräch in geschütztem Rahmen: Sorge benennen, zuhören und direkt fragen, ob es Gedanken gibt, sich das Leben zu nehmen.", react:"suizid", eff:{zug:1}, from:7},
       {k:"tuer", label:"Kurzes Tür-und-Angel-Gespräch", d:"Kurzer, informeller Kontakt am Rand des Unterrichts.", react:"gespraech", eff:{zug:1}},
       {k:"eltern", label:"Gespräch mit Erziehungsberechtigten", d:"Telefonat oder Termin mit Eltern bzw. Erziehungsberechtigten.", react:"eltern", eff:{lern:2}},
       {k:"anruf", label:"Anruf im Betrieb", d:"Kurzes Telefonat mit Ausbilderin oder Ausbilder: nachfragen, informieren, abstimmen.", react:"anruf", eff:{lern:1,konf:1}},
@@ -2308,11 +2336,6 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
       {k:"klein", label:"Kleingruppenförderung", d:"Bis zu vier Auszubildende außerhalb des Unterrichts. 1 Stunde pro Gruppe.", react:"foerder", eff:{lern:4,zug:1}, cost:1, max:4},
       {k:"daz", label:"Sprachförderung Deutsch", d:"Fachsprache und Prüfungssprache. 1 Stunde pro Gruppe.", react:"foerder", eff:{lern:4}, cost:1, max:4},
       {k:"coaching", label:"Lerncoaching / Prüfungsvorbereitung", d:"Lernstrategien, Umgang mit Prüfungsangst. 1 Stunde pro Gruppe.", react:"beratung", eff:{lern:3,zug:1}, cost:1, max:4}]},
-    {id:"beruf", label:"Beruf & Identität", items:[
-      {k:"perspektiv", label:"Perspektivgespräch Berufsweg", d:"Gespräch über Wünsche, Alternativen und Erwartungen: Ist das wirklich mein Weg? Was habe ich schon ausprobiert?", react:"perspektiv", eff:{zug:2,lern:1}},
-      {k:"verkuerzung", label:"Ausbildungsverkürzung prüfen", d:"Mit Betrieb und Handwerkskammer klären, ob eine verkürzte Ausbildung möglich und sinnvoll ist.", react:"verkuerzung", eff:{lern:1}},
-      {k:"biografie", label:"Unterrichtsimpuls Berufsbiografie", d:"Alle stellen ihren Weg in den Beruf vor: Wer hat mich beeinflusst, was habe ich verworfen, wo will ich hin?", react:"biografie", eff:{zug:2,lern:1}, all:true},
-      {k:"rollenbilder", label:"Rollenbilder im Handwerk thematisieren", d:"Unterrichtseinheit zu Frauen und Männern im Handwerk, z. B. mit Zahlen der Kammer oder einer Meisterin als Gast.", react:"rollenbilder", eff:{konf:2,zug:1}, all:true}]},
     {id:"netz", label:"Beratung & Netzwerk", items:[
       {k:"beratungslk", label:"Beratungslehrkraft einbeziehen", d:"Erste Anlaufstelle an der Schule.", react:"beratung", eff:{zug:2}},
       {k:"schulpsych", label:"Schulpsychologie einbeziehen", d:"Bei Verdacht auf psychische Belastung, Angst, Depression.", react:"beratung", eff:{zug:2}},
@@ -2325,29 +2348,23 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
       {k:"regel", label:"Klassenregeln einführen", d:"Einzelne Regeln mit der Klasse vereinbaren, z. B. zu Handy, Umgangston, Pünktlichkeit oder Werkstatt.", react:"regel", eff:{ruhe:4,konf:2}},
       {k:"vertrag", label:"Klassenvertrag beschließen", d:"Die ganze Klasse erarbeitet gemeinsam einen Kodex, unterschreibt ihn und hängt ihn im Klassenzimmer auf. Gilt für alle.", react:"vertrag", eff:{ruhe:5,konf:4,zug:3}, all:true},
       {k:"workshop", label:"Workshop / Teambuilding", d:"Gemeinsame Aktion zur Stärkung der Klasse.", react:"workshop", eff:{zug:4,konf:3}},
-      {k:"praevention", label:"Präventionsangebot", d:"Z. B. zu Mobbing, Mediennutzung oder Sucht.", react:"workshop", eff:{konf:3,zug:2}},
-      {k:"cyber", label:"Cybermobbing-Vorfall bearbeiten", d:"Inhalte sichern, Löschung veranlassen, Beteiligte einzeln sprechen, Schulleitung und Erziehungsberechtigte informieren.", react:"cyber", eff:{konf:2,zug:1}},
-      {k:"noblame", label:"No-Blame-Approach", d:"Gespräch mit der betroffenen Person, dann eine Unterstützergruppe aus Mitschülerinnen und Mitschülern ohne Schuldzuweisung; Nachgespräche nach ein bis zwei Wochen.", react:"noblame", eff:{zug:3,konf:2}}]},
+      {k:"praevention", label:"Präventionsangebot", d:"Z. B. zu Mobbing, Mediennutzung oder Sucht.", react:"workshop", eff:{konf:3,zug:2}}]},
     {id:"grenzen", label:"Grenzen setzen", items:[
-      {k:"ansage", label:"Haltung zeigen im Plenum", d:"Abwertende, sexistische oder rassistische Bemerkungen sofort benennen und eine klare Grenze ziehen, ohne jemanden bloßzustellen.", react:"ansage", eff:{konf:1,ruhe:1}, all:true},
-      {k:"stufenplan", label:"Konsequenzen-Stufenplan aufstellen", d:"Mit der Klasse festlegen, was bei Störungen nacheinander passiert: Hinweis, Gespräch, Information des Betriebs, Ordnungsmaßnahme. So werden Konsequenzen vorhersehbar.", react:"stufenplan", eff:{ruhe:3,konf:1}, all:true},
       {k:"ermahnung", label:"Klare Ermahnung", d:"Grenze deutlich machen, Erwartung formulieren.", react:"konsequenz", eff:{ruhe:2,zug:-1}},
       {k:"verweis", label:"Schriftlicher Verweis", d:"Ordnungsmaßnahme, Information der Erziehungsberechtigten und des Betriebs.", react:"konsequenz", eff:{ruhe:3,zug:-2,konf:-1}}]}
   ];
-  // Ausführlichere Erklärungen, erscheinen bei der ausgewählten Maßnahme
-  var MEXPL = {"vier": "Ein ruhiges Gespräch unter vier Augen, meist nach der Stunde. Ihr beschreibt, was euch aufgefallen ist („Mir ist aufgefallen, dass …“), und hört zu, statt zu bewerten.", "tuer": "Ein kurzer, beiläufiger Kontakt, etwa beim Hinausgehen: „Wie läuft’s eigentlich im Betrieb?“ Zeigt Interesse, ohne Druck aufzubauen, und öffnet oft die Tür für ein längeres Gespräch.", "eltern": "Telefonat oder Termin mit den Eltern. Ab 18 Jahren nur, wenn die oder der Auszubildende einverstanden ist.", "anruf": "Kurzes Telefonat mit der Ausbilderin oder dem Ausbilder: nachfragen, informieren, Absprachen treffen. Schule und Betrieb sind in der dualen Ausbildung Partner.", "betrieb": "Ausführliches Abstimmungsgespräch mit dem Ausbildungsbetrieb (Lernortkooperation), z. B. zu Leistung, Verhalten oder dem weiteren Ausbildungsweg.", "perspektiv": "Ein Gespräch, das nicht auf ein Problem zielt, sondern auf die Zukunft: Warum dieser Beruf? Welche Alternativen gab es? Wo willst du in fünf Jahren stehen? Stößt Exploration an, etwa bei einer übernommenen oder diffusen Identität.", "verkuerzung": "Mit Abitur oder passender Vorbildung kann die Ausbildung auf Antrag verkürzt werden. Den Antrag stellen Auszubildende und Betrieb gemeinsam bei der Handwerkskammer; die Schule berät und gibt eine Einschätzung zur Leistung.", "biografie": "Eine Unterrichtseinheit, in der alle ihren Weg in den Beruf vorstellen: Wer hat mich beeinflusst? Was habe ich verworfen? Wo will ich hin? Macht unterschiedliche Wege sichtbar, ohne Einzelne herauszuheben.", "rollenbilder": "Eine Unterrichtseinheit zu Geschlechterrollen im Handwerk, z. B. mit Zahlen zu Frauen in Elektroberufen oder einer Meisterin als Gast. Das Thema wird mit allen bearbeitet, ohne Sarah zur „Betroffenen“ zu machen.", "staerken": "Gezielt zurückmelden, was gut läuft, und Verantwortung übertragen, z. B. eine Aufgabe im Elektrolabor. Stärkt Selbstwirksamkeit und das Ansehen in der Klasse.", "cyber": "Wenn Bilder oder Videos zum Bloßstellen geteilt werden: Inhalte sichern (Screenshot), Löschung veranlassen, Beteiligte einzeln sprechen, Schulleitung und ggf. Eltern informieren. Die betroffene Person schützen und nicht vor der Klasse zum Thema machen.", "noblame": "Ein Verfahren gegen Mobbing, das ohne Schuldzuweisung und Strafen auskommt (Maines & Robinson). 1. Gespräch mit der betroffenen Person. 2. Die Lehrkraft bildet eine Unterstützergruppe aus sechs bis acht Mitschülerinnen und Mitschülern, darunter auch die, die mitgemacht haben. Niemand wird beschuldigt; die Gruppe überlegt, was jede und jeder tun kann, damit es der Person besser geht. 3. Nach ein bis zwei Wochen Einzelgespräche mit allen: Hat sich etwas verändert?", "regel": "Eine konkrete Regel, die ihr mit der Klasse vereinbart, z. B. „Gefilmt wird nur mit Zustimmung“ oder „Keine Sprüche über Geschlecht oder Herkunft“. Wirkt besser, wenn die Klasse sie selbst mitformuliert.", "praevention": "Ein Angebot für die ganze Klasse, z. B. ein Workshop zu Mobbing, Mediennutzung oder Sucht, durchgeführt etwa von Polizei, Jugendsozialarbeit oder Beratungsstellen.", "tutor": "Eine Mitschülerin oder ein Mitschüler unterstützt gezielt, z. B. beim Umstellen von Formeln. Hilft beiden: Die eine Person lernt, die andere bekommt Anerkennung.", "beratungslk": "Eine Lehrkraft mit Zusatzausbildung an der Schule, erste Anlaufstelle bei Lern-, Verhaltens- oder persönlichen Problemen. Berät vertraulich und vermittelt bei Bedarf weiter.", "schulpsych": "Schulpsychologinnen und Schulpsychologen beraten bei psychischen Belastungen, Ängsten oder Krisen. Sie können genauer abklären, was Lehrkräfte nicht diagnostizieren dürfen und sollen.", "jas": "Jugendsozialarbeit an Schulen (JaS): sozialpädagogische Fachkräfte direkt an der Schule. Sie helfen bei familiären, finanziellen oder sozialen Problemen und arbeiten mit dem Jugendamt und anderen Stellen zusammen.", "kammer": "Die Ausbildungsberatung der Handwerkskammer hilft bei Konflikten im Betrieb, drohendem Ausbildungsabbruch oder Fragen wie Verkürzung, Teilzeit oder Betriebswechsel.", "ansage": "Wenn eine abwertende Bemerkung fällt (z. B. „Dann machst du ja eh das Büro“): sofort und ruhig benennen und eine klare Grenze ziehen („Solche Sprüche gibt es bei uns nicht“), ohne die getroffene Person in den Mittelpunkt zu stellen. Kostet wenig Zeit und zeigt Haltung.", "stufenplan": "Mit der Klasse wird festgelegt, was bei Störungen nacheinander passiert, z. B. 1. Hinweis, 2. Gespräch, 3. Information des Betriebs, 4. Ordnungsmaßnahme. Konsequenzen werden vorhersehbar und gelten für alle gleich.", "ermahnung": "Die Grenze klar benennen und die Erwartung formulieren, möglichst kurz und ohne Publikum. Wirkt sofort, kann aber Beziehung kosten."};
   var MKIND = {};
-  MCATS.forEach(function(c){ c.items.forEach(function(it){ it.cat = c.id; it.lock = c.lock; it.x = MEXPL[it.k] || ""; MKIND[it.k] = it; }); });
+  MCATS.forEach(function(c){ c.items.forEach(function(it){ it.cat = c.id; it.lock = c.lock; MKIND[it.k] = it; }); });
   // ältere Einträge
   [["gespraech","Einzelgespräch",{zug:2,konf:1}],["beratung","Beratung einbeziehen",{zug:2}],["foerder","Förderplan oder Nachteilsausgleich",{lern:4}],["sonst","Sonstige Maßnahme",{lern:1}],["sitzordnung","Sitzordnung",{}],["bef_plenum","Befragung im Plenum",{zug:1}],["bef_anonym","Anonyme Befragung",{zug:2}],["bef_einzel","Einzelgespräche zur Sitzordnung",{zug:1}],["bef_ks","Klassensprecher befragt",{zug:1}]].forEach(function(a){ if (!MKIND[a[0]]) MKIND[a[0]] = {k:a[0], label:a[1], eff:a[2], react:a[0], hidden:true}; });
   // ---------- Zeit-Token ----------
-  var TCOST = {bef_sozio:2, wahl:4, sitzordnung:2, bef_plenum:1, bef_anonym:2, bef_einzel:1, bef_ks:1, vier:2, tuer:1, eltern:2, anruf:1, betrieb:2, schulleitung:2, runder:4, struktur:2, sprach:3, differenz:3, tutor:1, staerken:1, foerderplan:3, nachteil:2, notenschutz:2, einzel:1, klein:1, daz:1, coaching:1, beratungslk:1, schulpsych:1, jas:1, kammer:1, sucht:1, regel:2, vertrag:4, workshop:4, praevention:3, ermahnung:1, verweis:2, perspektiv:2, verkuerzung:1, biografie:2, rollenbilder:2, cyber:2, noblame:3, ansage:1, stufenplan:2, gespraech:2, beratung:1, foerder:3, sonst:1};
+  var TCOST = {bef_sozio:2, wahl:4, sitzordnung:2, bef_plenum:1, bef_anonym:2, bef_einzel:1, bef_ks:1, vier:2, suizid:2, tuer:1, eltern:2, anruf:1, betrieb:2, schulleitung:2, runder:4, struktur:2, sprach:3, differenz:3, tutor:1, staerken:1, foerderplan:3, nachteil:2, notenschutz:2, einzel:1, klein:1, daz:1, coaching:1, beratungslk:1, schulpsych:1, jas:1, kammer:1, sucht:1, regel:2, vertrag:4, workshop:4, praevention:3, ermahnung:1, verweis:2, gespraech:2, beratung:1, foerder:3, sonst:1};
   function tokenCost(k){ return TCOST[k] != null ? TCOST[k] : 1; }
   function tokensDefault(){ var n = parseInt(state.meta.tokensPerSession, 10); return isNaN(n) ? 6 : n; }
   function localDate(iso){ var d = new Date(iso); if (isNaN(d)) return ""; return d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2); }
   function sessWindows(){
     var ss = state.sessions.filter(function(x){ return x.date; }).slice().sort(function(a,b){ return a.date.localeCompare(b.date); });
-    return ss.map(function(x, i){ return {s:x, no:i+1, start: i === 0 ? "0000-01-01" : dayBefore(x.date), end: ss[i+1] ? dayBefore(ss[i+1].date) : "9999-12-31"}; });
+    return ss.map(function(x, i){ return {s:x, no:i+1, start: i === 0 ? "0000-01-01" : x.date, end: ss[i+1] ? ss[i+1].date : "9999-12-31"}; });
   }
   function currentWindow(){ var t = todayISO(), w = sessWindows(), cur = w[0]; w.forEach(function(x){ if (x.start <= t) cur = x; }); return cur; }
   function tokenState(){
@@ -2422,32 +2439,40 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     florian:"Florian achtet in den folgenden Wochen darauf, dass sich alle daran halten, manchmal etwas zu streng.",
     jonas:"Jonas findet Regeln „eigentlich gut, wenn sie für alle gelten“. Er hängt den Vertrag selbst auf."
   };
-  var KONSEQ = {nico:"Nico reagiert wütend und knallt die Tür. Am nächsten Tag ist er ruhiger, grüßt euch aber nicht.", dennis:"Dennis zuckt mit den Schultern und sagt, das sei ihm egal. Er wirkt getroffen.", jonas:"Jonas ist erschrocken und verspricht, sich zusammenzureißen. Zwei Tage klappt das.", marco:"Marco nimmt es ruhig hin und fragt nur, ob der Betrieb davon erfährt.", deniz:"Deniz findet die Maßnahme übertrieben und diskutiert, akzeptiert sie aber."};
-  // Reaktionen auf Maßnahmen zu Beruf, Identität, Cybermobbing und Grenzen (Sitzung 5)
-  var REACT2 = {
-    perspektiv:{leon:"Leon gibt zu, dass er sich die Ausbildung „als Plan B“ ausgesucht hat. Er will sich die Technikerschule und das Studium genauer ansehen, aber erst mal den Abschluss machen.", sarah:"Sarah erzählt, dass sie im Betrieb lieber an der Baustelle als im Büro ist. Sie fragt, wie man Meisterin wird.", max:"Max sagt nach einer langen Pause: „Ich weiß gar nicht, ob ich das will. Ich hab mich das nie gefragt.“ Er bittet euch, den Eltern davon noch nichts zu erzählen.", florian:"Florian hat seinen Weg nach dem Studienabbruch gut durchdacht. Er will so schnell wie möglich fertig werden.", lukas:"Lukas antwortet einsilbig. Über den Beruf will er gerade nicht reden.", _:"Das Gespräch ist freundlich. Neue Pläne entstehen noch nicht."},
-    verkuerzung:{leon:"Die Kammer bestätigt: Mit Abitur ist eine Verkürzung möglich. Leon will darüber nachdenken, ob er sich damit nicht zu früh festlegt.", florian:"Mit seinem Vorwissen kann Florian verkürzen. Er ist erleichtert und plant die Prüfung ein halbes Jahr früher.", _:"Die Kammer sieht derzeit keine Grundlage für eine Verkürzung."},
-    biografie:{leon:"Leon erzählt offen, dass er „eigentlich studieren“ wollte. Zwei andere sagen, ihnen gehe es ähnlich.", sarah:"Sarah erzählt vom Betrieb ihres Vaters und davon, dass sie Meisterin werden will. Diesmal kommt kein Spruch aus der letzten Reihe.", max:"Max merkt beim Vortragen, dass er nur über die Pläne seiner Eltern spricht. Danach ist er sehr still.", florian:"Florian berichtet von seinem Studienabbruch. Einige sind überrascht, dass ein Umweg kein Scheitern sein muss.", yusuf:"Yusuf erzählt, wie er über ein Praktikum zu seinem Betrieb gekommen ist. Die Klasse hört aufmerksam zu.", lukas:"Lukas hält seinen Beitrag sehr kurz und setzt sich schnell wieder."},
-    rollenbilder:{sarah:"Sarah wirkt erleichtert, dass das Thema nicht an ihr festgemacht wird. Sie ergänzt eigene Erlebnisse von Baustellen.", nico:"Nico findet das Thema erst „übertrieben“. Bei den Zahlen zu Meisterinnen im Handwerk wird er nachdenklich.", max:"Max erzählt, dass seine Mutter die Hälfte des Betriebs führt. „Ohne sie läuft bei uns gar nichts.“", deniz:"Deniz schlägt vor, ein kurzes Video über eine Dachdeckermeisterin aus der Region zu drehen."},
-    cyber:{lukas:"Lukas erfährt, dass ihr Bescheid wisst. Er schweigt lange, dann fragt er, ob das Video wirklich gelöscht wird.", niklas:"Niklas bestätigt vertraulich, wer das Video aufgenommen und weitergeleitet hat. Er möchte nicht als Quelle genannt werden.", deniz:"Deniz erklärt, wie man Inhalte meldet und löschen lässt. Er hatte das Video auch gesehen, aber nicht weitergeleitet.", nico:"Nico sagt, er habe das Video „nur geteilt, weil alle es geteilt haben“. Das Gespräch wird laut, endet aber mit einer Entschuldigung.", _:"Das Gespräch macht deutlich, dass die Schule hinschaut."},
-    noblame:{lukas:"Lukas ist skeptisch, stimmt aber zu. Nach zwei Wochen sagt er, in der Pause sitze jetzt jemand bei ihm.", niklas:"Niklas ist sofort Teil der Unterstützergruppe und schlägt vor, dass Lukas mit in die Pause kommt.", deniz:"Deniz macht in der Unterstützergruppe mit und überlegt, wie man im Klassenchat einschreiten kann.", florian:"Florian übernimmt in der Unterstützergruppe Verantwortung und spricht die Lauten aus der letzten Reihe an.", sarah:"Sarah macht in der Unterstützergruppe mit. Sie weiß, wie es ist, Zielscheibe von Sprüchen zu sein.", _:"In der Klasse ist zu merken, dass sich einige mehr kümmern."},
-    ansage:{sarah:"Sarah sagt nichts, sitzt aber gerader. Nach der Stunde bedankt sie sich kurz.", nico:"Nico protestiert, das sei „nur Spaß“ gewesen. Als ihr ruhig bleibt, lässt er es gut sein.", florian:"Florian nickt zustimmend und sagt: „Hätte jemand schon längst mal sagen sollen.“"},
-    stufenplan:{nico:"Nico will wissen, ob der Plan „für alle gleich“ gilt. Als das bestätigt wird, macht er mit.", jonas:"Jonas findet es gut, vorher zu wissen, was passiert. Er schreibt den Plan ab.", max:"Max sorgt dafür, dass der Plan im Klassenzimmer hängt.", deniz:"Deniz fragt, ob auch Handyvideos im Unterricht geregelt werden. Die Klasse ergänzt eine Stufe dazu.", florian:"Florian hält den Plan für sinnvoll und erinnert die anderen daran, wenn es laut wird."}
+  var SUIZID = {
+    lukas:"Lukas sagt lange nichts. Dann, leise: „Ja … hab schon mal drüber nachgedacht. Dass es eigentlich egal wär, ob ich da bin.“ Ob er sich schon etwas überlegt habe? Er schüttelt den Kopf. Er wirkt fast erleichtert, dass es jemand ausspricht. Als ihr sagt, dass ihr das nicht für euch behalten könnt, wird er unruhig: „Bitte sagt nichts meinem Vater, der hat gerade genug eigene Sorgen.“ Dann sitzt er da und wartet, was jetzt passiert. Was tut ihr jetzt? Leitet die nächsten Schritte ab und tragt sie als Maßnahmen ein.",
+    niklas:"Niklas verneint ruhig, Suizidgedanken habe er nicht. Dann erzählt er, wie sehr ihn die Nachricht von Lukas beschäftigt. Er schlafe schlecht und frage sich, ob er etwas falsch gemacht habe. Er braucht Entlastung: Für Lukas seid jetzt ihr zuständig, nicht er.",
+    tim:"Tim ist überrascht und verneint klar. Er erzählt aber, dass ihm die Prüfungsangst manchmal den Schlaf raubt. Fragen hat nicht geschadet, eine akute Gefährdung seht ihr nicht."
   };
-  // Das Video über Lukas kommt nur heraus, wenn jemand aus seinem Umfeld (Niklas oder sein Banknachbar) im Gespräch auf Lukas angesprochen wird
-  function lukasNeighbors(){ var m = liveMap() || {}, out = []; Object.keys(m).forEach(function(k){ if (m[k] !== "lukas") return; var base = k.replace(/s\d+$/, ""); Object.keys(m).forEach(function(k2){ if (k2 !== k && k2.replace(/s\d+$/, "") === base && m[k2]) out.push(m[k2]); }); }); return out; }
-  function videoReveal(sid, kind, text){
-    var it = MKIND[kind], key = it ? it.react : kind;
-    if (key !== "gespraech" || sid === "lukas" || !/lukas/i.test(text || "")) return null;
-    if (!allUpdates().some(function(u){ return u.id === "u05" && visibleUpd(u); })) return null;
-    if (sid === "niklas") return "Niklas zögert lange. Dann zeigt er euch sein Handy: Im Klassenchat kursiert seit letzter Woche ein Video. Jemand hat Lukas heimlich in der Mensa gefilmt, wie er allein isst, und „Tischnachbar gesucht 😂“ darübergeschrieben. Es wurde mehrfach weitergeleitet und mit lachenden Emojis kommentiert. Wer es aufgenommen hat, weiß Niklas nicht sicher. Er bittet euch, nicht zu verraten, dass ihr es von ihm habt.";
-    if (lukasNeighbors().indexOf(sid) >= 0){ var c = caseById(sid), n = c ? firstName(c) : "Der Banknachbar"; return n + " druckst herum und sagt dann: „Habt ihr das Video nicht gesehen?“ Im Klassenchat kursiert seit letzter Woche ein Clip, in dem Lukas heimlich in der Mensa beim Essen gefilmt wurde, mit dem Text „Tischnachbar gesucht 😂“. " + n + " findet das „nicht so cool“, will aber nicht sagen, wer es gefilmt hat."; }
-    return null;
+  var AFTER_SUI = {lukas:{
+    eltern:"Ihr bereitet das Gespräch mit Lukas vor, er sitzt dabei, als ihr den Vater anruft. Der Vater ist erschrocken und kommt noch am Nachmittag in die Schule. Gemeinsam vereinbart ihr einen Termin zur Abklärung in der Ambulanz der Kinder- und Jugendpsychiatrie, bis dahin hat Lukas die Nummer des Krisendienstes. Der Vater bedankt sich: „Ich hab das nicht sehen wollen.“",
+    runder:"Am runden Tisch sitzen Lukas, der Vater, die Schulpsychologin und ihr. Den Betrieb lasst ihr auf Lukas' Wunsch außen vor. Vereinbart werden: Abklärung in der Kinder- und Jugendpsychiatrie, wöchentliche Termine bei der Schulpsychologin und eine feste Ansprechperson im Klassenteam. Lukas sagt kaum etwas, nickt aber bei jedem Punkt.",
+    schulpsych:"Die Schulpsychologin nimmt sich noch am selben Tag Zeit. Sie schätzt die Lage als ernst, aber nicht akut ein. Sie besteht darauf, den Vater heute noch einzubeziehen, und leitet eine fachärztliche Abklärung ein. Was Lukas ihr erzählt, bleibt bei ihr; mit euch spricht sie ab, was ihr wissen müsst.",
+    beratungslk:"Die Beratungslehrkraft hört zu und holt sofort die Schulpsychologin dazu. Bei Suizidgedanken sei das nicht ihr Feld, sagt sie, aber gut, dass ihr gefragt habt. Den Vater solltet ihr heute noch einbeziehen.",
+    schulleitung:"Die Schulleitung setzt den Krisenleitfaden in Gang: Lukas wird nicht allein gelassen, die Schulpsychologin übernimmt die Einschätzung, der Vater wird noch heute informiert. Sie bittet um eine kurze, datierte Dokumentation des Gesprächs.",
+    anruf:"Ihr fragt Lukas vorher, ob ihr den Betrieb informieren dürft. Er will das nicht. Ohne sein Einverständnis bleibt es beim Hinweis, dass Lukas in den nächsten Wochen Termine haben kann. Der Ausbilder fragt nicht weiter nach.",
+    betrieb:"Ihr fragt Lukas vorher, ob ihr den Betrieb informieren dürft. Er will das nicht. Ohne sein Einverständnis sprecht ihr nur über Organisatorisches. Der Ausbilder fragt nicht weiter nach.",
+    gespraech:"Lukas wirkt müde, aber zugewandter als sonst. Er erzählt, dass er jetzt einen Termin hat, und fragt, ob er die Mappe später abgeben darf.",
+    suizid:"Ihr fragt nach, wie es ihm seit eurem letzten Gespräch geht. Die Gedanken seien noch da, sagt Lukas, aber „nicht mehr so laut“. Er weiß, an wen er sich wenden kann, und hat die Nummer des Krisendienstes im Handy gespeichert.",
+    _:"Lukas ist da, sagt aber wenig. Er weiß jetzt, dass ihr Bescheid wisst und dass ihr bleibt."
+  }};
+  function suiDone(sid){ return allMeasures().some(function(m){ return m.kind === "suizid" && (m.students || []).indexOf(sid) >= 0; }); }
+  var KONSEQ = {nico:"Nico reagiert wütend und knallt die Tür. Am nächsten Tag ist er ruhiger, grüßt euch aber nicht.", dennis:"Dennis zuckt mit den Schultern und sagt, das sei ihm egal. Er wirkt getroffen.", jonas:"Jonas ist erschrocken und verspricht, sich zusammenzureißen. Zwei Tage klappt das.", marco:"Marco nimmt es ruhig hin und fragt nur, ob der Betrieb davon erfährt.", deniz:"Deniz findet die Maßnahme übertrieben und diskutiert, akzeptiert sie aber."};
+  var NOASK = {
+    gespraech:"Lukas sagt: „Passt schon.“ Ihr sprecht die Nachricht im Klassenchat an, er zuckt mit den Schultern, „war nur so dahingeschrieben“. Weiter fragt ihr nicht, und er geht schnell. Ob er Suizidgedanken hat, wisst ihr weiterhin nicht.",
+    beratung:"Die Schulpsychologin ist froh über die Information. Sie sieht Lukas aber erst in neun Tagen wieder und fragt: Hat ihn jemand von euch direkt auf Suizidgedanken angesprochen? Nach so einer Nachricht wäre das jetzt eure Aufgabe. Bis zu ihrem Termin bleibt es bei euch.",
+    eltern:"Der Vater ist besorgt, aber ratlos: „Was genau soll ich ihn denn fragen?“ Ihr könnt ihm nicht sagen, wie ernst es ist, denn danach habt ihr Lukas selbst nicht gefragt. Er will am Wochenende „mal mit ihm reden“."
+  };
+  function noAskPhase(){ var S = suiSessions(); return !!S && todayISO() >= S.s7.date; }
+  function reactionFor(sid, kind){
+    var base = reactionBase(sid, kind), it = MKIND[kind], key = it ? it.react : kind;
+    if (sid === "lukas" && !suiDone(sid) && noAskPhase() && NOASK[key] && kind !== "runder") return NOASK[key];
+    if (AFTER_SUI[sid] && suiDone(sid)){ var af = AFTER_SUI[sid], r0 = REACT[sid] || {}; return af[kind] || af[key] || (base === r0._ || base === r0.gespraech ? af._ : base); }
+    return base;
   }
-  function reactionFor(sid, kind, text){
-    var vr = videoReveal(sid, kind, text); if (vr) return vr;
+  function reactionBase(sid, kind){
     var it = MKIND[kind], key = it ? it.react : kind;
-    if (REACT2[key]){ var rr = REACT2[key]; if (rr[sid]) return rr[sid]; return it && it.all ? null : (rr._ || "Die Maßnahme wird zur Kenntnis genommen. Die Wirkung zeigt sich erst später."); }
+    if (key === "suizid"){ var cs = caseById(sid); return SUIZID[sid] || ((cs ? firstName(cs) : "Die Person") + " ist überrascht und verneint glaubhaft. Hinweise auf Suizidgedanken gibt es nicht. Das Fragen hat nicht geschadet, die Vorbereitung hat aber Zeit gekostet, die an anderer Stelle fehlt."); }
     if (key === "vertrag") return VERTRAG[sid] || null;
     if (key === "schulleitung"){ if (SL[sid]) return SL[sid]; if (!foerderUnlocked()) return "Die Schulleitung hört euch an und prüft zusätzliche Förderstunden für die Klasse. Die Entscheidung fällt nach Auswertung der ersten Leistungserhebungen."; return "Die Schulleitung nimmt sich Zeit, sagt Unterstützung zu und bittet um eine kurze schriftliche Dokumentation."; }
     if (key === "anruf") return ANRUF[sid] || "Der Betrieb nimmt den Anruf freundlich auf und sagt Unterstützung zu.";
@@ -2482,18 +2507,70 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
   function allEvents(){ return probeMode() ? live.events : pending.events.concat(live.events); }
   function liveLayout(){ if (probeMode() && sandbox) return sandbox.layout || "reihen"; if (!probeMode() && pending.seating) return pending.seating.layout || "reihen"; if (live.seating && live.seating.map) return live.seating.layout || "reihen"; var v = seatVersions(); return v.length ? (v[v.length-1].layout || "reihen") : "reihen"; }
   function liveMap(){ if (probeMode() && sandbox) return sandbox.map; if (!probeMode() && pending.seating) return pending.seating.map; if (live.seating && live.seating.map) return live.seating.map; var v = seatVersions(); return v.length ? v[v.length-1].map : {}; }
-  function seatLayout(){ if (ui.seatVer != null){ var v = seatVersions()[ui.seatVer]; return (v && v.layout) || "reihen"; } return liveLayout(); }
-  function seatMap(){ if (ui.seatVer != null){ var v = seatVersions()[ui.seatVer]; return v ? v.map : {}; } return liveMap(); }
+  function seatDraftOn(){ return !!ui.seatDraft && ui.seatVer == null; }
+  function seatDoneThisWindow(){ if (editMode()) return false; var w = currentWindow(); if (!w) return false; return allMeasures().some(function(m){ if (m.kind !== "sitzordnung") return false; var d = localDate(m.at); return d >= w.start && d < w.end; }); }
+  function seatChangeOpen(){ return seatingOpen() && !seatDoneThisWindow(); }
+  function startSeatDraft(){
+    if (!seatingOpen()){ toast("Die Sitzordnung ändert ihr ab Sitzung 3"); return; }
+    if (seatDoneThisWindow()){ toast("Die Sitzordnung habt ihr in dieser Sitzung schon geändert. Die nächste Änderung ist ab der nächsten Sitzung möglich."); return; }
+    ui.seatVer = null; ui.seatSel = null; ui.seatDecide = null;
+    ui.seatDraft = {map:JSON.parse(JSON.stringify(liveMap())), layout:liveLayout()};
+    ui.tab = "klasse"; ui.classView = "seat";
+  }
+  function draftChanged(){ var d = ui.seatDraft; if (!d) return false; return d.layout !== liveLayout() || JSON.stringify(sortedMap(d.map)) !== JSON.stringify(sortedMap(liveMap())); }
+  function sortedMap(m){ var o = {}; Object.keys(m || {}).sort().forEach(function(k){ if (m[k]) o[k] = m[k]; }); return o; }
+  function draftMoved(){ var d = ui.seatDraft; if (!d) return 0; var a = liveMap(), pa = {}, pb = {}; Object.keys(a).forEach(function(k){ pa[a[k]] = k; }); Object.keys(d.map).forEach(function(k){ pb[d.map[k]] = k; }); return caseIds().filter(function(id){ return pa[id] !== pb[id]; }).length; }
+  function draftLayout(L2){
+    var d = ui.seatDraft; if (!d || d.layout === L2) return;
+    var olds = layoutSeats(d.layout).slice().sort(function(a, b){ return a.y - b.y || a.x - b.x; }), order = [];
+    olds.forEach(function(st){ if (d.map[st.id]) order.push(d.map[st.id]); });
+    Object.keys(d.map).forEach(function(k){ var id = d.map[k]; if (order.indexOf(id) < 0) order.push(id); });
+    var news = layoutSeats(L2).slice().sort(function(a, b){ return a.y - b.y || a.x - b.x; }), m = {};
+    order.forEach(function(sid, i){ if (news[i]) m[news[i].id] = sid; });
+    d.layout = L2; d.map = m;
+  }
+  function doSeatConfirm(){
+    var d = ui.seatDraft, c = ui.seatConfirm || {}; if (!d) return;
+    if (!seatingOpen()){ toast("Die Sitzordnung ändert ihr ab Sitzung 3"); return; }
+    if (seatDoneThisWindow()){ toast("Die Sitzordnung habt ihr in dieser Sitzung schon geändert."); return; }
+    var L1 = liveLayout(), L2 = d.layout, txt = (c.text || "").trim();
+    if (txt.length < 30){ toast("Bitte begründet eure Sitzordnung mit ein paar Sätzen"); return; }
+    if (L2 !== L1 && !layoutAffordable(L2)){ toast("Eine neue Aufstellung der Tische kostet " + LAYOUT_COST + " Zeit-Token – dafür reicht eure Zeit diese Woche nicht"); return; }
+    var befs = surveysIn(currentWindow()), reactions = decideReactions(L2, befs), moved = draftMoved();
+    var text = "Neue Sitzordnung: " + layoutLabel(L2) + (L2 === L1 ? " (Tische bleiben)" : " (vorher " + layoutLabel(L1) + ")") + " · " + moved + " Auszubildende mit neuem Platz · " + (befs.length ? "vorher: " + befs.map(function(x){ return BEF[x.kind].label; }).join(", ") : "ohne Befragung der Klasse") + "\nBegründung: " + txt;
+    var evBefore = pending.events.length;
+    commitSeating(liveMap(), L1, JSON.parse(JSON.stringify(d.map)), L2);
+    if (probeMode()) addMeasureDoc({at:nowISO(), by:myId || "", hours:0, tokens:L2 !== L1 ? LAYOUT_COST : 0, kind:"sitzordnung", text:text, students:[], reactions:reactions});
+    else { var ch = pendingLayoutCharge(); if (ch){ ch.text = text; ch.reactions = reactions; savePending(); } else addMeasureDoc({at:nowISO(), by:myId || "", hours:0, tokens:0, kind:"sitzordnung", text:text, students:[], reactions:reactions}); }
+    var nEv = Math.max(0, pending.events.length - evBefore);
+    ui.seatDraft = null; ui.seatConfirm = null; ui.seatSel = null;
+    render();
+    toast("Sitzordnung umgesetzt" + (nEv ? " · " + nEv + (nEv === 1 ? " neue Entwicklung" : " neue Entwicklungen") + " in der Klasse" : "") + " – mit „Online speichern“ für alle sichtbar");
+  }
+  function renderSeatConfirm(){
+    var d = ui.seatDraft, c = ui.seatConfirm || {}; if (!d) return "";
+    var L1 = liveLayout(), L2 = d.layout, T = tokenState(), cost = L2 !== L1 ? LAYOUT_COST : 0, moved = draftMoved(), befs = surveysIn(currentWindow());
+    return '<div class="scrim" data-act="confirmback"></div><div class="popup sc-confirm" role="dialog" aria-modal="true" aria-label="Sitzordnung bestätigen"><p class="eyebrow">Sitzordnung bestätigen</p><h2>Seid ihr sicher?</h2>'
+      + '<p>Die Sitzordnung lässt sich <b>nur einmal pro Sitzung</b> ändern. Danach ist sie bis zur nächsten Sitzung verbindlich, und die Klasse reagiert darauf.</p>'
+      + '<ul class="sc-sum"><li><b>Tische:</b> ' + esc(layoutLabel(L2)) + (L2 !== L1 ? ' (bisher ' + esc(layoutLabel(L1)) + ')' : ' (unverändert)') + '</li><li><b>Neuer Platz:</b> ' + moved + ' Auszubildende</li><li><b>Beteiligung der Klasse:</b> ' + (befs.length ? esc(befs.map(function(x){ return BEF[x.kind].label; }).join(", ")) : 'keine Befragung') + '</li><li><b>Zeit:</b> ' + (cost ? cost + ' Zeit-Token (frei: ' + T.free + ')' : 'kostet keine Zeit-Token') + '</li></ul>'
+      + '<div class="field"><label for="scf-text">Begründung</label><textarea id="scf-text" data-scf="text" style="min-height:110px" placeholder="Wir setzen … neben …, weil … Laut Input zu Peerbeziehungen bzw. Soziogramm … Die neue Aufstellung der Tische soll …">' + esc(c.text || "") + '</textarea><span class="hint">Bezieht euch auf den Input und, falls vorhanden, auf eure Befragung. Die Begründung erscheint im Verlauf.</span></div>'
+      + '<div class="popup-btns"><button class="btn" data-act="confirmback">Zurück zum Entwurf</button><button class="btn primary" data-act="confirmdo">Ja, verbindlich umsetzen</button></div></div>';
+  }
+  function seatLayout(){ if (ui.seatVer != null){ var v = seatVersions()[ui.seatVer]; return (v && v.layout) || "reihen"; } if (seatDraftOn()) return ui.seatDraft.layout; return liveLayout(); }
+  function seatMap(){ if (ui.seatVer != null){ var v = seatVersions()[ui.seatVer]; return v ? v.map : {}; } if (seatDraftOn()) return ui.seatDraft.map; return liveMap(); }
   function seatIds(L){ return layoutSeats(L || seatLayout()).map(function(s){ return s.id; }); }
   var writeChain = Promise.resolve();
   function seatMove(a, b){
     if (ui.seatVer != null) return;
     if (!seatingOpen()){ toast("Den Sitzplan könnt ihr ab Sitzung 3 verändern"); return; }
-    var before = liveMap(), m = JSON.parse(JSON.stringify(before)), L = liveLayout();
+    var drafting = seatDraftOn();
+    if (!drafting && !editMode()){ toast(seatDoneThisWindow() ? "Die Sitzordnung habt ihr in dieser Sitzung schon geändert." : "Tippt zuerst auf „Sitzordnung ändern“."); return; }
+    var before = drafting ? ui.seatDraft.map : liveMap(), m = JSON.parse(JSON.stringify(before)), L = drafting ? ui.seatDraft.layout : liveLayout();
     if (a.kind === "seat" && b.kind === "seat"){ var x = m[a.id], y = m[b.id]; if (y) m[a.id] = y; else delete m[a.id]; if (x) m[b.id] = x; else delete m[b.id]; }
     else if (a.kind === "student" && b.kind === "seat"){ Object.keys(m).forEach(function(k){ if (m[k] === a.id) delete m[k]; }); m[b.id] = a.id; }
     else if (a.kind === "seat" && b.kind === "tray"){ delete m[a.id]; }
     else return;
+    if (drafting){ ui.seatDraft.map = m; return; }
     commitSeating(before, L, m, L);
   }
   function changeLayout(L2){
@@ -2566,20 +2643,23 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     var valid = {}; layoutSeats(L).forEach(function(s){ valid[s.id] = 1; });
     var placed = {}; Object.keys(map).forEach(function(k){ if (valid[k]) placed[map[k]] = 1; });
     var unplaced = state.cases.filter(function(c){ return !placed[c.id]; });
-    var dyn = dynamics(map, L);
+    var drafting = seatDraftOn(), cMap = drafting ? liveMap() : map, cL = drafting ? liveLayout() : L, done = seatDoneThisWindow();
+    var dyn = dynamics(cMap, cL);
     var h = '<div class="seat-bar"><div class="field" style="min-width:0"><label for="f-seatver">Ansicht</label><select id="f-seatver"><option value="live"' + (!viewingOld ? " selected" : "") + '>Aktueller Sitzplan (gemeinsam)</option>' + vs.map(function(x,i){ return '<option value="' + i + '"' + (viewingOld && i === idx ? " selected" : "") + '>Gespeichert: ' + esc(fmtDate(x.date)) + ' · ' + esc(x.title) + '</option>'; }).join("") + '</select></div>'
-      + (editMode() ? '<div class="field"><label for="f-layout">Sitzordnung <span class="muted small" style="font-weight:400">· Wechsel ' + LAYOUT_COST + ' ⏱</span></label><select id="f-layout"' + (viewingOld ? " disabled" : "") + '>' + Object.keys(LAYOUTS).map(function(k){ return '<option value="' + k + '"' + (L === k ? " selected" : "") + '>' + LAYOUTS[k].label + '</option>'; }).join("") + '</select></div>' : '<div class="field"><span style="font-weight:600;font-size:.88rem">Sitzordnung</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="chip">' + esc(layoutLabel(L)) + '</span><button class="btn sm primary" data-act="sdopen"' + (viewingOld || !seatingOpen() ? ' disabled' : '') + '>Sitzordnung beschließen</button></div></div>')
+      + (editMode() ? '<div class="field"><label for="f-layout">Sitzordnung <span class="muted small" style="font-weight:400">· Wechsel ' + LAYOUT_COST + ' ⏱</span></label><select id="f-layout"' + (viewingOld ? " disabled" : "") + '>' + Object.keys(LAYOUTS).map(function(k){ return '<option value="' + k + '"' + (L === k ? " selected" : "") + '>' + LAYOUTS[k].label + '</option>'; }).join("") + '</select></div>' : '<div class="field"><span style="font-weight:600;font-size:.88rem">Sitzordnung</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' + (drafting ? '<span class="seg" role="group" aria-label="Aufstellung der Tische">' + Object.keys(LAYOUTS).map(function(k){ return '<button class="btn sm' + (L === k ? ' on' : '') + '" data-act="draftlayout" data-v="' + k + '">' + esc(layoutLabel(k)) + '</button>'; }).join("") + '</span>' : '<span class="chip">' + esc(layoutLabel(L)) + '</span><button class="btn sm" data-act="sdopen"' + (viewingOld || !seatChangeOpen() ? ' disabled' : '') + '>Klasse befragen</button><button class="btn sm primary" data-act="seatdraft"' + (viewingOld || !seatChangeOpen() ? ' disabled' : '') + '>' + (done ? 'In dieser Sitzung schon geändert' : 'Sitzordnung ändern') + '</button>') + '</div></div>')
       + '<div class="field"><label for="f-seatcolor">Anzeige</label><select id="f-seatcolor">' + (socioOpen() ? '<option value="socio"' + (seatColorEff() === "socio" ? " selected" : "") + '>Soziometrischer Status</option>' : '') + '<option value="tag"' + (seatColorEff() === "tag" ? " selected" : "") + '>Schwerpunkt</option><option value="none"' + (seatColorEff() === "none" ? " selected" : "") + '>Nur Namen</option></select></div></div>';
     if (viewingOld){ h += '<div class="banner"><span><b>' + esc(v ? v.title : "") + '</b>' + (v && v.reason ? ': ' + esc(v.reason) : '') + '</span><span style="display:flex;gap:8px;flex-wrap:wrap">' + (editMode() ? '<button class="btn sm" data-act="seatrestore">Als aktuellen Sitzplan übernehmen</button>' : '') + '<button class="btn sm ghost" data-act="seatcur">Zum aktuellen Sitzplan</button></span></div>'; }
     else if (!seatingOpen()) h += '<div class="banner info"><span><b>Erst ansehen, dann handeln.</b> In Sitzung 2 führt ihr nur die Klassensprecherwahl durch. Die Sitzordnung beschließt ihr in Sitzung 3 im Klassenteam, auf Basis des Inputs zu Peerbeziehungen. Schaut euch bis dahin an, wer wo sitzt' + (socioOpen() ? ' und welchen soziometrischen Status die Auszubildenden haben' : '') + '.</span></div>';
     else if (probeMode()) h += '<div class="banner"><span><b>Probeansicht.</b> Du hast nur Leserechte, deshalb sind deine Änderungen und Maßnahmen nur bei dir sichtbar.</span>' + (sandbox || localMeasures.length ? '<button class="btn sm ghost" data-act="probereset">Probe zurücksetzen</button>' : '') + '</div>';
-    else h += '<p class="muted small">' + (live.seating && live.seating.at ? 'Zuletzt geändert ' + esc(relTime(live.seating.at)) + ' von ' + esc(whoName(live.seating.by)) + '. ' : '') + 'Zwei Plätze nacheinander antippen oder ziehen: Einzelne Umsetzungen kosten keine Zeit. Eine neue Aufstellung der Tische beschließt ihr über „Sitzordnung beschließen“ (' + LAYOUT_COST + ' Zeit-Token, die Plätze werden ausgelost). Mit „Online speichern“ sehen es alle.</p>';
+    else if (drafting) h += '<div class="banner draft-bar"><span><b>Entwurf der neuen Sitzordnung.</b> Wählt oben die Aufstellung der Tische und setzt Auszubildende um: zwei Plätze nacheinander antippen oder ziehen. Die Klasse merkt davon noch nichts. Klassenklima und Reaktionen folgen erst nach dem Bestätigen.' + (draftMoved() || ui.seatDraft.layout !== liveLayout() ? ' <b>' + draftMoved() + ' mit neuem Platz' + (ui.seatDraft.layout !== liveLayout() ? ', neue Tische (' + LAYOUT_COST + ' ⏱)' : '') + '.</b>' : '') + '</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ghost" data-act="draftcancel">Abbrechen</button><button class="btn sm" data-act="draftreset">Entwurf zurücksetzen</button><button class="btn sm primary" data-act="draftconfirm">Bestätigen …</button></span></div>';
+    else if (editMode()) h += '<p class="muted small">' + (live.seating && live.seating.at ? 'Zuletzt geändert ' + esc(relTime(live.seating.at)) + ' von ' + esc(whoName(live.seating.by)) + '. ' : '') + 'Dozierende: Zwei Plätze nacheinander antippen oder ziehen setzt sofort um. Mit „Online speichern“ sehen es alle.</p>';
+    else h += '<p class="muted small">' + (live.seating && live.seating.at ? 'Zuletzt geändert ' + esc(relTime(live.seating.at)) + ' von ' + esc(whoName(live.seating.by)) + '. ' : '') + (done ? 'Die Sitzordnung habt ihr in dieser Sitzung schon geändert. Die nächste Änderung ist ab der nächsten Sitzung möglich. ' : 'Einmal pro Sitzung könnt ihr die Sitzordnung ändern: Mit „Sitzordnung ändern“ entwerft ihr die Aufstellung der Tische und wer wo sitzt, und erst mit dem Bestätigen wird sie wirksam. Plätze umsetzen kostet keine Zeit, eine neue Aufstellung der Tische ' + LAYOUT_COST + ' Zeit-Token. ') + 'Antippen einer Person öffnet ihre Schülerakte.</p>';
     if (ui.seatSave && editMode()) h += '<div class="seat-save"><div class="field"><label for="seat-title">Name der Version</label><input id="seat-title" value="Sitzplan ' + esc(fmtDate(todayISO())) + '"></div><div class="field"><label for="seat-reason">Begründung (Maßnahme)</label><textarea id="seat-reason" placeholder="Warum wurde umgesetzt? Welche Wirkung erwartet ihr?"></textarea></div><div style="display:flex;gap:8px"><button class="btn primary" data-act="seatsave">Festhalten</button><button class="btn ghost" data-act="seatsavecancel">Abbrechen</button></div></div>';
     h += '<div class="seat-layout"><div style="min-width:0">' + roomHtml(map, L);
     if (seatColorEff() === "socio") h += '<div class="legend" style="margin-top:10px"><span><i class="so-badge b-beliebt">★</i>beliebt</span><span><i class="so-badge b-abgelehnt">✕</i>abgelehnt</span><span><i class="so-badge b-vernachlaessigt">○</i>vernachlässigt</span><span><i class="so-badge b-kontrovers">±</i>kontrovers</span><span><i class="lg-avg"></i>durchschnittlich</span></div>';
     if (unplaced.length || !viewingOld) h += '<div class="tray" data-drop="tray"><p class="lbl">Ohne Platz</p><div class="chips">' + (unplaced.length ? unplaced.map(function(c){ var sel = ui.seatSel && ui.seatSel.kind === "student" && ui.seatSel.id === c.id; return '<button class="chip chip-av' + (sel ? " sel" : "") + '" draggable="true" data-act="seatstu" data-id="' + esc(c.id) + '" data-dragstu="' + esc(c.id) + '">' + avatarHtml(c, 20) + esc(firstName(c)) + '</button>'; }).join("") : '<span class="muted small">Alle haben einen Platz. Einen Platz hierher ziehen, um ihn frei zu machen.</span>') + '</div></div>';
     if (editMode() && !viewingOld) h += '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn sm" data-act="seatsaveask">Aktuellen Stand als Version festhalten</button>' + (ui.confirmReset ? '<span class="small">Sitzplan, Maßnahmen und Entwicklungen für alle löschen?</span><button class="btn sm danger" data-act="resetyes">Ja, auf Normalzustand zurücksetzen</button><button class="btn sm" data-act="resetno">Abbrechen</button>' : '<button class="btn sm danger" data-act="resetall">Auf Normalzustand zurücksetzen</button>') + '</div>';
-    h += '</div><aside class="seat-side">' + climateHtml(map, L) + (function(){ var sl = soziLatest(); return sl ? '<div class="sg-side"><p class="lbl">Soziogramm vom ' + esc(fmtDate(localDate(sl.at))) + '</p>' + soziHtml(sl.result, true) + '</div>' : ''; })()
+    h += '</div><aside class="seat-side">' + (drafting ? '<p class="draft-note">Entwurf: Die Werte zeigen den aktuellen Stand. Die Wirkung eurer neuen Sitzordnung seht ihr nach dem Bestätigen.</p>' : '') + climateHtml(cMap, cL) + (function(){ var sl = soziLatest(); return sl ? '<div class="sg-side"><p class="lbl">Soziogramm vom ' + esc(fmtDate(localDate(sl.at))) + '</p>' + soziHtml(sl.result, true) + '</div>' : ''; })()
       + '<div class="dyn"><p class="lbl">Gerade in der Klasse</p>' + (dyn.length ? (function(){ function one(x){ return '<div class="dyn-i t' + (x.tone === "+" ? "p" : x.tone === "-" ? "m" : "o") + '"><b>' + esc(x.title) + '</b><span>' + esc(x.text) + '</span></div>'; } return dyn.slice(0,4).map(one).join("") + (dyn.length > 4 ? '<details class="more"><summary>' + (dyn.length - 4) + ' weitere</summary><div class="dyn" style="margin-top:8px">' + dyn.slice(4).map(one).join("") + '</div></details>' : ''); })() : '<p class="muted small">Keine besonderen Dynamiken.</p>') + '</div>'
       + '<button class="btn primary" data-act="newmeasure" style="justify-self:start">Maßnahme ergreifen</button></aside></div>';
     return h;
@@ -2655,7 +2735,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
   // Dieselbe simulierte anonyme Befragung wie in der Präsentation zu Sitzung 3 (Folie „Soziogramm der E10a“):
   // je 3 Wahlen „Neben wem sitzt du gern?“ (LM) und bis zu 3 „Neben wem lieber nicht?“ (LL).
   var SOZIO_NOM = {
-    LM:{jonas:["paul","yusuf","max"], mia:["sarah","max","deniz"], paul:["jonas","max","marco"], tim:["sascha","florian","leon"], lukas:["niklas","deniz","jonas"], nico:["jonas","marco","deniz"], sarah:["mia","max","yusuf"], leon:["florian","sascha","deniz"], yusuf:["jonas","sascha","paul"], dennis:["nico","deniz","marco"], marco:["nico","paul","jonas"], sascha:["yusuf","leon","max"], max:["paul","jonas","sarah"], florian:["niklas","yusuf","mia"], deniz:["nico","yusuf","max"], niklas:["lukas","nico","paul"]},
+    LM:{jonas:["paul","yusuf","max"], mia:["sarah","max","deniz"], paul:["jonas","max","marco"], tim:["sascha","florian","leon"], lukas:["niklas","deniz","jonas"], nico:["jonas","marco","deniz"], sarah:["mia","max","yusuf"], leon:["florian","sascha","deniz"], yusuf:["jonas","sascha","paul"], dennis:["nico","marco","leon"], marco:["nico","paul","jonas"], sascha:["yusuf","leon","max"], max:["paul","jonas","sarah"], florian:["niklas","yusuf","mia"], deniz:["nico","yusuf","max"], niklas:["lukas","nico","paul"]},
     LL:{jonas:["dennis"], mia:["nico","dennis"], paul:["nico","leon"], tim:["nico"], lukas:["marco"], nico:["florian","sarah","niklas"], sarah:["nico","dennis"], leon:["dennis"], yusuf:["dennis"], dennis:["max","deniz","mia"], marco:[], sascha:["nico"], max:["dennis","deniz"], florian:["nico","dennis","deniz"], deniz:["dennis","sascha"], niklas:[]}
   };
   var SOZIO_ORDER = ["max","jonas","paul","yusuf","sarah","mia","florian","leon","sascha","tim","marco","nico","deniz","dennis","niklas","lukas"];
@@ -2760,7 +2840,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     return '<div class="scrim" data-act="closesozio"></div><div class="popup sg-pop" role="dialog" aria-modal="true" aria-label="Soziogramm">'
       + '<div class="sg-head"><div><p class="eyebrow">Ergebnis der Klassenbefragung · ' + esc(fmtDate(localDate(m.at), true)) + '</p><h2>Soziogramm der ' + esc(state.meta.className) + '</h2></div>' + soziModes() + '</div>'
       + '<div class="sg-pop-grid"><div class="sg-main"><div class="sg-legend"><span class="chip" style="background:var(--school-base);color:#fff;border-color:transparent">Vertraulich befragt</span></div>' + soziLegend() + soziSvg(s, {big:true, mode:ui.sgMode || "lm", focus:ui.sgFocus || null, prefix:"sgp"}) + '</div>'
-      + '<div class="sg-sidepanel">' + soziFindings(s, ui.sgFocus || null) + '<p class="muted small">Nutzt das Soziogramm für den Sitzplan: Wer braucht eine Ankerperson? Welche Paare tragen sich gegenseitig, welche Konstellationen solltet ihr entschärfen? Einzelne Umsetzungen kosten keine Zeit.</p></div></div>'
+      + '<div class="sg-sidepanel">' + soziFindings(s, ui.sgFocus || null) + '<p class="muted small">Nutzt das Soziogramm für den Sitzplan: Wer braucht eine Ankerperson? Welche Paare tragen sich gegenseitig, welche Konstellationen solltet ihr entschärfen? Plätze umsetzen kostet keine Zeit, die Sitzordnung ändert ihr aber nur einmal pro Sitzung.</p></div></div>'
       + '<div class="popup-btns"><button class="btn" data-act="sozitoseat">Zum Sitzplan</button><button class="btn primary" data-act="closesozio">Schließen</button></div></div>';
   }
   function surveyHtml(r){
@@ -2819,14 +2899,14 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
   }
   function renderDecide(){
     var sd = ui.seatDecide, T = tokenState(), L = liveLayout(), sel = sd.layout || L, w = currentWindow(), week = surveysIn(w), all = surveysIn(null), ks = wahlWinner();
-    var h = '<div class="scrim" data-act="sdclose"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="Sitzordnung beschließen"><header><h2>Sitzordnung beschließen</h2><button class="btn ghost" data-act="sdclose">Schließen</button></header><div class="form">'
-      + '<div class="tokbox"><div><b>Zeit diese Woche</b><span class="muted small">Jede Befragung kostet Zeit. Eine neue Aufstellung der Tische kostet ' + LAYOUT_COST + ' Zeit-Token.</span></div><b class="mono">' + T.free + ' / ' + T.total + ' frei</b></div>'
+    var h = '<div class="scrim" data-act="sdclose"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="Klasse zur Sitzordnung befragen"><header><h2>Klasse befragen</h2><button class="btn ghost" data-act="sdclose">Schließen</button></header><div class="form">'
+      + '<div class="tokbox"><div><b>Zeit diese Woche</b><span class="muted small">Jede Befragung kostet Zeit. Danach ändert ihr die Sitzordnung einmal pro Sitzung über „Sitzordnung ändern“ (neue Aufstellung der Tische ' + LAYOUT_COST + ' Zeit-Token, Plätze umsetzen kostenlos).</span></div><b class="mono">' + T.free + ' / ' + T.total + ' frei</b></div>'
       + '<div class="sd-theory"><p class="lbl">Wendet den Input zu Peerbeziehungen an</p><ul>'
       + '<li>Welche Funktionen haben Peergroups für Jugendliche, und was heißt das für die Frage, wer mit wem in Kontakt kommt?</li>'
       + '<li>Wer droht in welcher Aufstellung am Rand zu stehen, wer bestimmt die Stimmung?</li>'
       + '<li>Wessen Stimme hört ihr bei welcher Beteiligungsform, und wessen nicht (Konformität, Meinungsführer)?</li>'
       + '<li>Wie viel Mitbestimmung braucht eine Klasse von Auszubildenden, und wo entscheidet ihr als Lehrkräfte?</li></ul></div>';
-    h += '<section class="sd-step"><h3>1 · Vorher die Klasse beteiligen? <span class="muted small" style="font-weight:400">(freiwillig)</span></h3>';
+    h += '<section class="sd-step"><h3>Die Klasse beteiligen? <span class="muted small" style="font-weight:400">(freiwillig)</span></h3>';
     Object.keys(BEF).forEach(function(k){
       var b = BEF[k], doneW = week.filter(function(x){ return x.kind === k; })[0], last = doneW || all.filter(function(x){ return x.kind === k; })[0];
       var blocked = (k === "bef_ks" && !ks) || (!probeMode() && b.cost > T.free) || !!doneW;
@@ -2837,10 +2917,8 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
       h += '</div>';
     });
     h += '<p class="muted small">Ihr könnt auch ohne Befragung beschließen. Überlegt, was das für die Klasse bedeutet.</p></section>';
-    h += '<section class="sd-step"><h3>2 · Beschluss im Klassenteam</h3><p class="muted small">Gemeint ist die Aufstellung der Tische. Wer wo sitzt, wird nach dem Beschluss ausgelost. Einzelne Auszubildende könnt ihr danach jederzeit ohne Zeitaufwand umsetzen.</p><div class="mopts">'
-      + Object.keys(LAYOUTS).map(function(k){ return '<label class="mopt' + (sel === k ? ' on' : '') + '"><input type="radio" name="sdlay" data-sdl="' + k + '"' + (sel === k ? ' checked' : '') + '><span><b>' + esc(layoutLabel(k)) + (k === L ? ' <span class="muted small" style="font-weight:400">· aktuell</span>' : ' <span class="tcost' + (LAYOUT_COST > T.free && !probeMode() ? ' no' : '') + '">' + LAYOUT_COST + ' ⏱</span>') + '</b></span></label>'; }).join("") + '</div>'
-      + '<div class="field"><label for="sd-text">Begründung</label><textarea id="sd-text" data-sd="text" style="min-height:120px" placeholder="Wir haben uns für … entschieden, weil … Laut Input zu Peerbeziehungen … Die Klasse haben wir (nicht) beteiligt, weil …">' + esc(sd.text || "") + '</textarea><span class="hint">Bezieht euch auf den Input und, falls vorhanden, auf eure Befragung. Die Begründung erscheint unter „Meldungen & Maßnahmen“.</span></div></section>'
-      + '</div><footer><span class="muted small">' + (probeMode() ? 'Nur Leserechte: Der Beschluss bleibt eine Probe bei dir.' : '') + '</span><button class="btn primary" data-act="sddecide">' + (sel === L ? 'Beschließen (Tische bleiben)' : 'Beschließen und Plätze auslosen') + '</button></footer></aside>';
+    h += '<section class="sd-step"><h3>Danach: Sitzordnung ändern</h3><p class="muted small">Ihr entwerft die Aufstellung der Tische und wer wo sitzt direkt im Sitzplan. Erst mit dem Bestätigen wird die Sitzordnung wirksam, und das geht nur einmal pro Sitzung.</p><button class="btn primary" data-act="sdtodraft" style="justify-self:start"' + (seatChangeOpen() ? '' : ' disabled') + '>' + (seatDoneThisWindow() ? 'In dieser Sitzung schon geändert' : 'Zum Entwurf der Sitzordnung') + '</button></section>'
+      + '</div><footer><span class="muted small">' + (probeMode() ? 'Nur Leserechte: Befragungen bleiben eine Probe bei dir.' : '') + '</span><button class="btn" data-act="sdclose">Schließen</button></footer></aside>';
     return h;
   }
   function renderMeasure(){
@@ -2859,7 +2937,8 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
       h += unlocked ? '<div class="budget"><span>Förderstunden pro Woche</span><span class="budget-bar"><i style="width:' + Math.min(100, Math.round(used / Math.max(1,budget) * 100)) + '%"></i></span><b class="mono">' + used + ' / ' + budget + ' verplant</b></div>'
         : '<div class="banner"><span><b>Noch gesperrt.</b> Förderstunden stehen erst zur Verfügung, wenn die Schulleitung sie freigegeben hat.</span></div>';
     }
-    h += '<div class="mopts">' + cat.items.map(function(x){ var notyet = !measureAllowed(x.k), used1 = x.once && wahlDone(), locked = (x.lock && !unlocked) || notyet || used1; return '<label class="mopt' + (m.kind === x.k ? ' on' : '') + (locked ? ' locked' : '') + '"><input type="radio" name="mkind" id="mk-' + x.k + '" data-mk="' + x.k + '"' + (m.kind === x.k ? ' checked' : '') + (locked ? ' disabled' : '') + '><span><b>' + esc(x.label) + ' <span class="tcost' + (tokenCost(x.k) > T.free ? ' no' : '') + '">' + tokenCost(x.k) + ' ⏱</span></b><span class="muted small">' + esc(x.d) + (used1 ? ' <b>Bereits durchgeführt.</b>' : notyet && actionsOpen() ? ' <b>Ab Sitzung 3.</b>' : '') + '</span>' + (m.kind === x.k && x.x ? '<span class="mexpl small">' + esc(x.x) + '</span>' : '') + '</span></label>'; }).join("") + '</div>'
+    h += '<div class="mopts">' + cat.items.map(function(x){ var notyet = !measureAllowed(x.k), used1 = x.once && wahlDone(), locked = (x.lock && !unlocked) || notyet || used1; return '<label class="mopt' + (m.kind === x.k ? ' on' : '') + (locked ? ' locked' : '') + '"><input type="radio" name="mkind" id="mk-' + x.k + '" data-mk="' + x.k + '"' + (m.kind === x.k ? ' checked' : '') + (locked ? ' disabled' : '') + '><span><b>' + esc(x.label) + ' <span class="tcost' + (tokenCost(x.k) > T.free ? ' no' : '') + '">' + tokenCost(x.k) + ' ⏱</span></b><span class="muted small">' + esc(x.d) + (used1 ? ' <b>Bereits durchgeführt.</b>' : notyet && actionsOpen() ? ' <b>Ab Sitzung ' + (x.from || 3) + '.</b>' : '') + '</span></span></label>'; }).join("") + '</div>'
+      + (it && it.k === "suizid" ? '<div class="banner info"><span><b>Sorge ansprechen in fünf Schritten.</b> Rahmen schaffen · Beobachtung statt Deutung · Zuhören und Pausen aushalten · direkt und konkret fragen („Hast du Gedanken, dir das Leben zu nehmen?“) · nächsten Schritt verbindlich machen. Keine Geheimhaltung versprechen, bei akuter Gefahr nicht allein lassen. Beschreibt unten, wer das Gespräch führt, wo und wann, und wie ihr euch vorbereitet. Was danach geschieht, entscheidet ihr anhand der Antwort mit weiteren Maßnahmen.</span></div>' : '')
       + (it && it.k === "bef_sozio" ? '<div class="banner info"><span><b>Soziometrische Befragung.</b> Alle 16 Auszubildenden beantworten vertraulich und mit ihrem Namen zwei Fragen: Neben wem sitzt du gern (drei Namen)? Neben wem lieber nicht (bis zu drei)? Das Ergebnis erscheint als Soziogramm, auch neben dem Sitzplan. Beschreibt unten, wie ihr die Befragung einführt und mit den Ergebnissen umgeht.</span></div>' : '') + (it && it.k === "wahl" ? '<div class="banner info"><span><b>Zur Wahl stehen:</b> ' + wahlSpec().map(function(x){ return esc(firstName(caseById(x.student))); }).join(", ") + '. Alle 16 Auszubildenden stimmen geheim ab. Wer die meisten Stimmen hat, wird Klassensprecher/in, die oder der Zweite übernimmt die Stellvertretung. Beschreibt unten, wie ihr die Wahl vorbereitet und durchführt.</span></div>' : it && it.all && it.k !== "bef_sozio" ? '<div class="banner info"><span><b>Gilt für die ganze Klasse.</b> Beschreibt unten, welche Punkte der Vertrag enthält und wie ihr ihn mit der Klasse erarbeitet.</span></div>' : '<div class="field"><span style="font-weight:600;font-size:.88rem">Für wen?' + (it && it.max ? ' <span class="muted small">(höchstens ' + it.max + ')</span>' : '') + '</span><div class="checks">' + state.cases.map(function(c){ return '<label><input type="checkbox" id="m-st-' + esc(c.id) + '" data-mst="' + esc(c.id) + '"' + (m.students.indexOf(c.id) >= 0 ? " checked" : "") + '> ' + esc(firstName(c)) + '</label>'; }).join("") + '</div></div>')
       + (it && it.cost && unlocked ? '<p class="small ' + (over ? 'w-deny' : 'muted') + '" style="text-align:left">' + (over ? 'Nicht genug Förderstunden: ' : 'Kosten: ') + cost + ' Stunde' + (cost === 1 ? '' : 'n') + ' pro Woche, noch frei: ' + Math.max(0, budget - used) + '</p>' : '')
       + (tooMany ? '<p class="small w-deny" style="text-align:left">Zu viele Personen für diese Form.</p>' : '')
@@ -2870,12 +2949,12 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
   }
   function submitMeasure(){
     var m = ui.measure; if (!m || !m.text.trim() || (!m.students.length && !(MKIND[m.kind] && MKIND[m.kind].all))) return;
-    if (!actionsOpen() || !measureAllowed(m.kind)){ toast("Diese Maßnahme ist ab Sitzung 3 möglich"); return; }
+    if (!actionsOpen() || !measureAllowed(m.kind)){ toast("Diese Maßnahme ist ab Sitzung " + ((MKIND[m.kind] && MKIND[m.kind].from) || 3) + " möglich"); return; }
     if (BEF[m.kind] && surveysIn(currentWindow()).some(function(x){ return x.kind === m.kind; })){ toast("Diese Befragung habt ihr diese Woche schon durchgeführt"); return; }
     if (MKIND[m.kind] && MKIND[m.kind].once && wahlDone()){ toast("Die Klassensprecherwahl hat bereits stattgefunden"); return; }
     var itm0 = MKIND[m.kind]; if (itm0 && tokenCost(itm0.k) > tokenState().free){ toast("Dafür reicht eure Zeit diese Woche nicht"); return; }
     var itm = MKIND[m.kind]; if (itm && itm.all) m.students = state.cases.map(function(c){ return c.id; }); if (!itm || (itm.lock && !foerderUnlocked())) return; var hrs = measureCost(itm, m.students); if (hrs && foerderUsed() + hrs > foerderBudget()) return; if (itm.max && m.students.length > itm.max) return;
-    var doc = {at:nowISO(), by:myId || "", hours:hrs, tokens:tokenCost(m.kind), kind:m.kind, text:m.text.trim(), students:m.students.slice(), reactions:m.students.map(function(s){ return {student:s, text:reactionFor(s, m.kind, m.text)}; }).filter(function(r){ return r.text; })};
+    var doc = {at:nowISO(), by:myId || "", hours:hrs, tokens:tokenCost(m.kind), kind:m.kind, text:m.text.trim(), students:m.students.slice(), reactions:m.students.map(function(s){ return {student:s, text:reactionFor(s, m.kind)}; }).filter(function(r){ return r.text; })};
     if (m.kind === "bef_sozio"){ doc.result = soziResult(); doc.reactions = []; doc.students = []; ui.soziShow = doc; }
     if (m.kind === "wahl"){ doc.result = wahlResult(); doc.reactions = wahlReactions(doc.result); ui.wahlShow = doc; }
     try { if (m.team) localStorage.setItem(TEAM_KEY, m.team); } catch(e){}
@@ -2924,9 +3003,9 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
       + '<div style="display:grid;gap:6px"><span class="upd-type' + (/^(Vorfall|Beschwerde)/.test(u.type) ? " t-vorfall" : "") + '" style="justify-self:start">' + esc(u.type) + '</span><h2>' + esc(u.title) + '</h2></div>'
       + String(u.text||"").split(/\n\s*\n/).map(function(p){ return '<p class="txt">' + esc(p) + '</p>'; }).join("")
       + ((u.students||[]).length ? '<section><p class="lbl">Beteiligt</p><div class="chips">' + u.students.map(function(id){ var c = caseById(id); return c ? '<button class="chip chip-av" data-act="viewcase" data-id="' + esc(c.id) + '">' + avatarHtml(c, 20) + esc(c.name) + '</button>' : ''; }).join("") + '</div></section>' : '')
-      + (u.kritik && editMode() ? '<p class="muted small">Automatisch erzeugt aus den gespeicherten Maßnahmen des Teams. Zeitpunkt in den Einstellungen.</p>' : '') + (u.task && !taskOpen(u) ? '<section class="team-task locked"><p class="lbl">Für die Teamsitzung</p><p class="txt muted">Der Auftrag an das Lehrerklassenteam erscheint am Tag der Sitzung.</p></section>' : '') + (u.task && taskOpen(u) ? '<section class="team-task"><p class="lbl" style="color:var(--accent)">Für die Teamsitzung</p><p class="txt">' + esc(u.task) + '</p></section>' : '')
+      + (u.kritik && editMode() ? '<p class="muted small">Automatisch erzeugt aus den gespeicherten Maßnahmen des Teams. Zeitpunkt in den Einstellungen.</p>' : '') + (u.auto && editMode() ? '<p class="muted small">Automatische Meldung: Sie erscheint am Tag von Sitzung 8 nur dann, wenn bis dahin niemand Lukas mit der Maßnahme „Nach Suizidgedanken fragen“ angesprochen hat. Abschalten in den Einstellungen.</p>' : '') + (u.task && !taskOpen(u) ? '<section class="team-task locked"><p class="lbl">Für die Teamsitzung</p><p class="txt muted">Der Auftrag an das Lehrerklassenteam erscheint am Tag der Sitzung.</p></section>' : '') + (u.task && taskOpen(u) ? '<section class="team-task"><p class="lbl" style="color:var(--accent)">Für die Teamsitzung</p><p class="txt">' + esc(u.task) + '</p></section>' : '')
       + (n ? '<section><p class="lbl">Thema in</p><div class="chips"><button class="chip" data-act="gosess" data-id="' + esc(u.session) + '">Sitzung ' + n + ' · ' + esc(state.sessions[n-1].title) + '</button></div></section>' : '')
-      + '</div><footer><button class="btn" data-act="newmeasure" data-students="' + esc((u.students||[]).join(",")) + '">Maßnahme ergreifen</button>' + (editMode() && db && !u.kritik ? '<button class="btn primary" data-act="editupd" data-id="' + esc(u.id) + '">Bearbeiten</button>' : '') + '</footer></aside>';
+      + '</div><footer><button class="btn" data-act="newmeasure" data-students="' + esc((u.students||[]).join(",")) + '">Maßnahme ergreifen</button>' + (editMode() && db && !u.kritik && !u.auto ? '<button class="btn primary" data-act="editupd" data-id="' + esc(u.id) + '">Bearbeiten</button>' : '') + '</footer></aside>';
   }
   function renderUpdEdit(){
     var u = ui.uDraft; if (!u) return "";
@@ -2934,7 +3013,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
       + '<div class="field"><label for="u-title">Überschrift</label><input id="u-title" data-uf="title" value="' + esc(u.title) + '"></div>'
       + '<div class="row2"><div class="field"><label for="u-type">Art</label><select id="u-type" data-uf="type">' + UTYPES.map(function(t){ return '<option' + (u.type === t ? " selected" : "") + '>' + t + '</option>'; }).join("") + '</select></div>'
       + '<div class="field"><label for="u-session">Thema in Sitzung</label><select id="u-session" data-uf="session"><option value="">–</option>' + state.sessions.map(function(s,i){ return '<option value="' + esc(s.id) + '"' + (u.session === s.id ? " selected" : "") + '>' + (i+1) + ' · ' + esc(fmtDate(s.date)) + ' · ' + esc(s.title) + '</option>'; }).join("") + '</select></div></div>'
-      + '<div class="field"><label for="u-date">Freigabe für Studierende am (Standard: Tag vor der Sitzung)</label><input type="date" id="u-date" data-uf="date" value="' + esc(u.date) + '"><span class="hint">Bis dahin liegt die Meldung nur im Dozierendenbereich und ist für Studierende nicht abrufbar.</span></div>'
+      + '<div class="field"><label for="u-date">Freigabe für Studierende am (Standard: Tag der Sitzung)</label><input type="date" id="u-date" data-uf="date" value="' + esc(u.date) + '"><span class="hint">Bis dahin liegt die Meldung nur im Dozierendenbereich und ist für Studierende nicht abrufbar.</span></div>'
       + '<div class="field"><label for="u-text">Meldung</label><textarea id="u-text" data-uf="text" style="min-height:200px">' + esc(u.text) + '</textarea><span class="hint">Leerzeile = neuer Absatz</span></div>'
       + '<div class="field"><label for="u-task">Auftrag für die Teamsitzung</label><textarea id="u-task" data-uf="task">' + esc(u.task) + '</textarea></div>'
       + '<div class="field"><span style="font-weight:600;font-size:.88rem">Beteiligte</span><div class="checks">' + state.cases.map(function(c){ return '<label><input type="checkbox" id="u-st-' + esc(c.id) + '" data-ust="' + esc(c.id) + '"' + ((u.students||[]).indexOf(c.id) >= 0 ? " checked" : "") + '> ' + esc(firstName(c)) + '</label>'; }).join("") + '</div></div>'
@@ -2979,11 +3058,11 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
   var TOUR = [
     {tab:"plan", sel:"nav.tabs", t:"Navigation", x:"Hier wechselt ihr zwischen dem Semesterplan und eurer Klasse E10a."},
     {tab:"plan", sel:".sess", t:"Semesterplan", x:"Alle 14 Sitzungen mit Themen und dem Auftrag für eure Teamsitzung. „Details“ klappt Lernziele, Theorien und Literatur auf."},
-    {tab:"plan", sel:".upd", t:"Meldung aus der Klasse", x:"Jede Woche passiert etwas in der E10a. Am Tag vor der Sitzung ploppt eine neue Meldung auf: ein Vorfall, eine Nachricht von Eltern, Betrieb oder Schulleitung. Sie ist Ausgangspunkt eurer Teamsitzung."},
+    {tab:"plan", sel:".upd", t:"Meldung aus der Klasse", x:"Jede Woche passiert etwas in der E10a. Am Tag der Sitzung ploppt eine neue Meldung auf: ein Vorfall, eine Nachricht von Eltern, Betrieb oder Schulleitung. Sie ist Ausgangspunkt eurer Teamsitzung."},
     {tab:"klasse", view:"info", sel:".ticker", t:"Neues aus der Klasse", x:"Der Ticker zeigt die Meldungen der Woche und was zuletzt in der Klasse passiert ist. Antippen öffnet die ganze Meldung."},
     {tab:"klasse", view:"info", sel:".cview-seg", t:"Alles zur Klasse", x:"Überblick, Schülerakten, Klassenliste, Sitzplan sowie Meldungen & Maßnahmen: Hier arbeitet ihr als Lehrerklassenteam."},
     {tab:"klasse", view:"cards", sel:".student", t:"Eure Klasse", x:"16 Auszubildende mit ausführlicher Schülerakte. Jede Person ist Aufhänger für ein Seminarthema."},
-    {tab:"klasse", view:"seat", sel:".room", t:"Gemeinsamer Sitzplan", x:"Tippt zwei Plätze nacheinander an oder zieht sie mit der Maus. Der Sitzplan gilt für alle: Sobald ihr oben auf „Online speichern“ tippt, sehen die anderen im Team euren Stand."},
+    {tab:"klasse", view:"seat", sel:".room", t:"Gemeinsamer Sitzplan", x:"Einmal pro Sitzung könnt ihr die Sitzordnung ändern: Tippt auf „Sitzordnung ändern“, wählt die Aufstellung der Tische und setzt um (zwei Plätze antippen oder ziehen). Erst wenn ihr bestätigt, reagiert die Klasse. Mit „Online speichern“ sehen die anderen im Team euren Stand."},
     {tab:"klasse", view:"seat", sel:".seat-side", t:"Folgen eurer Entscheidungen", x:"Jede Umsetzung verändert das Klassenklima und löst neue Entwicklungen aus, gute wie schlechte."},
     {tab:"klasse", view:"seat", sel:".seat-side [data-act=newmeasure]", t:"Maßnahmen ergreifen", x:"Gespräch, Förderplan, Klassenregel oder Workshop: Die Schülerinnen und Schüler reagieren auf das, was ihr tut."},
     {sel:"header.bar .tokpill", t:"Zeit ist knapp", x:"Jede Maßnahme kostet Zeit-Token. Pro Woche habt ihr nur wenige, nicht genutzte verfallen. Manche Ereignisse bringen zusätzliche Zeit. Wählt also gut aus."},
@@ -3143,7 +3222,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     function codeToken(code){ if (!code) return Promise.reject(err(401)); return open(C.tokenStudents, code).catch(function(){ throw err(401, "Kurs-Code stimmt nicht"); }); }
     function dozToken(pass){ return open(C.tokenLecturer, pass).catch(function(){ throw err(401, "Passwort stimmt nicht"); }); }
     function berlinToday(){ try { return new Intl.DateTimeFormat("en-CA", {timeZone:"Europe/Berlin", year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date()); } catch(e){ return todayISO(); } }
-    function released(intern){ var t = berlinToday(); return (intern.updates || []).filter(function(u){ return u.date && u.date <= t; }).map(function(u){ var o = pubShape(u); o.id = u.id; return o; }).sort(function(a, b){ return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; }); }
+    function released(intern){ var t = berlinToday(); return (intern.updates || []).filter(function(u){ var d = relDate(u); return d && d <= t; }).map(function(u){ var o = pubShape(u); o.id = u.id; return o; }).sort(function(a, b){ return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; }); }
     function readIntern(d, pass){ if (!d.intern) return Promise.resolve({updates:[], ideas:[]}); return open(d.intern, pass).then(JSON.parse); }
     function pub(d){ return {seating:d.seating || null, events:d.events || [], measures:d.measures || [], updates:d.updates || [], plan:d.plan || null}; }
     // Beim Öffnen: Kurs-Code (falls gespeichert) entsperrt den Schlüssel für aktuelle Lesezugriffe
@@ -3310,6 +3389,14 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     if (act === "askdelidea"){ ui.confirmDel = t.getAttribute("data-id"); render(); return; }
     if (act === "dodelidea"){ var iid = t.getAttribute("data-id"); ui.confirmDel = null; if (db) db.doc("intern/board/ideas/" + iid).delete(); render(); return; }
     if (act === "viewupd"){ ui.viewCase = null; ui.viewUpd = t.getAttribute("data-id"); render(); return; }
+    if (act === "seatdraft"){ startSeatDraft(); render(); return; }
+    if (act === "sdtodraft"){ ui.seatDecide = null; startSeatDraft(); render(); window.scrollTo(0, 0); return; }
+    if (act === "draftcancel"){ ui.seatDraft = null; ui.seatSel = null; ui.seatConfirm = null; render(); return; }
+    if (act === "draftreset"){ if (ui.seatDraft){ ui.seatDraft = {map:JSON.parse(JSON.stringify(liveMap())), layout:liveLayout()}; ui.seatSel = null; } render(); return; }
+    if (act === "draftlayout"){ draftLayout(t.getAttribute("data-v")); ui.seatSel = null; render(); return; }
+    if (act === "draftconfirm"){ if (!draftChanged()){ toast("Ihr habt am Entwurf noch nichts verändert"); return; } ui.seatSel = null; ui.seatConfirm = ui.seatConfirm || {text:ui._scfText || ""}; render(); var ta = document.getElementById("scf-text"); if (ta) ta.focus({preventScroll:true}); return; }
+    if (act === "confirmback"){ ui.seatConfirm = ui.seatConfirm ? {text:ui.seatConfirm.text, hidden:true} : null; var keepTxt = ui.seatConfirm; ui.seatConfirm = null; ui._scfText = keepTxt ? keepTxt.text : ""; render(); return; }
+    if (act === "confirmdo"){ doSeatConfirm(); return; }
     if (act === "showsozio"){ ui.sgFocus = null; ui.soziShow = soziLatest(); render(); return; }
     if (act === "sgmode"){ ui.sgMode = t.getAttribute("data-v"); render(); return; }
     if (act === "sgfocus"){ var fid = t.getAttribute("data-id") || null; if (!ui.soziShow){ ui.soziShow = soziLatest(); ui.sgFocus = fid; } else ui.sgFocus = ui.sgFocus === fid ? null : fid; render(); return; }
@@ -3325,13 +3412,14 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     if (act === "popupread"){ ui.popup = null; ui.viewUpd = t.getAttribute("data-id"); render(); return; }
     if (act === "closeupd"){ ui.viewUpd = null; render(); if (tourLater){ tourLater = false; setTimeout(tourStart, 200); } return; }
     if (act === "editupd"){ var eu = findUpd(t.getAttribute("data-id")); if (!eu) return; ui.viewUpd = null; ui.uDraft = JSON.parse(JSON.stringify(eu)); ui.editing = {kind:"update", id:eu.id}; ui.confirmDel = null; render(); return; }
-    if (act === "addupd"){ if (!db) return; var sid = t.getAttribute("data-sid") || ""; var sx = state.sessions.filter(function(x){ return x.id === sid; })[0]; ui.uDraft = {id:uid("u"), session:sid, date:sx ? dayBefore(sx.date) : todayISO(), type:"Beobachtung", title:"", text:"", task:"", students:[]}; ui.editing = {kind:"update", id:ui.uDraft.id}; render(); return; }
+    if (act === "addupd"){ if (!db) return; var sid = t.getAttribute("data-sid") || ""; var sx = state.sessions.filter(function(x){ return x.id === sid; })[0]; ui.uDraft = {id:uid("u"), session:sid, date:sx ? sx.date : todayISO(), type:"Beobachtung", title:"", text:"", task:"", students:[]}; ui.editing = {kind:"update", id:ui.uDraft.id}; render(); return; }
     if (act === "saveupd"){ var ud = ui.uDraft; if (!ud || !db) return; db.doc("intern/board/updates/" + ud.id).set(pubShape(ud)).then(function(){ toast(ud.date > todayISO() ? "Gespeichert – für Studierende ab " + fmtDate(ud.date) : "Gespeichert und für Studierende freigegeben"); }, function(){ toast("Speichern hat nicht geklappt"); }); ui.editing = null; ui.uDraft = null; render(); return; }
     if (act === "askdelupd"){ ui.confirmDel = ui.uDraft && ui.uDraft.id; render(); return; }
     if (act === "dodelupd"){ var dd = ui.uDraft; if (dd && db){ db.doc("intern/board/updates/" + dd.id).delete().then(function(){ return db.doc("updates/" + dd.id).delete(); }).catch(function(){}); } ui.editing = null; ui.uDraft = null; ui.confirmDel = null; render(); return; }
     if (act === "seat" || act === "seatstu"){
       var me = act === "seat" ? {kind:"seat", id:t.getAttribute("data-seat")} : {kind:"student", id:t.getAttribute("data-id")};
       if (ui.seatVer != null){ toast("Gespeicherte Versionen lassen sich nicht ändern"); return; }
+      if (!seatDraftOn() && !editMode()){ var occ = me.kind === "seat" ? seatMap()[me.id] : me.id; if (occ){ ui.viewCase = occ; render(); } return; }
       if (!ui.seatSel){ if (me.kind === "seat" && !seatMap()[me.id]) return; ui.seatSel = me; render(); return; }
       if (ui.seatSel.kind === me.kind && ui.seatSel.id === me.id){ ui.seatSel = null; render(); return; }
       if (me.kind === "seat"){ var a0 = ui.seatSel; ui.seatSel = null; seatMove(a0, me); render(); return; }
@@ -3413,6 +3501,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     if (t.hasAttribute("data-ust") && ui.uDraft){ var sid2 = t.getAttribute("data-ust"); ui.uDraft.students = (ui.uDraft.students||[]).filter(function(x){ return x !== sid2; }); if (t.checked) ui.uDraft.students.push(sid2); return; }
     if (t.hasAttribute("data-idea")){ var it = live.ideas.filter(function(x){ return x.id === t.getAttribute("data-idea"); })[0]; if (it) it[t.getAttribute("data-if")] = t.value; return; }
     if (t.hasAttribute("data-mf") && ui.measure){ ui.measure[t.getAttribute("data-mf")] = t.value; var sb = document.querySelector('[data-act="submitmeasure"]'); if (sb)  var itx = MKIND[ui.measure.kind]; sb.disabled = !actionsOpen() || (itx && tokenCost(itx.k) > tokenState().free) || (!ui.measure.students.length && !(itx && itx.all)) || !ui.measure.text.trim() || !itx || (itx.lock && !foerderUnlocked()) || (itx.cost && foerderUsed() + measureCost(itx, ui.measure.students) > foerderBudget()) || (itx.max && ui.measure.students.length > itx.max); return; }
+    if (t.hasAttribute("data-scf") && ui.seatConfirm){ ui.seatConfirm[t.getAttribute("data-scf")] = t.value; ui._scfText = t.value; return; }
     if (t.hasAttribute("data-sd") && ui.seatDecide){ ui.seatDecide[t.getAttribute("data-sd")] = t.value; return; }
     if (t.hasAttribute("data-sdl") && ui.seatDecide){ ui.seatDecide.layout = t.getAttribute("data-sdl"); render(); return; }
     if (t.hasAttribute("data-sdst") && ui.seatDecide){ var sid0 = t.getAttribute("data-sdst"), arr0 = ui.seatDecide.einzel || (ui.seatDecide.einzel = []); if (t.checked){ if (arr0.indexOf(sid0) < 0 && arr0.length < 3) arr0.push(sid0); } else ui.seatDecide.einzel = arr0.filter(function(x){ return x !== sid0; }); render(); return; }
