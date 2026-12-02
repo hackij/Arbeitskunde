@@ -2932,7 +2932,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     var cost = measureCost(it, m.students), over = it && it.cost && used + cost > budget, tooMany = it && it.max && m.students.length > it.max;
     var T = tokenState(), tcost = it ? tokenCost(it.k) : 0, tover = tcost > T.free;
     var done1 = it && it.once && wahlDone();
-    var ok = actionsOpen() && measureAllowed(m.kind) && !done1 && (m.students.length || (it && it.all)) && m.text.trim() && it && !(it.lock && !unlocked) && !over && !tooMany && !tover && !(it && it.single && m.students.length !== 1) && !(it && it.rahmen && (m.rahmen || "").trim().length < 30);
+    var why = measureBlock(m), ok = !why.length;
     var h = '<div class="scrim" data-act="closemeasure"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="Maßnahme ergreifen"><header><h2>Maßnahme ergreifen</h2><button class="btn ghost" data-act="closemeasure">Schließen</button></header><div class="form">'
       + (actionsOpen() ? '' : '<div class="banner"><span><b>Noch gesperrt.</b> Am Tag von Sitzung 2 führt ihr die Klassensprecherwahl durch, alle weiteren Maßnahmen sind ab Sitzung 3 möglich.</span></div>')
       + '<div class="tokbox"><div><b>Zeit diese Woche</b><span class="muted small">Ihr könnt nicht alles tun, was nötig wäre. Nicht genutzte Zeit verfällt mit der nächsten Sitzung.</span></div><div class="tokdots" aria-label="' + T.free + ' von ' + T.total + ' Zeit-Token frei">' + (function(){ var o = ""; for (var i = 0; i < T.total; i++) o += '<i class="' + (i < T.used ? 'used' : (i < T.used + (it ? tcost : 0) ? 'plan' : '')) + '"></i>'; return o; })() + '</div><b class="mono">' + T.free + ' / ' + T.total + ' frei</b></div>'
@@ -2950,8 +2950,26 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
       + (tover ? '<p class="small w-deny" style="text-align:left">Dafür reicht eure Zeit diese Woche nicht (' + tcost + ' Zeit-Token nötig, ' + T.free + ' frei). Wählt eine kleinere Maßnahme oder wartet auf die nächste Sitzung.</p>' : '')
       + (it && it.rahmen ? '<div class="field"><label for="m-rahmen">Wie schafft ihr den Rahmen für das Gespräch?</label><textarea id="m-rahmen" data-mf="rahmen" style="min-height:110px" placeholder="Wer führt das Gespräch, wo und wann? Wie sorgt ihr für Ruhe und genug Zeit? Wie sprecht ihr Lukas an, ohne dass die Klasse es mitbekommt? Was klärt ihr vorher?">' + esc(m.rahmen || "") + '</textarea><span class="hint">Pflichtfeld. Erläutert den Rahmen konkret, bevor ihr das Gespräch führt.</span></div>' : '')
       + '<div class="field"><label for="m-text">' + (it && it.rahmen ? 'Wie führt ihr das Gespräch, und warum?' : 'Was genau tut ihr, und warum?') + '</label><textarea id="m-text" data-mf="text" style="min-height:120px" placeholder="z. B. Vier-Augen-Gespräch nach der Stunde: Wir sprechen Lukas auf seinen Rückzug an und bieten den Kontakt zur Beratungslehrkraft an, weil …">' + esc(m.text) + '</textarea><span class="hint">Die Klasse reagiert auf eure Maßnahme. Alle sehen sie nach dem Online-Speichern unter „Meldungen & Maßnahmen“.</span></div>'
-      + '</div><footer><span class="muted small">' + (probeMode() ? 'Nur Leserechte: Die Maßnahme bleibt eine Probe bei dir.' : '') + '</span><button class="btn primary" data-act="submitmeasure"' + (ok ? '' : ' disabled') + '>' + (probeMode() ? "Als Probe umsetzen" : "Maßnahme umsetzen") + '</button></footer></aside>';
+      + '</div><footer><span class="muted small" style="display:grid;gap:2px"><span id="m-why" style="color:#a4161a">' + (why.length ? 'Es fehlt noch: ' + esc(why.join(' · ')) : '') + '</span>' + (probeMode() ? '<span>Nur Leserechte: Die Maßnahme bleibt eine Probe bei dir.</span>' : '') + '</span><button class="btn primary" data-act="submitmeasure"' + (ok ? '' : ' disabled') + '>' + (probeMode() ? "Als Probe umsetzen" : "Maßnahme umsetzen") + '</button></footer></aside>';
     return h;
+  }
+  function measureBlock(m){
+    var it = MKIND[m.kind], r = [];
+    if (!actionsOpen()){ r.push("Maßnahmen sind noch gesperrt"); return r; }
+    if (!it){ r.push("eine Maßnahme wählen"); return r; }
+    if (!measureAllowed(m.kind)) r.push("diese Maßnahme gibt es erst ab Sitzung " + (it.from || 3));
+    if (it.once && wahlDone()) r.push("schon durchgeführt");
+    if (it.lock && !foerderUnlocked()) r.push("Förderstunden sind noch nicht freigegeben");
+    var T = tokenState(); if (tokenCost(it.k) > T.free) r.push("zu wenig Zeit-Token (" + tokenCost(it.k) + " nötig, " + T.free + " frei)");
+    if (!it.all){
+      if (it.single){ if (m.students.length !== 1) r.push("genau eine Person auswählen"); }
+      else if (!m.students.length) r.push("mindestens eine Person auswählen");
+      if (it.max && m.students.length > it.max) r.push("höchstens " + it.max + " Personen");
+    }
+    if (it.cost && foerderUsed() + measureCost(it, m.students) > foerderBudget()) r.push("nicht genug Förderstunden");
+    if (it.rahmen && (m.rahmen || "").trim().length < 20) r.push("den Rahmen mit ein paar Worten erläutern");
+    if (!(m.text || "").trim()) r.push(it.rahmen ? "beschreiben, wie ihr das Gespräch führt" : "beschreiben, was ihr tut");
+    return r;
   }
   function submitMeasure(){
     var m = ui.measure; if (!m || !m.text.trim() || (!m.students.length && !(MKIND[m.kind] && MKIND[m.kind].all))) return;
@@ -2959,7 +2977,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     if (BEF[m.kind] && surveysIn(currentWindow()).some(function(x){ return x.kind === m.kind; })){ toast("Diese Befragung habt ihr diese Woche schon durchgeführt"); return; }
     if (MKIND[m.kind] && MKIND[m.kind].once && wahlDone()){ toast("Die Klassensprecherwahl hat bereits stattgefunden"); return; }
     var itm0 = MKIND[m.kind]; if (itm0 && tokenCost(itm0.k) > tokenState().free){ toast("Dafür reicht eure Zeit diese Woche nicht"); return; }
-    var itm = MKIND[m.kind]; if (itm && itm.all) m.students = state.cases.map(function(c){ return c.id; }); if (!itm || (itm.lock && !foerderUnlocked())) return; var hrs = measureCost(itm, m.students); if (hrs && foerderUsed() + hrs > foerderBudget()) return; if (itm.max && m.students.length > itm.max) return; if (itm.single && m.students.length !== 1){ toast("Bitte genau eine Person auswählen"); return; } if (itm.rahmen && (m.rahmen || "").trim().length < 30){ toast("Bitte erläutert zuerst, wie ihr den Rahmen für das Gespräch schafft"); return; }
+    var itm = MKIND[m.kind]; if (itm && itm.all) m.students = state.cases.map(function(c){ return c.id; }); if (!itm || (itm.lock && !foerderUnlocked())) return; var hrs = measureCost(itm, m.students); if (hrs && foerderUsed() + hrs > foerderBudget()) return; if (itm.max && m.students.length > itm.max) return; if (itm.single && m.students.length !== 1){ toast("Bitte genau eine Person auswählen"); return; } if (itm.rahmen && (m.rahmen || "").trim().length < 20){ toast("Bitte erläutert zuerst, wie ihr den Rahmen für das Gespräch schafft"); return; }
     var doc = {at:nowISO(), by:myId || "", hours:hrs, tokens:tokenCost(m.kind), kind:m.kind, text:(itm.rahmen ? "Rahmen: " + (m.rahmen || "").trim() + "\n\nGespräch: " : "") + m.text.trim(), students:m.students.slice(), reactions:m.students.map(function(s){ return {student:s, text:reactionFor(s, m.kind)}; }).filter(function(r){ return r.text; })};
     if (m.kind === "bef_sozio"){ doc.result = soziResult(); doc.reactions = []; doc.students = []; ui.soziShow = doc; }
     if (m.kind === "wahl"){ doc.result = wahlResult(); doc.reactions = wahlReactions(doc.result); ui.wahlShow = doc; }
@@ -3506,7 +3524,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     if (t.hasAttribute("data-uf") && ui.uDraft){ ui.uDraft[t.getAttribute("data-uf")] = t.value; return; }
     if (t.hasAttribute("data-ust") && ui.uDraft){ var sid2 = t.getAttribute("data-ust"); ui.uDraft.students = (ui.uDraft.students||[]).filter(function(x){ return x !== sid2; }); if (t.checked) ui.uDraft.students.push(sid2); return; }
     if (t.hasAttribute("data-idea")){ var it = live.ideas.filter(function(x){ return x.id === t.getAttribute("data-idea"); })[0]; if (it) it[t.getAttribute("data-if")] = t.value; return; }
-    if (t.hasAttribute("data-mf") && ui.measure){ ui.measure[t.getAttribute("data-mf")] = t.value; var sb = document.querySelector('[data-act="submitmeasure"]'); if (sb)  var itx = MKIND[ui.measure.kind]; sb.disabled = !actionsOpen() || (itx && tokenCost(itx.k) > tokenState().free) || (!ui.measure.students.length && !(itx && itx.all)) || !ui.measure.text.trim() || !itx || (itx.lock && !foerderUnlocked()) || (itx.cost && foerderUsed() + measureCost(itx, ui.measure.students) > foerderBudget()) || (itx.max && ui.measure.students.length > itx.max) || (itx.single && ui.measure.students.length !== 1) || (itx.rahmen && (ui.measure.rahmen || "").trim().length < 30); return; }
+    if (t.hasAttribute("data-mf") && ui.measure){ ui.measure[t.getAttribute("data-mf")] = t.value; var sb = document.querySelector('[data-act="submitmeasure"]'), why = measureBlock(ui.measure), wy = document.getElementById("m-why"); if (sb) sb.disabled = why.length > 0; if (wy) wy.textContent = why.length ? "Es fehlt noch: " + why.join(" · ") : ""; return; }
     if (t.hasAttribute("data-scf") && ui.seatConfirm){ ui.seatConfirm[t.getAttribute("data-scf")] = t.value; ui._scfText = t.value; return; }
     if (t.hasAttribute("data-sd") && ui.seatDecide){ ui.seatDecide[t.getAttribute("data-sd")] = t.value; return; }
     if (t.hasAttribute("data-sdl") && ui.seatDecide){ ui.seatDecide.layout = t.getAttribute("data-sdl"); render(); return; }
