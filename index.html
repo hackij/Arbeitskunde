@@ -875,13 +875,13 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
 "lead": "Hoos, Hacker",
 "format": "Präsenz",
 "title": "ADHS",
-"topics": "Verhaltensmuster und Ursachen\nFallbeispiel: Interview mit einem Schüler\nLehrerverhalten\nStruktur und Ordner\nUmgang mit Prokrastination",
-"goals": "Die Studierenden erklären Entstehung und Erscheinungsbild von ADHS.\nSie planen strukturierende Unterstützung für einen konkreten Fall.",
-"theory": "Modell der Selbstregulation (Barkley)\nExekutive Funktionen",
-"methods": "Interview mit einem Schüler (falls möglich, sonst Fallvideo) · Input · Teamsitzung",
-"team": "Jonas hat seine Projektmappe seit drei Wochen nicht angefangen und im Elektrolabor ohne Freischaltung gearbeitet. Entwerft ein Ordner- und Strukturkonzept und eine Sofortregel für die Werkstatt.",
-"prep": "Interviewfragen an den Schüler vorbereiten",
-"lit": "Döpfner, M., Frölich, J. & Lehmkuhl, G. (2013). Aufmerksamkeitsdefizit-/Hyperaktivitätsstörung (ADHS) (2. Aufl.). Hogrefe.",
+"topics": "Verhaltensmuster und Ursachen\nExekutive Funktionen und Selbstregulation\nLehrerverhalten, Struktur und Ordner\nUmgang mit Prokrastination\nBetrieb, Eltern, Datenschutz",
+"goals": "Die Studierenden beschreiben Verhaltensmuster, Ursachen und Verlauf von ADHS im Jugendalter.\nSie erklären Prokrastination bei ADHS mit dem Modell der Selbstregulation.\nSie erstellen aus einem Infotext gemeinsam eine Übersicht zur Diagnose ADHS und leiten daraus begründete Maßnahmen für einen konkreten Fall ab.",
+"theory": "Modell der Selbstregulation (Barkley)\nExekutive Funktionen\nVerzögerungsaversion (Sonuga-Barke)",
+"methods": "Infotext lesen · Übersichtstafel zu acht Leitfragen · Teamsitzung",
+"team": "Jonas hat seine Projektmappe seit drei Wochen nicht angefangen, sein Berichtsheft ist seit sechs Wochen leer, und er hat im Labor und auf der Baustelle ohne Freischaltung gearbeitet. Erstellt aus dem Infotext eine Übersicht zur Diagnose ADHS und leitet daraus ab: ein Ordner- und Strukturkonzept, eine Sofortregel für die Werkstatt und eine Antwort an den Betrieb.",
+"prep": "keine",
+"lit": "AWMF (2026). S3-Leitlinie ADHS im Kindes-, Jugend- und Erwachsenenalter, Version 2.0 (028-045).\nDöpfner, M., Frölich, J. & Wolff Metternich-Kaizman, T. (2019). Ratgeber ADHS (3. Aufl.). Hogrefe.\nLinderkamp, F., Hennig, T. & Schramm, S. A. (2024). ADHS bei Jugendlichen: Das Lerntraining LeJA. Universitätsverlag Potsdam (Open Access).\nEckert, M. (2022). Umgang mit psychischen Störungen im Unterricht. Klinisches Classroom Management. Beltz.",
 "cases": [
 "jonas"
 ]
@@ -2325,14 +2325,21 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
       {k:"anruf", label:"Anruf im Betrieb", d:"Kurzes Telefonat mit Ausbilderin oder Ausbilder: nachfragen, informieren, abstimmen.", react:"anruf", eff:{lern:1,konf:1}},
       {k:"betrieb", label:"Gespräch mit dem Ausbildungsbetrieb", d:"Abstimmung mit Ausbilderin oder Ausbilder (Lernortkooperation).", react:"eltern", eff:{lern:2,konf:1}},
       {k:"schulleitung", label:"Gespräch mit der Schulleitung", d:"Die Schulleitung informieren, um Unterstützung bitten oder Ressourcen anfragen.", react:"schulleitung", eff:{lern:1,konf:1}},
+      {k:"krise", label:"Schulleitung sofort informieren (Krisenfall)", d:"Bei Hinweisen auf Suizidgedanken, Selbstverletzung, Gewalt oder eine akute Gefährdung: sofort, auch mitten im Unterricht. Kostet keine Zeit-Token.", react:"krise", eff:{}},
       {k:"runder", label:"Runder Tisch", d:"Gemeinsames Gespräch mit Auszubildender/m, Eltern, Betrieb und Schule.", react:"eltern", eff:{lern:3,zug:2}}]},
     {id:"unterricht", label:"Unterricht & Klassenführung", items:[
       {k:"struktur", label:"Strukturhilfen", d:"Wochenplan, Checkliste, Ordnersystem, feste Abläufe.", react:"foerder", eff:{lern:3,ruhe:1}},
       {k:"sprach", label:"Sprachsensible Aufgaben", d:"Vereinfachte Aufgabenstellungen, Glossar mit Fachbegriffen.", react:"foerder", eff:{lern:3}},
       {k:"differenz", label:"Binnendifferenzierung", d:"Zusatz- oder Basisaufgaben, gestufte Hilfen.", react:"foerder", eff:{lern:2}},
       {k:"tutor", label:"Tutor/in aus der Klasse", d:"Eine Mitschülerin oder ein Mitschüler unterstützt gezielt.", react:"foerder", eff:{lern:2,zug:2}},
+      {k:"haltepunkt", label:"Sicherheits-Haltepunkt in der Werkstatt", d:"Äußere Stopp-Regel am Prüfstand: Freigabe nur durch die Lehrkraft, Checkliste der fünf Sicherheitsregeln am Arbeitsplatz, Vier-Augen-Prinzip.", react:"haltepunkt", eff:{ruhe:2,konf:1}},
+      {k:"zwischenziele", label:"Zwischenziele und feste Arbeitszeit", d:"Große Aufgaben wie Projektmappe oder Berichtsheft in Etappen zerlegen, nahe Fristen, kurze Kontrolle, feste Arbeitszeit am Ende des Schultags.", react:"zwischenziele", eff:{lern:3}},
+      {k:"selbstbeob", label:"Zielvereinbarung mit Selbstbeobachtung", d:"Die oder der Jugendliche setzt eigene Ziele, beobachtet sich selbst und gleicht das regelmäßig mit der Lehrkraft ab.", react:"selbstbeob", eff:{lern:2,zug:1}},
+      {k:"rueckmeldekarte", label:"Rückmeldekarte Schule, Betrieb, Eltern", d:"Tägliche oder wöchentliche Karte mit zwei bis drei konkreten Zielen. Für Betrieb und Eltern nur mit Einverständnis sichtbar.", react:"rueckmeldekarte", eff:{lern:2,ruhe:1}},
+      {k:"bewegung", label:"Aktive Rollen und Bewegung", d:"Materialdienst, Austeilen, kurze Bewegungspausen im Unterricht.", react:"bewegung", eff:{ruhe:2,zug:1}},
       {k:"staerken", label:"Stärken sichtbar machen", d:"Gezieltes positives Feedback, Verantwortung übertragen.", react:"_", eff:{zug:2,lern:1}}]},
     {id:"recht", label:"Förderung & Recht", items:[
+      {k:"indiv", label:"Individuelle Unterstützung (§ 32 BaySchO)", d:"Pausenregelung, Sitzplatz, vereinbartes Zeichen, persönlich erläuterte Arbeitsaufträge, Visualisierung. Die Leistungsanforderung bleibt gleich.", react:"indiv", eff:{lern:2,ruhe:1}},
       {k:"foerderplan", label:"Individuellen Förderplan erstellen", d:"Beobachtung, Ziel, Maßnahme, Zuständigkeit, Überprüfung.", react:"foerder", eff:{lern:3}},
       {k:"nachteil", label:"Nachteilsausgleich beantragen", d:"Z. B. Zeitverlängerung, Vorlesen, andere Prüfungsform (auch für die Gesellenprüfung).", react:"foerder", eff:{lern:3}},
       {k:"notenschutz", label:"Notenschutz beantragen", d:"Z. B. keine Bewertung der Rechtschreibung (bei LRS).", react:"foerder", eff:{lern:2}}]},
@@ -2363,7 +2370,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
   // ältere Einträge
   [["gespraech","Einzelgespräch",{zug:2,konf:1}],["beratung","Beratung einbeziehen",{zug:2}],["foerder","Förderplan oder Nachteilsausgleich",{lern:4}],["sonst","Sonstige Maßnahme",{lern:1}],["sitzordnung","Sitzordnung",{}],["bef_plenum","Befragung im Plenum",{zug:1}],["bef_anonym","Anonyme Befragung",{zug:2}],["bef_einzel","Einzelgespräche zur Sitzordnung",{zug:1}],["bef_ks","Klassensprecher befragt",{zug:1}]].forEach(function(a){ if (!MKIND[a[0]]) MKIND[a[0]] = {k:a[0], label:a[1], eff:a[2], react:a[0], hidden:true}; });
   // ---------- Zeit-Token ----------
-  var TCOST = {bef_sozio:2, wahl:4, sitzordnung:2, bef_plenum:1, bef_anonym:2, bef_einzel:1, bef_ks:1, vier:2, suizid:2, tuer:1, eltern:2, anruf:1, betrieb:2, schulleitung:2, runder:4, struktur:2, sprach:3, differenz:3, tutor:1, staerken:1, foerderplan:3, nachteil:2, notenschutz:2, einzel:1, klein:1, daz:1, coaching:1, beratungslk:1, schulpsych:1, jas:1, kammer:1, sucht:1, regel:2, vertrag:4, workshop:4, praevention:3, ermahnung:1, verweis:2, gespraech:2, beratung:1, foerder:3, sonst:1};
+  var TCOST = {bef_sozio:2, wahl:4, sitzordnung:2, bef_plenum:1, bef_anonym:2, bef_einzel:1, bef_ks:1, vier:2, suizid:2, tuer:1, krise:0, haltepunkt:1, zwischenziele:1, selbstbeob:2, rueckmeldekarte:2, bewegung:1, indiv:1, eltern:2, anruf:1, betrieb:2, schulleitung:2, runder:4, struktur:2, sprach:3, differenz:3, tutor:1, staerken:1, foerderplan:3, nachteil:2, notenschutz:2, einzel:1, klein:1, daz:1, coaching:1, beratungslk:1, schulpsych:1, jas:1, kammer:1, sucht:1, regel:2, vertrag:4, workshop:4, praevention:3, ermahnung:1, verweis:2, gespraech:2, beratung:1, foerder:3, sonst:1};
   function tokenCost(k){ return TCOST[k] != null ? TCOST[k] : 1; }
   function tokensDefault(){ var n = parseInt(state.meta.tokensPerSession, 10); return isNaN(n) ? 6 : n; }
   function localDate(iso){ var d = new Date(iso); if (isNaN(d)) return ""; return d.getFullYear() + "-" + ("0"+(d.getMonth()+1)).slice(-2) + "-" + ("0"+d.getDate()).slice(-2); }
@@ -2428,7 +2435,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     marco:"Die Schulleitung verweist auf die Pflicht zur Arbeitssicherheit und rät zu einem gemeinsamen Gespräch mit dem Betrieb. Die Suchtberatung soll vermittelt werden.",
     dennis:"Die Schulleitung bietet an, beim nächsten Elternabend das Thema Mediennutzung aufzugreifen, und rät zu einem Gespräch mit der Mutter.",
     mia:"Die Schulleitung erklärt das Verfahren für Nachteilsausgleich und Notenschutz: Ein Antrag mit aktuellem Gutachten muss vorliegen.",
-    paul:"Die Schulleitung rät, eine Dyskalkulie fachärztlich abklären zu lassen, bevor ein Nachteilsausgleich beantragt werden kann.",
+    paul:"Die Schulleitung rät, Pauls Rechenschwierigkeiten fachlich abklären zu lassen. Sie weist darauf hin, dass es bei einer Rechenstörung in Bayern keinen Notenschutz gibt. Möglich ist individuelle Unterstützung im Unterricht.",
     tim:"Die Schulleitung ist offen für eine alternative Prüfungsform und bittet um eine kurze Begründung.",
     jonas:"Die Schulleitung besteht auf klaren Regeln in der Werkstatt und bittet euch, den Betrieb einzubinden.",
     florian:"Die Schulleitung unterstützt den Antrag auf Teilzeitausbildung und leitet ihn an die Kammer weiter.",
@@ -2444,6 +2451,51 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     florian:"Florian achtet in den folgenden Wochen darauf, dass sich alle daran halten, manchmal etwas zu streng.",
     jonas:"Jonas findet Regeln „eigentlich gut, wenn sie für alle gelten“. Er hängt den Vertrag selbst auf."
   };
+  var RX_DIAG = /adhs|\bads\b|diagnos|aufmerksamkeitsdefizit|hyperaktiv|medikament|ritalin|medikinet|elvanse/i;
+  var RX_OK = /einverst|einwillig|zustimm|zugestimm|erlaubnis|erlaubt|freigegeben|mit jonas und (seiner|der) mutter (abgesprochen|besprochen|geklärt)/i;
+  var RX_OUT = /betrieb|hümmer|huemmer|ausbild|meister|mutter|eltern/i;
+  var REACT2 = {
+    jonas:{
+      indiv:"Jonas sitzt jetzt vorne am Rand und darf nach jeder Arbeitsphase kurz aufstehen. Das vereinbarte Zeichen funktioniert, wenn die Lehrkraft daran denkt. In der dritten Woche schaut er schon von selbst hoch, wenn es kommt. Die Arbeitsblätter sind noch nicht vollständig, aber er fängt sie an.",
+      haltepunkt:"Jonas hält sich an den Haltepunkt, solange er sichtbar am Prüfstand hängt. Als das Schild einmal fehlt, greift er wieder zu früh zu. Im Gespräch unter vier Augen schlägt er selbst vor, die Checkliste laut abzuhaken: „Dann merk ich, wenn ich zu schnell bin.“",
+      zwischenziele:"Die Projektmappe ist in vier Etappen zerlegt, die erste ist bis Freitag fällig. Jonas schafft sie in der festen Arbeitszeit nach der letzten Stunde, die zweite reicht er zwei Tage zu spät ein. Beim Berichtsheft hilft die feste Zeit mehr als jede Ermahnung: Nach drei Wochen sind die ersten Wochen nachgetragen.",
+      selbstbeob:"Jonas wählt als Ziele „nicht reinrufen“ und „Material dabei“. Seine Selbsteinschätzung ist anfangs viel besser als eure Beobachtung. Beim Abgleich lacht er: „Okay, vielleicht doch nicht fünfmal grün.“ Mit der Zeit werden seine Striche ehrlicher, und er erinnert sich öfter selbst an sein Ziel.",
+      bewegung:"Als Materialdienst ist Jonas in seinem Element: Er teilt aus, holt die Messgeräte und ist danach ruhiger. Die kurzen Bewegungspausen tun der ganzen Klasse gut. Ganz verschwindet das Reinrufen nicht, aber die Theoriephasen kippen seltener.",
+      nachteil:"Der Antrag wird abgelehnt: Bei ADHS gilt Konzentration als Teil der Prüfungsleistung. Möglich wäre aber individuelle Unterstützung nach § 32 BaySchO.",
+      notenschutz:"Der Antrag wird abgelehnt: Notenschutz ist in Bayern nur bei bestimmten Beeinträchtigungen vorgesehen, etwa bei einer Lese-Rechtschreib-Störung, nicht bei ADHS. Möglich wäre individuelle Unterstützung nach § 32 BaySchO.",
+      betrieb:"Im Gespräch mit Herrn Hümmer bleibt ihr bei dem, was ihr selbst beobachtet: Reinrufen, fehlende Unterlagen, der Vorfall am Prüfstand. Über die Diagnose sagt ihr nichts. Herr Hümmer schildert den Vorfall an der Unterverteilung. Ihr vereinbart, die Sicherheitsregeln in Schule und Betrieb gleich zu formulieren, und er will das Berichtsheft künftig jeden Freitag kurz anschauen."
+    },
+    paul:{
+      nachteil:"Der Antrag wird abgelehnt: Bei einer Rechenstörung gehört das Rechnen selbst zur geprüften Leistung, ein Nachteilsausgleich kommt deshalb in der Regel nicht in Frage. Eine Diagnose fehlt bei Paul ohnehin noch. Möglich ist individuelle Unterstützung im Unterricht, etwa Formelkarten und Rechenschemata in Übungsphasen.",
+      notenschutz:"Der Antrag wird abgelehnt: Notenschutz gibt es in Bayern bei einer Lese-Rechtschreib-Störung, bei einer Rechenstörung nicht. Möglich ist individuelle Unterstützung im Unterricht. Eine fachliche Abklärung seiner Rechenschwierigkeiten wäre trotzdem sinnvoll.",
+      indiv:"Mit Formelkarte, Rechenschema und persönlich erklärten Aufgaben traut sich Paul in Übungsphasen an die Rechnungen und schreibt weniger ab. In der Schulaufgabe gelten für ihn dieselben Anforderungen wie für alle, das macht ihm weiter Angst."
+    },
+    lukas:{
+      krise:"Die Schulleitung nimmt sich sofort Zeit. Sie beruft das schulische Krisenteam ein, stimmt sich mit der Schulpsychologin ab und klärt mit euch, wer bei Lukas bleibt und wer heute noch den Vater informiert. Sie bedankt sich: „Genau so. Lieber einmal zu viel als einmal zu spät.“"
+    }
+  };
+  var GEN2 = {
+    indiv:function(n){ return n + " nimmt die Unterstützung an. Die Anforderungen bleiben gleich, aber der Einstieg in die Aufgaben fällt leichter."; },
+    haltepunkt:function(n){ return n + " findet den Haltepunkt erst umständlich, hält sich aber daran. In der Werkstatt wird spürbar sorgfältiger gearbeitet."; },
+    zwischenziele:function(n){ return "Mit klaren Etappen gibt " + n + " die ersten Teile pünktlich ab. Ob das ohne Kontrolle hält, zeigt sich noch."; },
+    selbstbeob:function(n){ return n + " setzt sich ein eigenes Ziel und führt die Selbstbeobachtung zwei Wochen lang zuverlässig. Danach muss man erinnern."; },
+    rueckmeldekarte:function(n){ return n + " findet die Karte etwas kindisch, sammelt aber die Unterschriften. Für die Ziele interessiert sich vor allem die Schule."; },
+    bewegung:function(n){ return n + " übernimmt gern den Materialdienst. Die Bewegungspausen tun der ganzen Klasse gut."; },
+    krise:function(n){ return "Die Schulleitung nimmt die Information sofort auf und klärt mit euch die Lage. Eine akute Gefährdung sieht sie bei " + n + " nicht. Sie bedankt sich trotzdem: Lieber einmal zu viel als einmal zu spät."; }
+  };
+  function datenschutzJonas(kind, m){
+    var t = (m && m.text) || "";
+    if (kind === "rueckmeldekarte"){
+      if (RX_OK.test(t)) return "Jonas und seine Mutter sind einverstanden, dass auch Herr Hümmer die Karte sieht. In der ersten Woche erreicht Jonas zwei von drei Zielen, in der zweiten vergisst er die Karte zweimal zu Hause. Die Mutter fragt jetzt abends nach, der Ausbilder unterschreibt freitags. Zum ersten Mal sprechen Schule, Betrieb und Familie über dieselben Ziele.";
+      if (RX_OUT.test(t)) return "Die Karte soll auch an den Betrieb und an die Mutter gehen, aber niemand hat Jonas und seine Mutter vorher gefragt. Jonas ist sauer: „Das geht den Hümmer nichts an.“ Er lässt die Karte in der Schule liegen. Ohne Einverständnis bleibt sie ein Instrument der Schule, und ihr müsst das Gespräch mit Jonas und seiner Mutter nachholen.";
+      return "In der Schule funktioniert die Karte: Jonas erreicht in der ersten Woche zwei von drei Zielen und holt sich die Unterschrift selbst ab. Zu Hause und im Betrieb weiß davon niemand, die Wirkung bleibt auf den Unterricht beschränkt.";
+    }
+    if ((kind === "anruf" || kind === "betrieb" || kind === "runder") && RX_DIAG.test(t)){
+      if (RX_OK.test(t)) return "Mit dem Einverständnis von Jonas und seiner Mutter erklärt ihr Herrn Hümmer, was hinter dem Verhalten steckt. Er ist erleichtert: „Dann weiß ich wenigstens, dass er nicht absichtlich schlampt.“ Ihr vereinbart eine gemeinsame Checkliste für Baustelle und Labor, und Jonas darf das Berichtsheft jeden Freitag in der letzten Stunde im Betrieb führen.";
+      return "Herr Hümmer bedankt sich für die offenen Worte. Zwei Tage später ruft Jonas' Mutter an, sehr aufgebracht: Der Ausbilder habe Jonas vor dem Gesellen auf seine ADHS angesprochen. Woher der Betrieb das wisse? Die Diagnose ist ein Gesundheitsdatum. Ohne Einverständnis von Jonas und seiner Mutter darf die Schule sie nicht an den Betrieb weitergeben. Jonas spricht in den nächsten Tagen kaum ein Wort mit euch.";
+    }
+    return null;
+  }
   var SUIZID = {
     lukas:"Lukas sagt lange nichts. Dann, leise: „Ja … hab schon mal drüber nachgedacht. Dass es eigentlich egal wär, ob ich da bin.“ Ob er sich schon etwas überlegt habe? Er schüttelt den Kopf. Er wirkt fast erleichtert, dass es jemand ausspricht. Als ihr sagt, dass ihr das nicht für euch behalten könnt, wird er unruhig: „Bitte sagt nichts meinem Vater, der hat gerade genug eigene Sorgen.“ Dann sitzt er da und wartet, was jetzt passiert. Was tut ihr jetzt? Leitet die nächsten Schritte ab und tragt sie als Maßnahmen ein.",
     niklas:"Niklas verneint ruhig, Suizidgedanken habe er nicht. Dann erzählt er, wie sehr ihn die Nachricht von Lukas beschäftigt. Er schlafe schlecht und frage sich, ob er etwas falsch gemacht habe. Er braucht Entlastung: Für Lukas seid jetzt ihr zuständig, nicht er.",
@@ -2469,8 +2521,11 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     eltern:"Der Vater ist besorgt, aber ratlos: „Was genau soll ich ihn denn fragen?“ Ihr könnt ihm nicht sagen, wie ernst es ist, denn danach habt ihr Lukas selbst nicht gefragt. Er will am Wochenende „mal mit ihm reden“."
   };
   function noAskPhase(){ var S = suiSessions(); return !!S && todayISO() >= S.s7.date; }
-  function reactionFor(sid, kind){
+  function reactionFor(sid, kind, m){
+    if (sid === "jonas"){ var dz = datenschutzJonas(kind, m); if (dz) return dz; }
+    if (REACT2[sid] && REACT2[sid][kind]) return REACT2[sid][kind];
     var base = reactionBase(sid, kind), it = MKIND[kind], key = it ? it.react : kind;
+    if (GEN2[key] && !(REACT[sid] && typeof REACT[sid] === "object" && REACT[sid][key])){ var cg = caseById(sid); if (!(AFTER_SUI[sid] && suiDone(sid))) return GEN2[key](cg ? firstName(cg) : "Die Person"); }
     if (sid === "lukas" && !suiDone(sid) && noAskPhase() && NOASK[key] && kind !== "runder") return NOASK[key];
     if (AFTER_SUI[sid] && suiDone(sid)){ var af = AFTER_SUI[sid], r0 = REACT[sid] || {}; return af[kind] || af[key] || (base === r0._ || base === r0.gespraech ? af._ : base); }
     return base;
@@ -2978,7 +3033,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     if (MKIND[m.kind] && MKIND[m.kind].once && wahlDone()){ toast("Die Klassensprecherwahl hat bereits stattgefunden"); return; }
     var itm0 = MKIND[m.kind]; if (itm0 && tokenCost(itm0.k) > tokenState().free){ toast("Dafür reicht eure Zeit diese Woche nicht"); return; }
     var itm = MKIND[m.kind]; if (itm && itm.all) m.students = state.cases.map(function(c){ return c.id; }); if (!itm || (itm.lock && !foerderUnlocked())) return; var hrs = measureCost(itm, m.students); if (hrs && foerderUsed() + hrs > foerderBudget()) return; if (itm.max && m.students.length > itm.max) return; if (itm.single && m.students.length !== 1){ toast("Bitte genau eine Person auswählen"); return; } if (itm.rahmen && (m.rahmen || "").trim().length < 20){ toast("Bitte erläutert zuerst, wie ihr den Rahmen für das Gespräch schafft"); return; }
-    var doc = {at:nowISO(), by:myId || "", hours:hrs, tokens:tokenCost(m.kind), kind:m.kind, text:(itm.rahmen ? "Rahmen: " + (m.rahmen || "").trim() + "\n\nGespräch: " : "") + m.text.trim(), students:m.students.slice(), reactions:m.students.map(function(s){ return {student:s, text:reactionFor(s, m.kind)}; }).filter(function(r){ return r.text; })};
+    var doc = {at:nowISO(), by:myId || "", hours:hrs, tokens:tokenCost(m.kind), kind:m.kind, text:(itm.rahmen ? "Rahmen: " + (m.rahmen || "").trim() + "\n\nGespräch: " : "") + m.text.trim(), students:m.students.slice(), reactions:m.students.map(function(s){ return {student:s, text:reactionFor(s, m.kind, m)}; }).filter(function(r){ return r.text; })};
     if (m.kind === "bef_sozio"){ doc.result = soziResult(); doc.reactions = []; doc.students = []; ui.soziShow = doc; }
     if (m.kind === "wahl"){ doc.result = wahlResult(); doc.reactions = wahlReactions(doc.result); ui.wahlShow = doc; }
     try { if (m.team) localStorage.setItem(TEAM_KEY, m.team); } catch(e){}
