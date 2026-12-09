@@ -313,6 +313,33 @@ details.more[open]>summary::before{transform:rotate(90deg)}
 .draft-note{font-size:.84rem;padding:8px 10px;border-radius:12px;background:rgba(255,241,214,.85);border:1px solid rgba(176,106,0,.2);margin:0}
 .sc-confirm{width:min(600px,calc(100% - 24px))}
 .sc-sum{margin:0;padding-left:1.1em;display:grid;gap:4px;font-size:.94rem}
+.bk-tools{display:flex;gap:6px;justify-content:flex-end;margin:-4px 0 2px}
+.bk-weeks{gap:12px}
+.bk-week{background:var(--surface);border:1px solid rgba(0,146,96,.22);border-radius:var(--r);box-shadow:var(--shadow)}
+.bk-week>summary{padding:14px 18px}
+.bk-wh{display:grid;gap:2px;min-width:0}
+.bk-wt{font-size:1.05rem}
+.bk-list{display:grid;gap:8px;padding:0 12px 14px}
+.bk-row{border:1px solid rgba(0,146,96,.16);border-radius:14px;background:rgba(255,255,255,.72)}
+.bk-row>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px}
+.bk-row>summary::-webkit-details-marker{display:none}
+.bk-row>summary:hover{background:rgba(0,146,96,.05)}
+.bk-row>summary:focus-visible{outline:2px solid var(--uni,#009260);outline-offset:2px}
+.bk-row .chev{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.65);border:1px solid rgba(0,0,0,.06);position:relative;transition:transform .2s ease}
+.bk-row .chev::before{content:"";position:absolute;left:50%;top:45%;width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translate(-50%,-50%) rotate(45deg);opacity:.6}
+.bk-row:not([open]) .chev{transform:none!important}
+.bk-row[open] .chev{transform:rotate(180deg)!important}
+.bk-sum{display:grid;gap:2px;min-width:0}
+.bk-sum .muted{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bk-who{font-weight:400;color:var(--muted,#5b6b65)}
+.bk-meta{text-align:right;white-space:nowrap}
+.bk-body{padding:0 8px 8px}
+.bk-detail{display:grid;gap:8px;padding:4px 14px 14px;border-top:1px solid rgba(0,146,96,.12);margin:0 4px}
+.bk-detail .txt{white-space:pre-line;margin:8px 0 0}
+.bk-body .bookitem{box-shadow:none}
+.bk-pending{border-style:dashed}
+.bk-u{border-left-width:4px}
+@media (max-width:620px){.bk-row>summary{grid-template-columns:1fr auto}.bk-row>summary .upd-type{grid-column:1/-1;justify-self:start}.bk-meta{grid-column:1;text-align:left;white-space:normal}}
 /* Ticker */
 .ticker{gap:12px}
 .tk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -1873,6 +1900,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
   var FOLD_KEY = "arbeitskunde-auf";
   function foldState(){ try { return JSON.parse(localStorage.getItem(FOLD_KEY) || "{}") || {}; } catch(e){ return {}; } }
   function foldOpen(k){ return foldState()[k] ? " open" : ""; }
+  document.addEventListener("toggle", function(ev){ var d0 = ev.target; if (d0 && d0.matches && d0.matches("details[data-bk]")){ ui.bookOpen = ui.bookOpen || {}; ui.bookOpen[d0.getAttribute("data-bk")] = d0.open; } }, true);
   document.addEventListener("toggle", function(ev){ var d = ev.target; if (!d || !d.matches || !d.matches("details[data-fold]")) return; var st = foldState(); st[d.getAttribute("data-fold")] = d.open; try { localStorage.setItem(FOLD_KEY, JSON.stringify(st)); } catch(e){} }, true);
   function teamList(){ return String(state.meta.team || "").split(",").map(function(x){ return x.trim(); }).filter(Boolean); }
   function renderClass(){
@@ -3041,31 +3069,66 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
   function measureCard(x){
     var ku = kritikUpdate(), krit = ku && ku.ref && (editMode() || ku.date <= todayISO()) && ku.ref === (x.id || x.at);
     var k = MKIND[x.kind] || MKIND.sonst; if (x.hours) k = {label:k.label + " · " + x.hours + " Förderstunde" + (x.hours === 1 ? "" : "n")}; if (x.tokens) k = {label:k.label + " · " + x.tokens + " ⏱"};
-    return '<article class="bookitem mitem"><div class="bk-date"><span class="mono">' + esc(relTime(x.at)) + '</span><span class="muted small">' + esc(whoName(x.by) === "dir" ? "von dir" : (x.by ? "von " + whoName(x.by) : "")) + '</span></div><div style="min-width:0;display:grid;gap:8px"><div class="upd-head"><span class="upd-type t-measure">Maßnahme</span><span class="muted small">' + esc(k.label) + ' · ' + (x.local ? 'Probe, nur bei dir' : x.pending ? 'noch nicht gespeichert' : 'von ' + esc(whoName(x.by))) + '</span></div><p class="txt">' + esc(x.text) + '</p>'
-      + (x.reactions || []).map(function(r){ var c = caseById(r.student); return c ? '<div class="react">' + avatarHtml(c, 30) + '<div><b>' + esc(firstName(c)) + '</b><span>' + esc(r.text) + '</span></div></div>' : ''; }).join("") + (x.kind === "wahl" && x.result ? wahlChart(x.result) : '') + (BEF[x.kind] && x.result ? surveyHtml(x.result) : '') + (krit ? '<button class="krit-note" data-act="viewupd" data-id="kritik"><b>Kritik an dieser Maßnahme</b><span>' + esc(ku.title) + ' · lesen</span></button>' : '') + '</div></article>';
+    return '<article class="bookitem mitem"><div class="bk-date"><span class="mono">' + esc(relTime(x.at)) + '</span><span class="muted small">' + esc(whoName(x.by) === "dir" ? "von dir" : (x.by ? "von " + whoName(x.by) : "")) + '</span></div><div style="min-width:0;display:grid;gap:8px"><div class="upd-head"><span class="upd-type t-measure">Maßnahme</span><span class="muted small">' + esc(k.label) + ' · ' + (x.local ? 'Probe, nur bei dir' : x.pending ? 'noch nicht gespeichert' : 'von ' + esc(whoName(x.by))) + '</span></div>' + measureDetail(x, krit, ku) + '</div></article>';
+  }
+  function measureDetail(x, krit, ku){
+    return '<p class="txt">' + esc(x.text) + '</p>'
+      + (x.reactions || []).map(function(r){ var c = caseById(r.student); return c ? '<div class="react">' + avatarHtml(c, 30) + '<div><b>' + esc(firstName(c)) + '</b><span>' + esc(r.text) + '</span></div></div>' : ''; }).join("") + (x.kind === "wahl" && x.result ? wahlChart(x.result) : '') + (BEF[x.kind] && x.result ? surveyHtml(x.result) : '') + (krit ? '<button class="krit-note" data-act="viewupd" data-id="kritik"><b>Kritik an dieser Maßnahme</b><span>' + esc(ku.title) + ' · lesen</span></button>' : '');
   }
   function eventCard(x){
     return '<article class="bookitem eitem"><div class="bk-date"><span class="mono">' + esc(relTime(x.at)) + '</span><span class="muted small">Sitzplan</span></div><div style="min-width:0;display:grid;gap:6px"><div class="upd-head"><span class="upd-type t-' + (x.tone === "+" ? "pos" : x.tone === "-" ? "neg" : "mix") + '">' + (x.tone === "+" ? "Entwicklung" : x.tone === "-" ? "Spannung" : "Dynamik") + '</span><span class="muted small">' + (x.pending ? 'noch nicht gespeichert' : 'nach Umsetzung von ' + esc(whoName(x.by))) + '</span></div><h3>' + esc(x.title) + '</h3><p class="txt">' + esc(x.text) + '</p><span class="avs">' + (x.students||[]).map(function(id){ var c = caseById(id); return c ? avatarHtml(c, 24) : ''; }).join("") + '</span></div></article>';
   }
 
+  // ---------- Übersicht: nach Sitzungswochen gruppiert, Einträge aufklappbar ----------
+  function bkOpen(key, dflt){ ui.bookOpen = ui.bookOpen || {}; return (key in ui.bookOpen) ? ui.bookOpen[key] : dflt; }
+  function shortText(t, n){ var x = String(t || "").replace(/^Rahmen:\s*/, "").replace(/\s+/g, " ").trim(); n = n || 140; return x.length > n ? x.slice(0, n - 6).replace(/\s\S*$/, "") + " …" : x; }
+  function namesOf(ids){ var cs = (ids || []).map(caseById).filter(Boolean); if (!cs.length) return ""; if (cs.length > 3) return cs.slice(0, 3).map(firstName).join(", ") + " und " + (cs.length - 3) + " weitere"; return cs.map(firstName).join(", "); }
+  function measureRow(x){
+    var k = MKIND[x.kind] || MKIND.sonst, key = "bm:" + (x.id || x.at), nr = (x.reactions || []).length, who = namesOf(x.students);
+    var ku = kritikUpdate(), krit = ku && ku.ref && (editMode() || ku.date <= todayISO()) && ku.ref === (x.id || x.at);
+    var meta = [fmtDate(localDate(x.at)), x.tokens ? x.tokens + " ⏱" : "", x.hours ? x.hours + " Förderstunde" + (x.hours === 1 ? "" : "n") : "", x.local ? "Probe, nur bei dir" : x.pending ? "noch nicht gespeichert" : (x.by ? "von " + whoName(x.by) : "")].filter(Boolean).join(" · ");
+    return '<details class="bk-row bk-m' + (x.pending || x.local ? ' bk-pending' : '') + '" data-bk="' + esc(key) + '"' + (bkOpen(key, false) ? ' open' : '') + '><summary><span class="upd-type t-measure">Maßnahme</span><span class="bk-sum"><b>' + esc(k.label) + (who ? ' <span class="bk-who">' + esc(who) + '</span>' : '') + '</b><span class="muted small">' + esc(shortText(x.text, 150)) + '</span></span><span class="bk-meta muted small">' + esc(meta) + (nr ? '<br>' + nr + (nr === 1 ? ' Reaktion' : ' Reaktionen') : '') + (krit ? '<br><b style="color:#a4161a">Kritik</b>' : '') + '</span><span class="chev" aria-hidden="true"></span></summary><div class="bk-body bk-detail">' + measureDetail(x, krit, ku) + '</div></details>';
+  }
+  function eventRow(x){
+    var key = "be:" + (x.id || x.at), tone = x.tone === "+" ? "pos" : x.tone === "-" ? "neg" : "mix";
+    return '<details class="bk-row bk-e" data-bk="' + esc(key) + '"' + (bkOpen(key, false) ? ' open' : '') + '><summary><span class="upd-type t-' + tone + '">' + (x.tone === "+" ? "Entwicklung" : x.tone === "-" ? "Spannung" : "Dynamik") + '</span><span class="bk-sum"><b>' + esc(x.title) + '</b><span class="muted small">' + esc(shortText(x.text, 120)) + '</span></span><span class="bk-meta muted small">' + esc(fmtDate(localDate(x.at))) + ' · Sitzplan</span><span class="chev" aria-hidden="true"></span></summary><div class="bk-body bk-detail"><p class="txt">' + esc(x.text) + '</p><span class="avs">' + (x.students || []).map(function(id){ var c = caseById(id); return c ? avatarHtml(c, 26) : ""; }).join("") + '</span><p class="muted small" style="margin:0">' + (x.pending ? 'noch nicht gespeichert' : 'nach Umsetzung der Sitzordnung' + (x.by ? ' von ' + esc(whoName(x.by)) : '')) + '</p></div></details>';
+  }
+  function updRow(u){
+    var n = sessNo(u.session);
+    return '<article class="bookitem bk-u"><div class="bk-date"><span class="mono">' + esc(fmtDate(u.date, true)) + '</span>' + (n ? '<span class="muted small">Sitzung ' + n + '</span>' : '') + '</div><div style="min-width:0;display:grid;gap:6px"><div class="upd-head"><span class="upd-type' + (/^(Vorfall|Beschwerde)/.test(u.type) ? " t-vorfall" : "") + '">' + esc(u.type) + '</span>' + (u.date > todayISO() ? '<span class="hiddenflag">erscheint am ' + esc(fmtDate(u.date)) + '</span>' : '') + '</div><h3 style="margin:0">' + esc(u.title) + '</h3><p class="teaser">' + esc(teaserOf(u.text)) + '</p><div class="upd-foot"><span class="avs">' + (u.students||[]).map(function(id){ var c = caseById(id); return c ? avatarHtml(c, 26) : ''; }).join("") + '</span><button class="btn sm" data-act="viewupd" data-id="' + esc(u.id) + '">Ganze Meldung lesen</button></div></div></article>';
+  }
   // ---------- Aus der Klasse ----------
   function renderBook(){
     var f = ui.bookSeg || "all", who = ui.bookFilter;
     function hasSt(x){ return who === "all" || (x.students||[]).indexOf(who) >= 0; }
     var items = [];
-    if (f !== "arbeit") allUpdates().filter(visibleUpd).filter(hasSt).forEach(function(u){ items.push({sort:(u.date||"") + "T12:00", html:null, u:u}); });
-    if (f !== "meldungen"){ allMeasures().filter(hasSt).forEach(function(m){ items.push({sort:m.at, html:measureCard(m)}); }); allEvents().filter(hasSt).forEach(function(e){ items.push({sort:e.at, html:eventCard(e)}); }); }
+    if (f !== "arbeit") allUpdates().filter(visibleUpd).filter(hasSt).forEach(function(u){ items.push({sort:(u.date||"") + "T12:00", day:u.date || "", u:u}); });
+    if (f !== "meldungen"){ allMeasures().filter(hasSt).forEach(function(m){ items.push({sort:m.at, day:localDate(m.at), m:m}); }); allEvents().filter(hasSt).forEach(function(e){ items.push({sort:e.at, day:localDate(e.at), e:e}); }); }
     items.sort(function(a,b){ return String(b.sort).localeCompare(String(a.sort)); });
-    var h = '<div class="feed-head"><p class="muted" style="max-width:70ch">Alle Meldungen aus der Klasse, eure Maßnahmen und wie die Auszubildenden darauf reagieren, neueste zuerst.</p>'
+    var h = '<div class="feed-head"><p class="muted" style="max-width:70ch">Alle Meldungen aus der Klasse, eure Maßnahmen und wie die Auszubildenden darauf reagieren, nach Sitzungswochen geordnet, neueste zuerst. Ein Klick auf eine Maßnahme zeigt alle Details und Reaktionen.</p>'
       + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="seg feed-seg" role="group" aria-label="Filter"><button class="btn sm' + (f === "all" ? " on" : "") + '" data-act="bookseg" data-v="all">Alles</button><button class="btn sm' + (f === "meldungen" ? " on" : "") + '" data-act="bookseg" data-v="meldungen">Meldungen</button><button class="btn sm' + (f === "arbeit" ? " on" : "") + '" data-act="bookseg" data-v="arbeit">Eure Arbeit</button></span>'
       + '<select id="f-book" class="sel" aria-label="Nach Schüler/in filtern"><option value="all">Alle Schüler/innen</option>' + state.cases.map(function(c){ return '<option value="' + esc(c.id) + '"' + (who === c.id ? " selected" : "") + '>' + esc(c.name) + '</option>'; }).join("") + '</select>'
       + '<span class="tokpill">⏱ ' + tokenState().free + '<small>/' + tokenState().total + '</small></span><button class="btn sm primary" data-act="newmeasure">Maßnahme ergreifen</button>' + (editMode() ? '<button class="btn sm" data-act="addupd">+ Meldung</button>' : '') + '</div></div>';
     if (!items.length) return h + '<p class="muted">Noch nichts hier. Die erste Meldung erscheint zur nächsten Sitzung, und eure Maßnahmen tauchen sofort auf.</p>';
-    h += '<div class="book">';
-    items.slice(0, 120).forEach(function(it){
-      if (it.html){ h += it.html; return; }
-      var u = it.u, n = sessNo(u.session);
-      h += '<article class="bookitem"><div class="bk-date"><span class="mono">' + esc(fmtDate(u.date, true)) + '</span>' + (n ? '<span class="muted small">Sitzung ' + n + '</span>' : '') + '</div><div style="min-width:0;display:grid;gap:6px"><div class="upd-head"><span class="upd-type' + (/^(Vorfall|Beschwerde)/.test(u.type) ? " t-vorfall" : "") + '">' + esc(u.type) + '</span>' + (u.date > todayISO() ? '<span class="hiddenflag">erscheint am ' + esc(fmtDate(u.date)) + '</span>' : '') + '</div><h3>' + esc(u.title) + '</h3><p class="teaser">' + esc(teaserOf(u.text)) + '</p><div class="upd-foot"><span class="avs">' + (u.students||[]).map(function(id){ var c = caseById(id); return c ? avatarHtml(c, 26) : ''; }).join("") + '</span><button class="btn sm" data-act="viewupd" data-id="' + esc(u.id) + '">Lesen</button></div></div></article>';
+    var W = sessWindows(), cur = currentWindow(), groups = [], gmap = {};
+    items.forEach(function(it){
+      var w = W[0]; W.forEach(function(x){ if (it.day && x.start <= it.day) w = x; });
+      var key = w ? "w" + w.no : "w0";
+      if (!gmap[key]){ gmap[key] = {key:key, w:w, items:[]}; groups.push(gmap[key]); }
+      gmap[key].items.push(it);
+    });
+    groups.sort(function(a, b){ return (b.w ? b.w.no : 0) - (a.w ? a.w.no : 0); });
+    var anyOpen = groups.some(function(g){ return ui.bookOpen && ui.bookOpen["bw:" + g.key]; });
+    h += '<div class="bk-tools"><button class="btn sm ghost" data-act="bkall" data-v="1">Alle Wochen aufklappen</button><button class="btn sm ghost" data-act="bkall" data-v="0">Alle zuklappen</button></div><div class="book bk-weeks">';
+    groups.forEach(function(g, gi){
+      var nU = 0, nM = 0, nE = 0, nR = 0, pend = false;
+      g.items.forEach(function(it){ if (it.u) nU++; if (it.m){ nM++; nR += (it.m.reactions || []).length; if (it.m.pending || it.m.local) pend = true; } if (it.e) nE++; });
+      var w = g.w, isCur = cur && w && w.no === cur.no, dflt = isCur || pend || (gi === 0 && !groups.some(function(x){ return cur && x.w && x.w.no === cur.no; }));
+      var range = w ? "ab " + fmtDate(w.s.date) : "";
+      var stats = [nU ? nU + (nU === 1 ? " Meldung" : " Meldungen") : "", nM ? nM + (nM === 1 ? " Maßnahme" : " Maßnahmen") : "", nE ? nE + (nE === 1 ? " Entwicklung" : " Entwicklungen") + " im Sitzplan" : ""].filter(Boolean).join(" · ");
+      h += '<details class="bk-week fold" data-bk="bw:' + esc(g.key) + '"' + (bkOpen("bw:" + g.key, dflt) ? ' open' : '') + '><summary><span class="bk-wh"><span class="eyebrow">' + (w ? 'Sitzung ' + w.no + ' · ' + esc(range) : '') + (isCur ? ' · <b style="color:var(--uni,#009260)">diese Woche</b>' : '') + '</span><b class="bk-wt">' + esc(w ? w.s.title : "Ohne Datum") + '</b><span class="muted small">' + esc(stats) + (pend ? ' · <b>noch nicht gespeichert</b>' : '') + '</span></span><span class="chev" aria-hidden="true"></span></summary><div class="bk-list">';
+      g.items.forEach(function(it){ h += it.u ? updRow(it.u) : it.m ? measureRow(it.m) : eventRow(it.e); });
+      h += '</div></details>';
     });
     return h + '</div>';
   }
@@ -3472,6 +3535,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     if (act === "draftconfirm"){ if (!draftChanged()){ toast("Ihr habt am Entwurf noch nichts verändert"); return; } ui.seatSel = null; ui.seatConfirm = ui.seatConfirm || {text:ui._scfText || ""}; render(); var ta = document.getElementById("scf-text"); if (ta) ta.focus({preventScroll:true}); return; }
     if (act === "confirmback"){ ui.seatConfirm = ui.seatConfirm ? {text:ui.seatConfirm.text, hidden:true} : null; var keepTxt = ui.seatConfirm; ui.seatConfirm = null; ui._scfText = keepTxt ? keepTxt.text : ""; render(); return; }
     if (act === "confirmdo"){ doSeatConfirm(); return; }
+    if (act === "bkall"){ var on = t.getAttribute("data-v") === "1"; ui.bookOpen = ui.bookOpen || {}; document.querySelectorAll("details.bk-week").forEach(function(d){ ui.bookOpen[d.getAttribute("data-bk")] = on; d.open = on; }); return; }
     if (act === "showsozio"){ ui.sgFocus = null; ui.soziShow = soziLatest(); render(); return; }
     if (act === "sgmode"){ ui.sgMode = t.getAttribute("data-v"); render(); return; }
     if (act === "sgfocus"){ var fid = t.getAttribute("data-id") || null; if (!ui.soziShow){ ui.soziShow = soziLatest(); ui.sgFocus = fid; } else ui.sgFocus = ui.sgFocus === fid ? null : fid; render(); return; }
