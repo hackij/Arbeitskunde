@@ -1842,31 +1842,36 @@ function printFallback(){
 
 /* ---------- Onboarding ---------- */
 function onb(html){ $('#layer').innerHTML = `<div class="onb"><div class="in">${html}</div></div>`; }
-function showWelcome(){
+function showWelcome(pre){
   onb(`<div class="splash-logo">${logoSVG(92)}</div><h1>Medienkonsum und Sucht</h1>
    <p>Eigenarbeit statt Präsenz, ca. 90 Minuten. Du bleibst dabei ganz du selbst: Alles, was du hier tust und schreibst, kommt aus deiner Perspektive.</p>
    <p>Am Ende erstellst du ein PDF mit deinen Antworten und lädst es hoch. Du kannst jederzeit Pausen machen, die App merkt sich deinen Stand.</p>
-   <button class="btn g full" id="wNew">Neu starten</button>
-   <button class="btn ghost full" id="wCode">Ich habe schon einen Code</button>`);
-  $('#wNew').onclick = askName; $('#wCode').onclick = askCode;
-}
-function askCode(){
-  onb(`<h2>Mit deinem Code weitermachen</h2>${SB_ON?'<p>Gib deinen persönlichen Code ein, z. B. ABCD-1234.</p><input type="text" id="cIn" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX"><div class="err" id="cErr"></div><button class="btn g full" id="cGo">Fortsetzen</button>':'<p>Das Fortsetzen per Code ist nur möglich, wenn die Online-Speicherung eingerichtet ist. Dein Stand liegt in dem Browser, in dem du begonnen hast. Öffne die App bitte dort.</p>'}<button class="btn ghost full" id="cBack">Zurück</button>`);
-  $('#cBack').onclick = showWelcome;
+   ${SB_ON ? `<label for="cIn" style="font-weight:700;font-size:15px">Dein persönlicher Code (aus der Mail)</label>
+   <input type="text" id="cIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" value="${esc(pre||'')}" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700">
+   <div class="err" id="cErr"></div>
+   <button class="btn g full" id="cGo">Starten oder weitermachen</button>
+   <button class="btn ghost full" id="wNew">Ich habe keinen Code</button>` : `<button class="btn g full" id="wNew">Neu starten</button>`}`);
+  $('#wNew').onclick = () => askName();
   if (!SB_ON) return;
-  $('#cGo').onclick = async () => {
+  const go = async () => {
     const c = normCode($('#cIn').value); $('#cErr').textContent = '';
-    if (c.length !== 9){ $('#cErr').textContent = 'Der Code hat 8 Zeichen, z. B. ABCD-1234.'; return; }
+    if (!/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c)){ $('#cErr').textContent = 'Der Code hat 8 Zeichen, z. B. ABCD-2345.'; return; }
     $('#cGo').disabled = true; $('#cGo').textContent = 'Wird geladen …';
-    try { const r = await rpc('medien_get_progress', {p_code:c}); if (!r || !r.code) throw new Error('nf'); state = fixState(r); save(); $('#layer').innerHTML = ''; startFeed(); toast('Willkommen zurück, ' + first() + '!'); }
-    catch(e){ $('#cErr').textContent = e.message==='nf' ? 'Zu diesem Code wurde nichts gefunden. Prüfe die Schreibweise.' : 'Keine Verbindung. Prüfe dein Internet und versuche es erneut.'; $('#cGo').disabled = false; $('#cGo').textContent = 'Fortsetzen'; }
+    try {
+      const r = await rpc('medien_get_progress', {p_code:c});
+      if (r && r.code){ state = fixState(r); save(); $('#layer').innerHTML = ''; startFeed(); toast('Willkommen zurück, ' + first() + '!'); }
+      else askName(c);
+    } catch(e){ $('#cErr').textContent = 'Keine Verbindung. Prüfe dein Internet und versuche es erneut.'; $('#cGo').disabled = false; $('#cGo').textContent = 'Starten oder weitermachen'; }
   };
+  $('#cGo').onclick = go;
+  $('#cIn').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  if (pre) go();
 }
-function askName(){
+function askName(preset){
   onb(`<div class="step">Schritt 1 von 7</div><h2>Wie heißt du?</h2><p>Vor- und Nachname. Er erscheint auf deinem PDF.</p><input type="text" id="nIn" autocomplete="name" placeholder="Vorname Nachname"><button class="btn g full" id="nGo" disabled>Weiter</button>`);
   const i = $('#nIn'), g = $('#nGo'); i.focus();
   i.oninput = () => g.disabled = i.value.trim().length < 3;
-  g.onclick = () => { state = newState(i.value.trim()); save(true); showCode(); };
+  g.onclick = () => { state = newState(i.value.trim()); if (preset) state.code = preset; save(true); showCode(); };
 }
 function showCode(){
   onb(`<div class="step">Schritt 2 von 7</div><h2>Dein persönlicher Code</h2><div class="codebox">${state.code}</div>
@@ -1912,6 +1917,8 @@ function startFeed(){
 }
 (async function boot(){
   const local = loadLocal();
+  const urlCode = normCode(new URLSearchParams(location.search).get('code') || '');
+  if (SB_ON && /^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(urlCode) && (!local || local.code !== urlCode)){ showWelcome(urlCode); return; }
   if (local){
     state = local; startFeed();
     if (SB_ON){ try { const r = await rpc('medien_get_progress', {p_code:state.code}); if (r && r.updated > state.updated + 2000){ state = fixState(r); save(); startFeed(); toast('Neuerer Stand von einem anderen Gerät geladen.'); } else pushRemote(); } catch(e){} }
