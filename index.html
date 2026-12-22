@@ -252,7 +252,7 @@ details.more[open]>summary::before{transform:rotate(90deg)}
 .krit-note b{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#a50e26}
 .krit-note span{font-size:.9rem}
 .sess-lock{margin:4px 0 0;font-size:.85rem;color:var(--muted);display:flex;gap:6px;align-items:center}
-.prep-note{margin-top:4px;padding:10px 12px;border-radius:12px;background:rgba(0,146,96,.06);display:grid;gap:4px}
+.app-link{display:inline-flex;align-items:center;gap:8px;margin:10px 0 2px;padding:10px 16px;border-radius:12px;background:var(--uni-base);color:#fff;font-weight:700;font-size:.95rem;text-decoration:none;box-shadow:0 4px 14px rgba(0,146,96,.25)} .app-link:hover{filter:brightness(1.08)} .app-link:focus-visible{outline:3px solid var(--school-base);outline-offset:2px} .prep-note{margin-top:4px;padding:10px 12px;border-radius:12px;background:rgba(0,146,96,.06);display:grid;gap:4px}
 .team-task.locked{opacity:.8}
 .wahl-chart{display:grid;gap:8px;margin:6px 0 2px}
 .wc-row{display:grid;grid-template-columns:30px minmax(90px,150px) 1fr 28px;gap:10px;align-items:center}
@@ -1727,6 +1727,7 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     return h + '</div>';
   }
 
+  var APP_LINKS = { s10: { url: "https://hackij.github.io/Arbeitskunde/medien/", label: "Lern-App „Medienkonsum und Sucht“ öffnen" } };
   function renderSession(s, i){
     var b = blockById(s.block);
     var hidden = !s.visible && !editMode();
@@ -1747,6 +1748,8 @@ nav.tabs button[aria-selected="true"]{font-weight:700;background:rgba(255,255,25
     var tl = lines(s.topics);
     if (tl.length) h += '<ul class="topics">' + tl.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>';
     if ((s.cases||[]).length) h += '<div class="chips" aria-label="Fallbezug">' + s.cases.map(function(cid){ var c = caseById(cid); return c ? '<button class="chip chip-av" data-act="gocase" data-id="' + esc(c.id) + '">' + avatarHtml(c, 20) + esc(firstName(c)) + ' · ' + esc(c.tag) + '</button>' : ''; }).join("") + '</div>';
+    var appLink = APP_LINKS[s.id];
+    if (appLink) h += '<a class="app-link" href="' + esc(appLink.url) + '" target="_blank" rel="noopener"><span aria-hidden="true">📱</span>' + esc(appLink.label) + '</a>';
     var parts = [["goals","Lernziele"],["theory","Theorien & Modelle"],["methods","Methoden"],["prep","Vorbereitung"],["lit","Literatur"]].filter(function(p){ return (s[p[0]]||"").trim(); });
     var open = sessOpen(s), early = editMode() && s.date && todayISO() < s.date;
     if (!open){
