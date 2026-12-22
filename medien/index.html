@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>arbeitskunde · Medienkonsum und Sucht</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<style>
+:root{
+  --ink:#14161F; --mut:#6B7080; --line:#E4E6EE; --mist:#F3F4F8; --paper:#fff;
+  --teal:#12B5A6; --indigo:#3B3FD8; --violet:#8B3FD1; --heart:#FF3B5C;
+  --g:linear-gradient(140deg,#12B5A6 0%,#3B3FD8 55%,#8B3FD1 100%);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#E9EBF2;font-family:Figtree,system-ui,-apple-system,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+textarea,input{font:inherit;color:inherit}
+#app{max-width:480px;margin:0 auto;height:100dvh;background:var(--paper);position:relative;display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:520px){#app{box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(20,22,31,.12)}}
+.hidden{display:none!important}
+
+/* Kopfzeile */
+.top{height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 14px;border-bottom:1px solid var(--line);background:var(--paper);z-index:5}
+.brand{display:flex;align-items:center;gap:8px}
+.word{font-family:'Kaushan Script',cursive;font-size:25px;line-height:1;padding-top:2px}
+.icons{display:flex;gap:16px;align-items:center}
+.ibtn{position:relative;width:28px;height:28px;display:grid;place-items:center}
+.ibtn svg{width:25px;height:25px}
+.badge{position:absolute;top:-4px;right:-6px;min-width:17px;height:17px;border-radius:9px;background:var(--heart);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 4px;border:2px solid #fff}
+
+/* Stories-Leiste */
+.stories{display:flex;gap:14px;padding:10px 12px 8px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.st{flex:none;width:66px;text-align:center;font-size:11.5px;color:var(--ink)}
+.ring{width:64px;height:64px;border-radius:50%;padding:2.5px;background:var(--g);margin:0 auto 4px}
+.ring.seen{background:#D4D7E0}
+.ring>div{width:100%;height:100%;border-radius:50%;border:2.5px solid #fff;display:grid;place-items:center;font-size:26px;overflow:hidden}
+.st span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Feed */
+#feed{flex:1;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;position:relative}
+.ptr{height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mut);font-size:12px;transition:height .25s}
+.ptr.drag{transition:none}
+.ptr .spinner{width:30px;height:30px;display:block;background:none}
+.ptr.spin .spinner{animation:spin .55s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pill{position:absolute;top:66px;left:50%;transform:translateX(-50%);z-index:6;background:var(--g);color:#fff;font-weight:700;font-size:13.5px;padding:9px 16px;border-radius:20px;box-shadow:0 6px 20px rgba(59,63,216,.35);display:flex;gap:6px;align-items:center}
+.pill.wiggle{animation:wig 1.6s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,5px)}}
+
+/* Beitrag */
+.post{border-bottom:1px solid var(--line);padding-bottom:10px;background:var(--paper)}
+.post.new{animation:drop .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:16px;font-weight:800;color:#fff;overflow:hidden}
+.ph .nm{font-weight:700;font-size:14px;display:flex;align-items:center;gap:4px}
+.ph .sub{font-size:12px;color:var(--mut)}
+.ver{width:14px;height:14px}
+.ph .more{margin-left:auto;color:var(--ink);font-size:20px;letter-spacing:1px}
+.vis{aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;color:#fff;position:relative;overflow:hidden;user-select:none}
+.vis.wide{aspect-ratio:4/3}
+.vis .em{font-size:64px;line-height:1.1;margin-bottom:10px}
+.vis h3{margin:0;font-size:27px;line-height:1.15;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.vis p{margin:10px 0 0;font-size:15.5px;line-height:1.4;opacity:.95;max-width:30ch;text-wrap:balance}
+.vis .tag{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.35);border-radius:6px;padding:4px 8px;font-size:11px}
+.heartpop{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0}
+.heartpop.go{animation:hp .8s ease}
+@keyframes hp{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.1)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.acts{display:flex;align-items:center;gap:16px;padding:9px 12px 4px}
+.acts button svg{width:25px;height:25px}
+.acts .sv{margin-left:auto}
+.liked svg path{fill:var(--heart);stroke:var(--heart)}
+.likes{padding:0 12px;font-weight:700;font-size:14px}
+.cap{padding:4px 12px 0;font-size:14px;line-height:1.45}
+.cap b{font-weight:700}
+.cap .ht{color:#2B4CB8}
+.cmts{padding:4px 12px 0;font-size:14px;line-height:1.45}
+.cmts .c{margin-top:3px}
+.cmts .mut{color:var(--mut)}
+.time{padding:6px 12px 0;font-size:11px;color:var(--mut)}
+
+/* Interaktionsblöcke */
+.blk{margin:10px 12px 0}
+.task{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.task.open{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,var(--g) border-box}
+.task .q{font-weight:700;font-size:15px;line-height:1.35;margin-bottom:10px}
+.task .hint{font-size:12.5px;color:var(--mut);margin:-4px 0 10px;line-height:1.4}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;margin-bottom:8px;font-size:14.5px;font-weight:600;background:#fff;transition:border-color .15s,background .15s}
+.opt:active{transform:scale(.99)}
+.opt.sel{border-color:var(--indigo);background:#EEEFFD}
+.opt.ok{border-color:#16A37F;background:#E6F7F1}
+.opt.no{border-color:#E5484D;background:#FDECEC}
+.opt[disabled]{cursor:default}
+.reveal{margin-top:6px;padding:12px 13px;border-radius:11px;background:var(--mist);font-size:14px;line-height:1.5}
+.reveal b{font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--indigo);color:#fff;font-weight:700;font-size:14.5px;padding:11px 18px;border-radius:11px;min-height:44px}
+.btn.full{width:100%}
+.btn.g{background:var(--g)}
+.btn.ghost{background:var(--mist);color:var(--ink)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+textarea.ta{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;font-size:15px;line-height:1.45;resize:vertical;background:#fff}
+.cnt{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--mut);gap:10px}
+.cnt .okc{color:#16A37F;font-weight:600}
+.mycm{display:flex;gap:10px;align-items:flex-start}
+.mycm .bub{flex:1;font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.mycm .lk{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:3px;flex:none;padding-top:2px}
+.mycm .lk svg{width:13px;height:13px}
+.rng{width:100%;accent-color:var(--indigo);height:30px}
+.rngv{text-align:center;font-size:28px;font-weight:800;margin:4px 0 2px;letter-spacing:-.01em}
+.flds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.fld label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:4px;font-weight:600}
+.fld input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 11px;font-size:16px}
+.fld.wide{grid-column:1/-1}
+.card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:14px;padding:12px 14px;background:var(--mist)}
+.card .t{font-weight:700;font-size:14.5px}
+.card .s{font-size:12.5px;color:var(--mut)}
+.card .go{margin-left:auto;font-weight:700;color:var(--indigo);font-size:14px}
+.done-tag{font-size:12px;color:#16A37F;font-weight:700;display:flex;gap:5px;align-items:center}
+.locked{font-size:12.5px;color:var(--mut);text-align:center;padding:6px 0 2px}
+
+/* Karussell */
+.car{position:relative}
+.car .trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car .trk::-webkit-scrollbar{display:none}
+.car .sl{flex:none;width:100%;scroll-snap-align:start}
+.dots{display:flex;justify-content:center;gap:5px;padding:9px 0 2px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#CDD0DA}
+.dots i.on{background:var(--indigo)}
+.car .num{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;font-weight:600;border-radius:12px;padding:3px 9px}
+.car .arr{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--ink);font-weight:800;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.car .arr.l{left:8px}.car .arr.r{right:8px}
+@media (hover:none){.car .arr{display:none}}
+
+/* Chart */
+.bars{width:100%;max-width:300px;margin-top:16px;text-align:left}
+.bar{display:grid;grid-template-columns:78px 1fr 44px;align-items:center;gap:8px;font-size:13px;margin:6px 0}
+.bar .b{height:12px;border-radius:6px;background:rgba(255,255,255,.9)}
+
+/* Spielautomat */
+.slot{display:flex;flex-direction:column;align-items:center;gap:10px}
+.reels{display:flex;gap:8px}
+.reels div{width:64px;height:72px;border-radius:12px;background:var(--mist);display:grid;place-items:center;font-size:36px}
+.reels.roll div{animation:roll .12s linear infinite}
+@keyframes roll{0%{transform:translateY(-4px)}50%{transform:translateY(4px)}100%{transform:translateY(-4px)}}
+.slotmsg{font-weight:700;min-height:22px;text-align:center}
+.slotstat{font-size:12.5px;color:var(--mut)}
+
+/* Selbstcheck */
+.ci{padding:10px 0;border-top:1px solid var(--line)}
+.ci:first-of-type{border-top:0}
+.ci p{margin:0 0 8px;font-size:14px;line-height:1.4}
+.yn{display:flex;gap:8px}
+.yn button{flex:1;border:1.5px solid var(--line);border-radius:10px;padding:8px;font-weight:600;font-size:14px}
+.yn button.sel{border-color:var(--indigo);background:#EEEFFD}
+.msel{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 11px;font-size:14.5px;background:#fff;font-family:inherit;color:var(--ink)}
+
+/* Mirror */
+.mir{border-radius:14px;padding:16px;background:var(--ink);color:#fff}
+.mir h4{margin:0 0 10px;font-size:16px}
+.mir .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.12);font-size:14px}
+.mir .row:first-of-type{border-top:0}
+.mir .row b{font-weight:800;white-space:nowrap}
+.mir p{font-size:14px;line-height:1.5;margin:10px 0 0;opacity:.9}
+
+/* Vorgeschlagen */
+.sugg{padding:16px 12px 6px;font-weight:700;font-size:15px;border-bottom:1px solid var(--line)}
+.sugg span{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:2px}
+.ad{font-size:12px;color:var(--mut)}
+
+/* Untere Leiste */
+.nav{flex:none;height:calc(50px + var(--safe-b));padding-bottom:var(--safe-b);display:flex;justify-content:space-around;align-items:center;border-top:1px solid var(--line);background:var(--paper);z-index:5}
+.nav button{width:44px;height:44px;display:grid;place-items:center;position:relative}
+.nav svg{width:26px;height:26px}
+.me{width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center}
+.prog{position:absolute;bottom:3px;left:9px;right:9px;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--g)}
+
+/* Overlays */
+.ov{position:absolute;inset:0;z-index:30;background:var(--paper);display:flex;flex-direction:column}
+.ov.dark{background:#0E0F15;color:#fff}
+.ovh{height:54px;flex:none;display:flex;align-items:center;gap:12px;padding:0 12px;border-bottom:1px solid var(--line)}
+.ov.dark .ovh{border-color:rgba(255,255,255,.12)}
+.ovh .x{font-size:26px;width:36px;height:36px;display:grid;place-items:center}
+.ovh .tt{font-weight:700;font-size:16px}
+.ovb{flex:1;overflow-y:auto;padding:16px}
+
+/* Story */
+.story{position:absolute;inset:0;z-index:40;background:#000;display:flex;flex-direction:column;color:#fff}
+.segs{display:flex;gap:4px;padding:10px 10px 0}
+.segs i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.segs i.on{background:#fff}
+.sth{display:flex;align-items:center;gap:9px;padding:10px 12px;font-weight:700;font-size:14px}
+.sth .x{margin-left:auto;font-size:28px;line-height:1;width:36px;height:36px;display:grid;place-items:center}
+.stb{flex:1;margin:0 8px 8px;border-radius:16px;display:flex;flex-direction:column;justify-content:center;padding:28px 22px;position:relative;overflow-y:auto}
+.stb .em{font-size:58px;margin-bottom:12px}
+.stb h3{font-size:28px;line-height:1.15;margin:0 0 12px;font-weight:800;text-wrap:balance}
+.stb p{font-size:17px;line-height:1.5;margin:0;white-space:pre-line}
+.stb .opt{color:var(--ink)}
+.stb .reveal{color:var(--ink)}
+.stn{display:flex;justify-content:space-between;align-items:center;padding:0 14px calc(14px + var(--safe-b));font-size:13px;opacity:.85}
+.stn .btn{background:#fff;color:var(--ink)}
+.tapl,.tapr{position:absolute;top:0;bottom:0;width:30%;z-index:1}
+.tapl{left:0}.tapr{right:0}
+
+/* DM */
+.chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.msg{max-width:80%;padding:9px 13px;border-radius:20px;font-size:15px;line-height:1.4;white-space:pre-wrap;word-break:break-word;animation:drop .3s ease}
+.msg.in{background:var(--mist);align-self:flex-start;border-bottom-left-radius:6px}
+.msg.out{background:var(--g);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.typing{align-self:flex-start;background:var(--mist);border-radius:20px;padding:12px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9AA0B0;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{opacity:.3}50%{opacity:1}}
+.compose{flex:none;border-top:1px solid var(--line);padding:10px 12px calc(10px + var(--safe-b));background:#fff}
+.compose textarea{min-height:70px}
+
+/* Timer */
+.timer{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.timer .big{font-size:76px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.timer p{font-size:16px;line-height:1.5;opacity:.85;max-width:30ch;margin:0}
+.peek{font-size:13px;opacity:.6}
+
+/* Onboarding */
+.onb{position:absolute;inset:0;z-index:50;background:var(--paper);display:flex;flex-direction:column;overflow-y:auto}
+.onb .in{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 24px calc(28px + var(--safe-b));gap:16px;max-width:420px;margin:0 auto;width:100%}
+.onb h1{font-size:30px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+.onb h2{font-size:23px;line-height:1.2;margin:0;font-weight:800;text-wrap:balance}
+.onb p{margin:0;font-size:15.5px;line-height:1.55;color:#3A3F4E}
+.onb .step{font-size:12.5px;color:var(--mut);font-weight:600}
+.onb input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:17px}
+.codebox{font-size:32px;font-weight:800;letter-spacing:.08em;text-align:center;padding:18px;border-radius:16px;background:var(--mist);font-variant-numeric:tabular-nums}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600}
+.chk input{width:22px;height:22px;accent-color:var(--indigo)}
+.splash-logo{width:92px;height:92px}
+.err{color:#C62828;font-size:14px;font-weight:600}
+
+/* Tutorial */
+.tut{position:absolute;inset:0;z-index:45;background:rgba(14,15,21,.78);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:90px 30px 30px;text-align:center;gap:18px}
+.tut .hand{font-size:54px;animation:pull 1.6s ease-in-out infinite}
+@keyframes pull{0%{transform:translateY(-10px);opacity:0}20%{opacity:1}70%{transform:translateY(70px);opacity:1}100%{transform:translateY(70px);opacity:0}}
+.tut h2{margin:60px 0 0;font-size:24px;font-weight:800}
+.tut p{margin:0;font-size:16px;line-height:1.5;opacity:.9;max-width:30ch}
+
+/* Push und Toast */
+.push{position:absolute;top:8px;left:8px;right:8px;z-index:60;background:rgba(250,250,252,.97);backdrop-filter:blur(10px);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:11px 13px;display:flex;gap:10px;align-items:center;transform:translateY(-130%);transition:transform .35s cubic-bezier(.2,.8,.2,1);text-align:left;width:auto}
+.push.show{transform:none}
+.push .ap{width:36px;height:36px;flex:none}
+.push .t{font-weight:700;font-size:13.5px}
+.push .s{font-size:13.5px;color:#3A3F4E;line-height:1.3}
+.push .w{margin-left:auto;font-size:11px;color:var(--mut);align-self:flex-start}
+.toast{position:absolute;left:50%;bottom:calc(66px + var(--safe-b));transform:translateX(-50%) translateY(20px);opacity:0;z-index:70;background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:11px 16px;border-radius:12px;transition:.25s;max-width:88%;text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.shake{animation:shk .4s}
+@keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.flash{animation:fl 1.4s ease}
+@keyframes fl{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px rgba(59,63,216,.35)}}
+
+/* Profil */
+.prof{display:flex;flex-direction:column;gap:14px}
+.prof .hd{display:flex;align-items:center;gap:14px}
+.prof .bigav{width:76px;height:76px;border-radius:50%;background:var(--g);color:#fff;font-size:30px;font-weight:800;display:grid;place-items:center}
+.prof .nm{font-size:19px;font-weight:800}
+.box{border:1.5px solid var(--line);border-radius:14px;padding:14px;font-size:14px;line-height:1.5}
+.box h4{margin:0 0 6px;font-size:15px}
+.pbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.pbar i{display:block;height:100%;background:var(--g)}
+.sw{display:flex;gap:10px;align-items:flex-start}
+.sw input{width:22px;height:22px;accent-color:var(--indigo);flex:none;margin-top:1px}
+.act{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.act .w{margin-left:auto;color:var(--mut);font-size:12px}
+
+
+/* Story-Fortschritt */
+.segs i b{display:block;height:100%;width:0;background:#fff}
+.stb{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.stpause{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:44px;opacity:0;transition:opacity .2s;pointer-events:none}
+.paused .stpause{opacity:.7}
+
+/* Reels und Video */
+.reel{aspect-ratio:4/5;position:relative;overflow:hidden;color:#fff;background:#111;user-select:none}
+.reel .fr{position:absolute;left:0;right:0;top:12%;padding:0 26px;text-align:center;font-size:25px;font-weight:800;line-height:1.2;text-shadow:0 2px 12px rgba(0,0,0,.55);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;text-wrap:balance}
+.reel .fr.on{opacity:1;transform:none}
+.reel .remo{position:absolute;inset:0;display:grid;place-items:center;font-size:110px}
+.reel.play .remo{animation:bnc 1.4s ease-in-out infinite alternate}
+@keyframes bnc{from{transform:translateY(-6px) scale(1)}to{transform:translateY(8px) scale(1.06)}}
+.reel .rbar{position:absolute;left:0;bottom:0;height:3px;background:rgba(255,255,255,.9);width:0}
+.reel .rmeta{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:600;display:flex;gap:6px;align-items:center;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.reel .rsnd{position:absolute;right:12px;bottom:12px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;font-size:13px}
+.reel .rplay{position:absolute;inset:0;display:grid;place-items:center;font-size:64px;opacity:0;transition:opacity .2s;pointer-events:none}
+.reel.paused .rplay{opacity:.85}
+.reel svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.reel.play svg.scene{animation:shake 3.2s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-3px,2px) rotate(-.4deg)}50%{transform:translate(2px,-2px) rotate(.3deg)}75%{transform:translate(-1px,3px) rotate(-.2deg)}}
+.lk-arm{transform-box:view-box;transform-origin:321px 322px;transform:rotate(38deg)}
+.reel.play .lk-arm{animation:eat 4s ease-in-out infinite}
+@keyframes eat{0%,50%,100%{transform:rotate(38deg)}65%,82%{transform:rotate(128deg)}}
+.reported{position:absolute;inset:0;background:rgba(14,15,21,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;font-size:14px;z-index:2}
+.reported b{font-size:16px}
+
+/* Fotos im Feed */
+.vis img.photo,.ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vis .ovtxt{position:relative;z-index:1}
+
+/* Umfrage im Feed */
+.fpoll{padding:18px 16px;background:linear-gradient(160deg,#F3F4F8,#E4E7F2)}
+.fpoll .fq{font-weight:800;font-size:20px;text-align:center;margin-bottom:14px;text-wrap:balance}
+.fpoll .fo{position:relative;display:block;width:100%;border-radius:12px;background:#fff;padding:13px 14px;margin-bottom:9px;font-weight:700;font-size:15px;text-align:left;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.fpoll .fo i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(18,181,166,.25),rgba(59,63,216,.25));width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.fpoll .fo span{position:relative}
+.fpoll .fo em{position:relative;float:right;font-style:normal;color:var(--indigo)}
+.fpoll .fn{text-align:center;font-size:12px;color:var(--mut)}
+
+/* Fortsetzungsgeschichte */
+.serial{padding:26px 22px;background:#FFF8E7;color:#3A2E14;min-height:280px;display:flex;flex-direction:column;justify-content:center}
+.serial .pt{font-size:12.5px;font-weight:700;color:#B7791F;margin-bottom:8px}
+.serial h4{margin:0 0 10px;font-size:20px;line-height:1.2}
+.serial p{margin:0;font-size:16.5px;line-height:1.5}
+.serial .nx{margin-top:14px;font-weight:700;font-size:14px;color:#B7791F}
+
+.caught{padding:26px 16px;text-align:center;border-bottom:1px solid var(--line)}
+.caught .ck{width:56px;height:56px;border-radius:50%;margin:0 auto 10px;background:var(--g);display:grid;place-items:center;color:#fff}
+.caught b{display:block;font-size:16px}
+.caught span{font-size:13px;color:var(--mut)}
+.loadmore{display:grid;place-items:center;height:60px}
+.loadmore svg{width:26px;height:26px;animation:spin .7s linear infinite}
+
+/* Kommentar-Liste */
+.cmts .more-c{color:var(--mut);margin-top:3px;display:block}
+.optc{display:flex;gap:8px;align-items:center;margin:8px 12px 0}
+.optc input{flex:1;border:0;border-bottom:1px solid var(--line);padding:8px 2px;font-size:14px;background:transparent}
+.optc button{color:var(--indigo);font-weight:700;font-size:14px}
+.optc button[disabled]{opacity:.35}
+
+/* Bottom Sheet */
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:65;display:flex;align-items:flex-end}
+.sheet{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:6px 16px calc(16px + var(--safe-b));max-height:88%;overflow-y:auto;animation:up .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:#D4D7E0;margin:6px auto 12px}
+.sheet h3{margin:0 0 4px;font-size:17px;text-align:center}
+.sheet .sub{font-size:13px;color:var(--mut);text-align:center;margin:0 0 10px;line-height:1.4}
+.sheet .srow{display:block;width:100%;text-align:left;padding:14px 4px;border-bottom:1px solid var(--line);font-size:15.5px}
+.sheet .srow.red{color:#E5484D;font-weight:700}
+.sheet .srow.sel{color:var(--indigo);font-weight:700}
+.sheet .srow.sel::after{content:" ✓"}
+
+/* Suche & Entdecken */
+.sbar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);flex:none}
+.sbar input{flex:1;border:0;border-radius:10px;background:var(--mist);padding:10px 12px;font-size:15.5px}
+.sbar .x{font-size:15px;color:var(--ink);font-weight:600;padding:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.tile{aspect-ratio:1/1;position:relative;overflow:hidden;display:grid;place-items:center;font-size:34px;color:#fff;background:#ddd}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .rl{position:absolute;top:6px;right:6px;font-size:13px}
+.tile.big{grid-row:span 2}
+.res{padding:4px 12px}
+.res h5{margin:14px 0 6px;font-size:13px;color:var(--mut);font-weight:700}
+.racc{display:flex;align-items:center;gap:12px;padding:8px 0;width:100%;text-align:left}
+.racc .t{font-weight:700;font-size:14.5px}
+.racc .s{font-size:12.5px;color:var(--mut)}
+.rpost{display:flex;gap:10px;padding:8px 0;width:100%;text-align:left;align-items:center;border-bottom:1px solid var(--line)}
+.rpost .mini{width:52px;height:52px;border-radius:8px;flex:none;display:grid;place-items:center;font-size:22px;color:#fff;overflow:hidden;position:relative}
+.rpost .tx{font-size:13.5px;line-height:1.35}
+.tagchip{display:inline-block;margin:0 6px 6px 0;padding:7px 12px;border-radius:16px;background:var(--mist);font-size:13.5px;font-weight:600}
+.aprof{padding:14px 16px;display:flex;gap:18px;align-items:center}
+.aprof .n{display:flex;gap:18px;text-align:center;font-size:12.5px;color:var(--mut)}
+.aprof .n b{display:block;font-size:16px;color:var(--ink)}
+.abio{padding:0 16px 12px;font-size:14px;line-height:1.4}
+.abio b{display:block}
+.fbtn{margin:0 16px 14px;width:calc(100% - 32px)}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand"><span id="logoTop"></span><span class="word">arbeitskunde</span></div>
+    <div class="icons">
+      <button class="ibtn" id="btnAct" aria-label="Aktivität"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.7 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.3 0 5.4 3.2 4.2 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg><span class="badge hidden" id="badgeAct">0</span></button>
+      <button class="ibtn" id="btnDm" aria-label="Nachrichten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21.5 3 3 10.2l7.3 2.6L13 20.5z"/><path d="m21.5 3-11.2 9.8"/></svg><span class="badge hidden" id="badgeDm">1</span></button>
+    </div>
+  </header>
+  <div id="feed">
+    <div class="ptr" id="ptr"><svg class="spinner" id="reel" viewBox="0 0 40 40"></svg><span id="ptrTxt">Zum Aktualisieren ziehen</span></div>
+    <div class="stories" id="stories"></div>
+    <div id="drops"></div>
+    <div class="sugg">Vorgeschlagene Beiträge<span>Basierend auf deinen Aktivitäten</span></div>
+    <div id="fillers"></div>
+    <div id="sentinel" style="min-height:60px"></div>
+  </div>
+  <button class="pill hidden" id="pill">Neue Beiträge laden</button>
+  <nav class="nav">
+    <button id="nHome" aria-label="Start"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8 2.5 10.6V21h6.8v-6.3h5.4V21h6.8V10.6z"/></svg></button>
+    <button id="nSearch" aria-label="Suche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5.5 5.5"/></svg></button>
+    <button id="nPlus" aria-label="Neu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg></button>
+    <button id="nReels" aria-label="Reels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8 3l3 5.5M14 3l3 5.5"/><path d="m10 12 5 3-5 3z" fill="currentColor"/></svg></button>
+    <button id="nMe" aria-label="Profil"><span class="me" id="meAv">?</span><span class="prog"><i id="progBar" style="width:0"></i></span></button>
+  </nav>
+  <button class="push" id="push"><span class="ap" id="pushLogo"></span><span><span class="t" id="pushT"></span><br><span class="s" id="pushS"></span></span><span class="w">jetzt</span></button>
+  <div class="toast" id="toast"></div>
+  <div id="layer"></div>
+</div>
+
+<script>
+/* =========================================================
+   KONFIGURATION: hier die Supabase-Daten eintragen
+   (leer lassen = Speicherung nur im Browser des Geräts)
+   ========================================================= */
+const SB_URL = 'https://nsposypwimmrcwebrgjf.supabase.co';   // z. B. 'https://abcdefgh.supabase.co'
+const SB_KEY = 'sb_publishable_AEV1QX3LxHjVOFPaXfsOAg_bMvqD4GV';   // der "Publishable key" (sb_publishable_…) oder der ältere "anon public" Key
+const UPLOAD_HINT = 'Lade das PDF anschließend auf der TaskCard des Seminars hoch.';
+/* ========================================================= */
+
+const LS_KEY = 'ak_medien_v1';
+const SB_ON = !!(SB_URL && SB_KEY);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd = (a,b) => a + Math.random()*(b-a);
+const rint = (a,b) => Math.floor(rnd(a,b+1));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fmtMin = m => { m = Math.round(m); const h = Math.floor(m/60), r = m%60; return h ? `${h} Std. ${r} Min.` : `${r} Min.`; };
+const fmtV = (b, v) => b && b.unit === '%' ? `${String(v).replace('.', ',')} %` : fmtSec(v);
+const fmtSec = s => { s = Math.round(s); return s < 60 ? `${s} Sek.` : `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} Min.`; };
+
+/* ---------- Logo ---------- */
+function logoSVG(size){
+  return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">
+  <defs><linearGradient id="lg${size}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12B5A6"/><stop offset=".55" stop-color="#3B3FD8"/><stop offset="1" stop-color="#8B3FD1"/></linearGradient></defs>
+  <rect width="64" height="64" rx="17" fill="url(#lg${size})"/>
+  <path d="M16 18h32a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H31l-9 7v-7h-6a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round"/>
+  <text x="31" y="37.5" text-anchor="middle" font-family="Figtree,system-ui,sans-serif" font-weight="800" font-size="15" fill="#fff">ak</text>
+  <circle cx="48.5" cy="13" r="3.2" fill="#fff"/></svg>`;
+}
+$('#logoTop').innerHTML = logoSVG(28);
+$('#pushLogo').innerHTML = logoSVG(36);
+$('#reel').innerHTML = `<circle cx="20" cy="20" r="16" fill="none" stroke="#E4E6EE" stroke-width="4"/><path d="M20 4a16 16 0 0 1 16 16" fill="none" stroke="url(#lg28)" stroke-width="4" stroke-linecap="round"/>`;
+const VER = `<svg class="ver" viewBox="0 0 24 24"><path fill="#3B3FD8" d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.7 1.8-1 3.1 1 3.1-2.7 1.8-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1-2.7-1.8 1-3.1-1-3.1 2.7-1.8 1-3.1 3.2.2z"/><path d="m7.8 12.3 2.8 2.8 5.6-5.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const HEART = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.7 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.3 0 5.4 3.2 4.2 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg>`;
+const ICM = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.2-4.3A8.5 8.5 0 1 1 20.5 12z" stroke-linejoin="round"/></svg>`;
+const ISEND = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21.5 3 3 10.2l7.3 2.6L13 20.5z"/><path d="m21.5 3-11.2 9.8"/></svg>`;
+const ISAVE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6 3h12v18l-6-5-6 5z"/></svg>`;
+const CHECK = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`;
+
+/* ---------- Konten (alle fiktiv) ---------- */
+const AU = {
+  ak:   {n:'arbeitskunde', logo:true, ver:true, sub:'Seminar Arbeitskunde'},
+  dd:   {n:'daten.dealer', e:'📊', c:['#0EA5E9','#3B3FD8'], ver:true, sub:'Zahlen, die hängen bleiben'},
+  nn:   {n:'neuro.nerd', e:'🧠', c:['#F472B6','#8B3FD1'], sub:'Hirnforschung, aber verständlich'},
+  pd:   {n:'prof.dopamin', e:'🧪', c:['#F59E0B','#EF4444'], sub:'Lernpsychologie'},
+  mia:  {n:'mia.studiert', e:'M', c:['#34D399','#0EA5E9'], sub:'Kommilitonin'},
+  lena: {n:'lena.lightlife', e:'L', c:['#FDA4AF','#F97316'], ver:true, sub:'Lifestyle · 312 Tsd. Follower'},
+  feed: {n:'dein.feed', e:'🪞', c:['#14161F','#4B5263'], sub:'Dein Spiegel'}
+};
+function avHTML(k, size=34){
+  const a = AU[k] || k;
+  if (a.logo) return `<span class="av" style="width:${size}px;height:${size}px">${logoSVG(size)}</span>`;
+  return `<span class="av" style="width:${size}px;height:${size}px;background:linear-gradient(140deg,${a.c[0]},${a.c[1]});font-size:${Math.round(size*.47)}px">${a.e}</span>`;
+}
+
+/* ---------- Inhalte ---------- */
+const GR = {
+  ind:'linear-gradient(150deg,#3B3FD8,#8B3FD1)', teal:'linear-gradient(150deg,#12B5A6,#3B3FD8)',
+  dark:'linear-gradient(160deg,#14161F,#3A3F5C)', sun:'linear-gradient(170deg,#FDBA74 0%,#FB7185 55%,#A78BFA 100%)',
+  pink:'linear-gradient(150deg,#F472B6,#8B3FD1)', amber:'linear-gradient(150deg,#F59E0B,#EF4444)',
+  sky:'linear-gradient(150deg,#0EA5E9,#3B3FD8)', mint:'linear-gradient(150deg,#34D399,#0EA5E9)',
+  paper:'linear-gradient(160deg,#F3F4F8,#DCDFEA)'
+};
+
+const FLOW = [
+/* ===== Einstieg ===== */
+{id:'d1', sec:'Einstieg und Selbsteinschätzung', posts:[{a:'ak', vis:{bg:GR.ind, em:'👋', h:'Willkommen in deinem Feed, {first}!', p:'Heute kein Hörsaal. Nur du, dein Daumen und ein Thema, das uns alle betrifft.'},
+  likes:128, cap:'Thema heute: <b>Medienkonsum und Sucht</b>. Kein Kapitelmenü, kein Skript. Neue Inhalte bekommst du so, wie du sie aus Social Media kennst. Plane rund 90 Minuten ein, Pausen sind jederzeit möglich: Die App merkt sich alles.',
+  blocks:[
+    {t:'text', html:`<div class="reveal"><b>Dein Arbeitsauftrag</b><br>1. Arbeite dich durch deinen Feed und beantworte alle Fragen ehrlich und aus deiner eigenen Perspektive.<br>2. Erstelle am Ende das PDF mit deinen Antworten (über dein Profil unten rechts).<br>3. ${UPLOAD_HINT}<br><br><b>Unser Motto:</b> Wer sich selbst versteht, versteht auch andere besser.</div>`},
+    {t:'button', id:'go', label:'Los geht’s'}
+  ]}]},
+{id:'d2', sec:'Einstieg und Selbsteinschätzung', posts:[{a:'dd', vis:{bg:GR.sky, em:'📱', h:'Wie lange am Tag?', p:'Erst schätzen, dann auflösen.'}, likes:902,
+  cap:'Frage an euch: Wie viel Zeit verbringen Menschen in Deutschland eigentlich mit ihrem Smartphone? 👇',
+  blocks:[{t:'poll', id:'p_smart', q:'Schätz mal: Wie viele Minuten pro Tag nutzen Menschen in Deutschland (ab 16 Jahren) im Schnitt ihr Smartphone?', opts:['ca. 90 Minuten','ca. 130 Minuten','ca. 180 Minuten','ca. 240 Minuten'], correct:2,
+    reveal:`<b>180 Minuten, also drei Stunden jeden Tag</b> (Bitkom, Befragung Anfang 2026). 2024 waren es noch rund 150 Minuten.
+    <div class="bars" style="max-width:none">${[['16 bis 29',216],['30 bis 49',192],['ab 65',113]].map(([l,v])=>`<div class="bar"><span>${l}</span><span class="b" style="width:${v/216*100}%;background:var(--indigo)"></span><b>${v}</b></div>`).join('')}</div>
+    <span style="font-size:12px;color:var(--mut)">Minuten pro Tag nach Altersgruppe, Selbstauskunft</span>`, pdf:'Schätzfrage Smartphone-Nutzung'}]}]},
+{id:'d3', sec:'Einstieg und Selbsteinschätzung', empty:1, posts:[{a:'ak', vis:{bg:GR.dark, em:'🔎', h:'Reality-Check', p:'Jetzt geht es um deine echten Zahlen.'}, likes:64,
+  cap:'Zu Beginn hast du geschätzt, wie viel Zeit du am Handy verbringst. Jetzt schauen wir nach.',
+  blocks:[
+    {t:'input', id:'rc', q:'Öffne jetzt die Bildschirmzeit deines Handys und trag die Werte ein.', hint:'iPhone: Einstellungen › Bildschirmzeit › Alle Aktivitäten (Woche, Tagesdurchschnitt). Android: Einstellungen › Digital Wellbeing. Kein Zugriff? Schätze so genau wie möglich und vermerke es in deiner Antwort unten.',
+      fields:[{k:'h',l:'Stunden (Ø pro Tag)',min:0,max:24},{k:'m',l:'Minuten',min:0,max:59},{k:'pick',l:'Entsperrungen bzw. Aktivierungen pro Tag',min:0,max:2000,wide:true}]},
+    {t:'mirror', kind:'est'},
+    {t:'comment', id:'c_gap', min:50, q:'Was sagt dir die Lücke (oder die Übereinstimmung) zwischen deiner Schätzung und deinen echten Zahlen über dich?', ph:'Ehrlich ist hier wichtiger als schön …', pdf:'Schätzung und Realität'}
+  ]}]},
+{id:'d4', sec:'Einstieg und Selbsteinschätzung', posts:[{a:'mia', vis:{bg:GR.mint, em:'📚☕', h:'Bib-Tag', p:'08:00 bis 16:00 Uhr'}, likes:47,
+  cap:'8 Stunden Bib 💪 Gefühlt 47 Mal aufs Handy geschaut 🙈 Wie macht ihr das, dass ihr beim Lernen nicht ständig rangeht?',
+  fake:[['jonas.k','Handy in den Spind. Anders geht’s bei mir nicht 😅'],['sara_lernt','47 ist sportlich 😂']],
+  blocks:[{t:'comment', id:'c_mia', min:15, social:true, q:'Antworte Mia, so wie du es auch sonst tun würdest.', ph:'Dein Kommentar …', pdf:'Kommentar an Mia (Handy beim Lernen)'}]}]},
+
+/* ===== Belohnungssystem ===== */
+{id:'d5', sec:'Belohnungssystem', empty:2, posts:[{a:'nn', vis:{bg:GR.pink, em:'🧠⚡', h:'Was passiert in deinem Kopf, wenn du den Feed aktualisierst?', p:'Neue Story ansehen'}, likes:2304,
+  cap:'Kurz erklärt in 5 Slides. Tipp auf die Story! 👆',
+  blocks:[{t:'story', id:'st_dopa', a:'nn', title:'Dopamin und Belohnung', slides:[
+    {bg:GR.pink, em:'🧠', h:'Dopamin ist kein Glückshormon', p:'Dopamin signalisiert vor allem: „Achtung, das könnte sich lohnen!“ Es treibt das Wollen an, nicht unbedingt das Genießen.'},
+    {bg:GR.ind, em:'🤤 ≠ 😊', h:'Wollen ist nicht Mögen', p:'Die Forschung unterscheidet „Wanting“ (Verlangen) und „Liking“ (Genuss). Bei Süchten kann das Wollen immer stärker werden, während das Genießen gleich bleibt oder sogar nachlässt.'},
+    {bg:GR.teal, em:'🎁❓', h:'Der Überraschungseffekt', p:'Dopamin-Neuronen reagieren besonders stark, wenn eine Belohnung besser oder überraschender ist als erwartet (Vorhersagefehler). Was vorhersehbar ist, wird für das System schnell langweilig.'},
+    {bg:GR.amber, em:'🐀', quiz:{id:'q_skinner', q:'Lernpsychologie (B. F. Skinner): Bei welchem Belohnungsplan drücken Versuchstiere den Hebel am ausdauerndsten?', opts:['Belohnung bei jedem Druck','Belohnung nach genau 10 Drücken','Belohnung nach einer unvorhersehbaren Anzahl','Gar keine Belohnung'], correct:2,
+      reveal:'<b>Unvorhersehbar (variable Quote).</b> Wenn man nie weiß, ob der nächste Versuch belohnt wird, wird das Verhalten am stabilsten und am schwersten wieder abzugewöhnen. Genau so funktionieren Spielautomaten.', pdf:'Quiz Belohnungsplan (Skinner)'}},
+    {bg:GR.dark, em:'👇', h:'Und jetzt du', p:'Wo bist du heute schon einer unvorhersehbaren Belohnung begegnet?\n\nTipp: Achte darauf, was du gleich tust, um neue Beiträge zu laden. 😉'}
+  ]}]}]},
+{id:'d6', sec:'Belohnungssystem', posts:[{a:'pd', likes:5120, cap:'Speichern und teilen 🔖 Die fünf wichtigsten Mechanismen, mit denen Apps deine Aufmerksamkeit halten. Wisch durch! 👉',
+  blocks:[
+    {t:'carousel', id:'car_tricks', slides:[
+      {bg:GR.amber, em:'🎰', h:'1 · Variable Belohnung', p:'Ob beim Aktualisieren des Feeds oder bei kostenpflichtigen Überraschungskisten in Spielen (Lootboxen): Man weiß nie, ob als Nächstes etwas Lohnendes kommt. Genau diese Unvorhersehbarkeit hält das Verhalten aufrecht.'},
+      {bg:GR.ind, em:'♾️', h:'2 · Kein Ende', p:'Endlos nachladende Feeds und das automatische Abspielen des nächsten Videos (Autoplay) nehmen natürliche Stopppunkte. Eine Zeitung war irgendwann ausgelesen. Ein Feed nie.'},
+      {bg:GR.pink, em:'❤️', h:'3 · Soziale Bestätigung', p:'Likes, Herzen, Lesebestätigungen und Follower-Zahlen sprechen unser Grundbedürfnis nach Zugehörigkeit und Anerkennung an.'},
+      {bg:GR.sky, em:'🔔', h:'4 · Auslöser von außen', p:'Push-Nachrichten und rote Zähler holen dich zurück, gerade dann, wenn du eigentlich etwas anderes tust.'},
+      {bg:GR.teal, em:'⏳', h:'5 · Verknappung', p:'Stories verschwinden nach 24 Stunden, Zähler für tägliche Kontakte (Streaks) reißen nach einem Tag Pause ab. Die Angst, etwas zu verpassen (Fear of Missing Out, FOMO), wird zum Motor.'}]},
+    {t:'multi', id:'q_tricks_here', q:'Welche dieser Mechanismen wurden in DIESER App heute schon bei dir eingesetzt?', hint:'Mehrfachauswahl möglich', opts:['Variable Belohnung (beim Aktualisieren kommt mal etwas, mal nichts)','Endlos nachladender Feed','Likes auf deinen Kommentar','Benachrichtigungen, die dich zurückholen','Stories, die nach 24 Stunden verschwinden'], correct:[0,1,2,3,4],
+      reveal:'<b>Alle fünf.</b> 😉 Du steckst mitten im Experiment. Achte ab jetzt bewusst darauf, wann und wie sie bei dir wirken.', pdf:'Welche Mechanismen wurden erkannt?'}
+  ]}]},
+{id:'d7', sec:'Belohnungssystem', empty:1, posts:[{a:'dd', vis:{bg:GR.dark, em:'🎰', h:'Wusstest du?', p:'Die Erfinder selbst sind skeptisch.'}, likes:1876,
+  cap:'Loren Brichter, der Entwickler der Geste „zum Aktualisieren nach unten ziehen“ (Pull-to-refresh), hat später gesagt, dass sie süchtig machen kann, und den Vergleich mit einem Spielautomaten nicht bestritten. Auch Aza Raskin, der den Endlos-Scroll entwickelt hat, kritisiert seine Erfindung inzwischen öffentlich.',
+  blocks:[{t:'poll', id:'p_ptr_feel', q:'Ganz ehrlich: Was spürst du in dem kurzen Moment, bevor nach dem Runterziehen der neue Beitrag erscheint?', opts:['Neugier oder Spannung','Ungeduld','Leichte Vorfreude','Nichts Besonderes'],
+    reveal:'Genau dieser kurze Moment der Erwartung ist der Kern: Das Belohnungssystem reagiert schon auf die <b>Aussicht</b> auf etwas Neues, nicht erst auf den Inhalt selbst. Deshalb ziehen wir auch dann, wenn meistens nichts Spannendes kommt.', pdf:'Gefühl vor dem Aktualisieren'}]}]},
+{id:'d8', sec:'Belohnungssystem', posts:[{a:'pd', likes:733, cap:'Selbstversuch: der Belohnungs-Automat. Zieh mindestens 5 Mal. Danach darfst du jederzeit aufhören. 🎰',
+  blocks:[{t:'slot', id:'slot'}]}]},
+{id:'d9', sec:'Belohnungssystem', empty:1, posts:[{a:'ak', vis:{bg:GR.ind, em:'📩', h:'Du hast eine Nachricht', p:'Öffne sie direkt hier.'}, likes:51, cap:'Kurze ehrliche Frage zwischendurch.',
+  blocks:[{t:'dm', id:'dm1', a:'ak', msgs:['Hey {first} 👋','Kurze ehrliche Frage zwischendurch. Erinnerst du dich an die fünf Tricks von eben?','🎰 Variable Belohnung: Man weiß nie, ob beim Aktualisieren etwas Lohnendes kommt.\n♾️ Kein Ende: Der Feed lädt endlos nach, Videos starten automatisch.\n❤️ Soziale Bestätigung: Likes, Herzen, Follower-Zahlen.\n🔔 Auslöser von außen: Benachrichtigungen und rote Zähler holen dich zurück.\n⏳ Verknappung: Inhalte verschwinden nach 24 Stunden, die Angst, etwas zu verpassen, wächst.','Welcher davon wirkt bei dir am stärksten? Und in welcher Situation merkst du das (Uhrzeit, Ort, Stimmung, Anlass)?'], min:50,
+    after:'Danke dir 🙏 Behalte diese Situation im Hinterkopf. Weiter geht’s im Feed.', pdf:'Stärkster Mechanismus und typische Situation'}]}]},
+
+/* ===== Doomscrolling ===== */
+{id:'d10', sec:'Doomscrolling und Aufmerksamkeit', posts:[{a:'ak', vis:{bg:GR.teal, em:'🔍', h:'Mini-Mission', p:'Diesmal hilft Aktualisieren nicht.'}, likes:88,
+  cap:'Der nächste Beitrag hat sich irgendwo weiter unten in deinem Feed versteckt. Scroll runter und finde ihn!',
+  blocks:[{t:'hunt', id:'hunt'},
+    {t:'comment', id:'c_doom', min:50, q:'Kennst du dieses Weiterscrollen aus deinem Alltag? Wann passiert es dir, und wie findest du wieder heraus (oder eben nicht)?', ph:'Zum Beispiel abends im Bett …', pdf:'Doomscrolling im eigenen Alltag'}]}]},
+{id:'d11', sec:'Doomscrolling und Aufmerksamkeit', posts:[{a:'dd', vis:{bg:GR.sky, em:'⏱️', h:'Wie lange bleibst du dran?', p:'Aufmerksamkeit am Bildschirm'}, likes:3410,
+  cap:'Die Informatikerin Gloria Mark (University of California, Irvine) misst seit über 20 Jahren, wie lange Menschen bei einem Bildschirm bleiben, bevor sie wechseln.',
+  blocks:[{t:'slider', id:'s_att', q:'Was schätzt du: Wie lange bleibt die Aufmerksamkeit im Schnitt auf einem Bildschirm, bevor wir wechseln (Studien 2016 bis 2020)?', min:5, max:300, step:5, start:120, unit:'s', correct:47,
+    reveal:'<b>47 Sekunden.</b> 2004 waren es noch rund 2,5 Minuten. Etwa die Hälfte dieser Wechsel lösen wir selbst aus: Niemand stört uns, wir greifen von uns aus zum nächsten Reiz. Und zurück in eine Aufgabe zu finden, kann fast eine halbe Stunde dauern.', pdf:'Schätzfrage Aufmerksamkeitsspanne'}]}]},
+{id:'d13', sec:'Doomscrolling und Aufmerksamkeit', posts:[{a:'dd', vis:{bg:GR.mint, em:'🧪', h:'Das 30-Minuten-Experiment', p:'Was passiert, wenn man weniger scrollt?'}, likes:2187,
+  cap:'Eine der wenigen experimentellen Studien zum Thema (Hunt et al., 2018, University of Pennsylvania).',
+  blocks:[{t:'poll', id:'p_hunt', q:'143 Studierende begrenzen drei Wochen lang Instagram, Facebook und Snapchat auf je 10 Minuten pro Tag. Was passiert im Vergleich zur Kontrollgruppe?', opts:['Nichts Messbares','Weniger Einsamkeit und weniger depressive Symptome','Mehr Stress durch die Angst, etwas zu verpassen','Schlechtere Laune wegen Entzug'], correct:1,
+    reveal:'<b>Weniger Einsamkeit und weniger depressive Symptome</b>, besonders bei denen, die zu Beginn stärker belastet waren. Spannend: In beiden Gruppen sanken Angst und die Sorge, etwas zu verpassen (Fear of Missing Out), vermutlich weil schon das Beobachten des eigenen Verhaltens wirkt. Genau das machst du gerade.', pdf:'Quiz Studie zur Begrenzung (Hunt et al., 2018)'}]}]},
+
+/* ===== Vergleich & Selbstwert ===== */
+{id:'d14', sec:'Vergleich und Selbstwert', empty:2, posts:[{a:'lena', vis:{bg:GR.sun, em:'☀️🧘‍♀️🍵📖', h:'05:00', p:'my morning routine'}, likes:48213,
+  cap:'5 Uhr aufgestanden, Yoga, Matcha, drei Kapitel gelesen. Und das alles vor deinem ersten Kaffee ✨ Disziplin ist eine Entscheidung. <span class="ht">#thatgirl #morningroutine #productivity</span> <span class="mut" style="color:var(--mut)">· Werbung</span>',
+  fake:[['nele.x','goals 😍😍'],['tim_b','wie schaffst du das jeden Tag??'],['annika.m','Motivation für heute 🔥']],
+  blocks:[
+    {t:'comment', id:'c_lena', min:5, social:true, q:'Kommentiere den Post, so wie du es spontan tun würdest.', ph:'Dein Kommentar …', pdf:'Spontaner Kommentar unter dem Influencer-Post'},
+    {t:'carousel', id:'car_behind', title:'Hinter dem Post 🎬', slides:[
+      {bg:GR.dark, em:'📸', h:'Aufnahme Nr. 37', p:'Das Foto ist die 37. Aufnahme. Licht, Winkel und Filter wurden 40 Minuten lang optimiert.'},
+      {bg:GR.dark, em:'💸', h:'Bezahlt', p:'Der Matcha ist ein Werbeprodukt. Die Kennzeichnung steht ganz am Ende der Bildunterschrift.'},
+      {bg:GR.dark, em:'🌙', h:'Die Nacht davor', p:'Ins Bett ging es um 1:30 Uhr. Der Wecker um 5 Uhr war nur für den Content.'},
+      {bg:GR.ind, em:'⚖️', h:'Sozialer Vergleich', p:'Leon Festinger (1954): Wir bewerten uns, indem wir uns mit anderen vergleichen. Online vergleichen wir unseren Alltag mit den Highlights anderer. Das ist ein dauerhafter Aufwärtsvergleich.'},
+      {bg:GR.pink, em:'💬', h:'Und dein Kommentar?', p:'Du hast mitgemacht: Aufmerksamkeit, Interaktion, Reichweite. Genau davon lebt der Post.'}]},
+    {t:'comment', id:'c_compare', min:50, q:'Wie ging es dir beim ersten Anschauen des Posts? Mit wem oder was vergleichst du dich online am häufigsten, und was macht das mit dir?', ph:'Ehrlich, nur für dich und das Seminar …', pdf:'Sozialer Vergleich'}
+  ]}]},
+{id:'d14v', sec:'Vergleich und Selbstwert', empty:1, posts:[{a:'feed', video:'lukas', blocks:[]}]},
+{id:'d15', sec:'Vergleich und Selbstwert', posts:[
+  {a:'mia', vis:{bg:GR.mint, em:'💬', h:'Mia hat dir geschrieben', p:'Öffne die Nachricht.'}, likes:0, nolikes:true, cap:'',
+    blocks:[{t:'dm', id:'dm_mia', a:'mia', msgs:['Hey du 🙂','Darf ich dir was Ehrliches sagen?','Gestern beim Essen hast du fast die ganze Zeit aufs Handy geschaut. Ich hab mich irgendwie überflüssig gefühlt 😕','Alles ok bei dir?'], min:30,
+      q:'Antworte Mia ehrlich, so wie du es wirklich tun würdest.', after:'Danke, dass du so ehrlich antwortest ❤️', pdf:'Antwort an Mia (Phubbing)'}]},
+  {a:'dd', vis:{bg:GR.sky, em:'📱🙋', h:'Phubbing', p:'phone + snubbing'}, likes:1290,
+    cap:'Phubbing heißt: jemanden zugunsten des Handys ignorieren. Die DAK-Studie 2025 hat das erstmals bei Kindern und Jugendlichen untersucht: Rund ein Drittel kennt das Gefühl, so ignoriert zu werden. Forschende sehen Zusammenhänge mit Einsamkeit, Stress und Unzufriedenheit in Beziehungen.',
+    blocks:[
+      {t:'poll', id:'p_phub', q:'Wie oft phubbst du selbst andere Menschen?', opts:['Nie','Selten','Manchmal','Oft'], reveal:'Und wie oft wirst du gephubbt? Beides gehört zum Selbstverstehen: <b>Wie wirke ich auf andere, wenn ich am Handy bin?</b>', pdf:'Eigenes Phubbing'},
+      {t:'poll', id:'p_likes', q:'Unter deinen Kommentaren sind inzwischen Herzen eingegangen. Ehrlich: Hat dich das gefreut, als du es gesehen hast?', opts:['Ja, schon','Ein bisschen','Eher egal','Hab ich gar nicht bemerkt'],
+        reveal:'Likes sind soziale Belohnung in Reinform: unvorhersehbar, öffentlich, messbar. <b>Übrigens: Alle Likes in dieser App waren simuliert.</b> 😉 Hat die Wirkung trotzdem funktioniert?', pdf:'Reaktion auf Likes'}
+    ]}]},
+
+/* ===== Sucht ===== */
+{id:'d16', sec:'Von der Gewohnheit zur Sucht', empty:1, posts:[{a:'nn', vis:{bg:GR.pink, em:'🩺', h:'Ab wann ist es Sucht?', p:'Neue Story ansehen'}, likes:4021, cap:'Viel ist nicht automatisch zu viel. Die Kriterien in 4 Slides.',
+  blocks:[{t:'story', id:'st_icd', a:'nn', title:'Wann ist es Sucht?', slides:[
+    {bg:GR.pink, em:'⏰≠🔗', h:'Viel ist nicht gleich Sucht', p:'Viele Stunden am Handy allein machen noch keine Sucht. Entscheidend ist, was die Nutzung mit deinem Leben macht.'},
+    {bg:GR.ind, em:'📘', h:'ICD-11 der WHO', p:'Seit 2022 gilt die ICD-11. Darin ist die Computerspielstörung (Gaming Disorder) als Verhaltenssucht anerkannt. Für Social Media gibt es keine eigene Diagnose. Studien wie die der DAK wenden aber dieselben Kriterien an.'},
+    {bg:GR.teal, em:'🧩', h:'Die Kernkriterien', p:'1. Kontrollverlust über Beginn, Dauer und Häufigkeit\n2. Zunehmender Vorrang vor anderen Interessen und Pflichten\n3. Weitermachen trotz negativer Folgen\n\nDazu kommt eine deutliche Beeinträchtigung im Leben, in der Regel über mindestens 12 Monate.'},
+    {bg:GR.amber, em:'❓', quiz:{id:'q_sucht', q:'Was ist laut ICD-11 der entscheidende Unterschied zwischen intensiver Nutzung und Sucht?', opts:['Mehr als 4 Stunden am Tag','Kontrollverlust und Weitermachen trotz Folgen','Nutzung schon vor dem Frühstück','Die Art der App'], correct:1,
+      reveal:'<b>Kontrollverlust und Weitermachen trotz negativer Folgen.</b> Die Zeit allein ist kein Kriterium.', pdf:'Quiz Suchtkriterien'}}
+  ]}]}]},
+{id:'d17', sec:'Von der Gewohnheit zur Sucht', posts:[{a:'ak', vis:{bg:GR.dark, em:'🔒', h:'Selbstcheck', p:'Nur für dich.'}, likes:39,
+  cap:'Die neun Fragen orientieren sich an der Social Media Disorder Scale (van den Eijnden et al., 2016). Beziehe sie auf die letzten 12 Monate. Das ist keine Diagnose. Ob dein Ergebnis im PDF erscheint, entscheidest du am Ende selbst.',
+  blocks:[{t:'check', id:'sc', items:[
+    'Gab es Phasen, in denen du kaum an etwas anderes denken konntest als daran, wieder in Social Media zu sein?',
+    'Warst du regelmäßig unzufrieden, weil du gern noch mehr Zeit damit verbracht hättest?',
+    'Hast du dich oft schlecht gefühlt, wenn du Social Media nicht nutzen konntest?',
+    'Hast du vergeblich versucht, weniger Zeit damit zu verbringen?',
+    'Hast du andere Aktivitäten (Hobbys, Sport, Treffen) regelmäßig vernachlässigt, weil du lieber online warst?',
+    'Hattest du wegen deiner Nutzung regelmäßig Streit mit anderen?',
+    'Hast du anderen gegenüber regelmäßig verschwiegen, wie viel Zeit du damit verbringst?',
+    'Hast du Social Media oft genutzt, um unangenehmen Gefühlen zu entkommen?',
+    'Hattest du wegen deiner Nutzung ernsthafte Konflikte mit Familie, Partner:in oder Freund:innen?']},
+    {t:'comment', id:'c_sc', min:40, q:'Was löst das Ergebnis bei dir aus? Bei welcher Frage hast du am längsten gezögert, und warum?', ph:'Du musst keine Zahlen nennen …', pdf:'Reflexion zum Selbstcheck'}]}]},
+{id:'d18', sec:'Von der Gewohnheit zur Sucht', empty:1, posts:[{a:'dd', likes:2650, cap:'Und Erwachsene? Wisch durch die Zahlen 👉 Quellen: Bitkom 2025, PINTA-Studie 2011, BZgA-Drogenaffinitätsstudie 2019.',
+  blocks:[{t:'carousel', id:'car_adults', slides:[
+    {bg:GR.sky, h:'82 %', p:'der Smartphone-Nutzenden ab 16 Jahren können sich ein Leben ohne Smartphone nicht mehr vorstellen (Bitkom 2025).'},
+    {bg:GR.ind, h:'ca. 1 %', p:'der 14- bis 64-Jährigen in Deutschland galten als internetabhängig, rund 560.000 Menschen. Weitere 4,6 % nutzten das Internet problematisch (PINTA-Studie).'},
+    {bg:GR.teal, h:'2,4 %', p:'Bei den 14- bis 24-Jährigen lag der Anteil Internetabhängiger mehr als doppelt so hoch wie im Durchschnitt (PINTA).'},
+    {bg:GR.pink, h:'23 %', p:'der 18- bis 25-Jährigen zeigten 2019 eine problematische Internet- oder Computerspielnutzung, 4,1 % eine internetbezogene Störung. 2015 waren es noch 15,2 % bzw. 2,6 % (BZgA).'},
+    {bg:GR.dark, em:'📈', h:'Merke', p:'Sucht ist keine Frage des Alters. Aber das Risiko ist ungleich verteilt: Je jünger, desto höher. Warum das so ist, klären wir in der Präsenzsitzung.'}]}]}]},
+{id:'d19', sec:'Von der Gewohnheit zur Sucht', posts:[{a:'ak', vis:{bg:GR.paper, em:'📄', h:'Fallvignette: Tom, 34', p:'Lies genau.'}, darktext:true, likes:96,
+  cap:'Tom ist Projektleiter, verheiratet, ein Kind. Er entsperrt sein Handy rund 150 Mal am Tag. Abends scrollt er oft bis nach Mitternacht durch Reels, obwohl er sich jedes Mal vornimmt, um 23 Uhr Schluss zu machen. Seine Partnerin beschwert sich, dass er beim Abendessen „nie richtig da“ ist. Seit einem halben Jahr ist er morgens oft unkonzentriert, im Job sind ihm zwei Fristen durchgerutscht. Einen Versuch, die App zu löschen, hat er nach zwei Tagen abgebrochen: „Ich hab mich irgendwie abgeschnitten gefühlt.“',
+  blocks:[
+    {t:'multi', id:'q_tom', q:'Welche Merkmale erkennst du bei Tom?', hint:'Mehrfachauswahl möglich', opts:['Kontrollverlust','Vorrang vor anderen Interessen und Pflichten','Weitermachen trotz negativer Folgen','Entzugsähnliche Gefühle','Keine, er nutzt es halt viel'], correct:[0,1,2,3],
+      reveal:'Bei Tom zeigen sich alle Kernmerkmale. Nur die Dauer von 12 Monaten ist noch nicht erreicht, und eine Diagnose stellen ohnehin nur Fachleute. Wichtig: Tom ist erwachsen, sein Gehirn ist ausgereift, und trotzdem rutscht er hinein. <b>Was hieße das für einen 14-Jährigen?</b>', pdf:'Fallvignette Tom'},
+    {t:'comment', id:'c_grenze', min:60, q:'Wo verläuft für dich die Grenze zwischen „viel“ und „zu viel“? Und wo würdest du dich selbst ehrlich einordnen?', ph:'Begründe deine Einordnung …', pdf:'Grenze zwischen viel und zu viel'}
+  ]}]},
+
+/* ===== Ausblick ===== */
+{id:'d20', sec:'Ausblick: Jugendliche', empty:1, posts:[{a:'dd', vis:{bg:GR.amber, em:'🧒📱', h:'Und Jugendliche?', p:'Die Brücke zur Präsenzsitzung'}, likes:6210,
+  cap:'Die DAK-Gesundheit und das Universitätsklinikum Hamburg-Eppendorf (UKE) befragen seit 2019 jedes Jahr rund 1.000 Familien.',
+  blocks:[{t:'poll', id:'p_dak', q:'Erhebung Herbst 2025: Wie viel Prozent der 10- bis 17-Jährigen nutzen Social Media pathologisch, also süchtig?', opts:['ca. 1 %','ca. 3 %','ca. 6,6 %','ca. 15 %'], correct:2,
+    reveal:'<b>6,6 %</b>, hochgerechnet rund 350.000 Kinder und Jugendliche. Weitere 21,5 % nutzen Social Media riskant. 2019 lag der Anteil pathologischer Nutzung noch bei 3,2 %. Zum Vergleich: Bei Erwachsenen (14 bis 64 Jahre) ging man von etwa 1 % Internetabhängigkeit aus.', pdf:'Schätzfrage Jugendliche (DAK)'}]}]},
+{id:'d21', sec:'Ausblick: Jugendliche', posts:[{a:'nn', vis:{bg:GR.pink, em:'🧠❤️', h:'Likes im Hirnscanner', p:'Eine Studie mit Jugendlichen'}, likes:3877,
+  cap:'In einer fMRT-Studie (Sherman et al., 2016) sahen 13- bis 18-Jährige Fotos in einem nachgebauten Instagram-Feed. Bei Fotos mit vielen Likes war ihr Belohnungszentrum (Nucleus accumbens) deutlich aktiver. Und sie klickten bei Fotos mit vielen Likes selbst häufiger auf „Gefällt mir“, ganz gleich, was darauf zu sehen war.',
+  blocks:[{t:'comment', id:'c_brain', min:50, q:'Denk an unsere Sitzungen zur Entwicklung im Jugendalter: Was könnte passieren, wenn ein sehr empfängliches Belohnungssystem auf eine noch reifende Selbstkontrolle trifft? Stell eine begründete Vermutung auf.', ph:'Deine Hypothese …', pdf:'Hypothese Gehirnentwicklung'}]}]},
+/* ===== Jugendliche: Substanzen und Spiele ===== */
+{id:'s1', sec:'Jugendliche: Substanzen und Spiele', posts:[{a:'nn', likes:3120,
+  cap:'Viel ist nicht gleich Sucht. Die Forschung unterscheidet drei Formen der Nutzung. Wisch durch und ordne danach selbst zu 👉',
+  blocks:[
+    {t:'carousel', id:'car_konti', slides:[
+      {bg:GR.mint, em:'🟢', h:'Unproblematisch', p:'Nutzung oder Konsum mit Maß, ohne Gefährdung und ohne Folgen für Schule, Arbeit, Gesundheit und Beziehungen. Grenzen werden eingehalten.'},
+      {bg:GR.amber, em:'🟡', h:'Riskant', p:'Das Muster erhöht die Gefahr von Schäden: hohe Mengen, gefährliche Situationen (Straße, Baustelle), sehr junges Alter, Geld- oder Schlafprobleme. Kontrollverlust zeigt sich noch nicht dauerhaft. ICD-11 kennt dafür eigene Kategorien, z. B. riskanter Substanzgebrauch oder riskantes Spielverhalten.'},
+      {bg:GR.pink, em:'🔴', h:'Abhängig', p:'Kontrollverlust, Vorrang vor anderen Interessen und Pflichten, Weitermachen trotz negativer Folgen, meist über 12 Monate. Bei Substanzen oft zusätzlich Toleranz und Entzugssymptome.'},
+      {bg:GR.dark, em:'🔁', h:'Ein Kontinuum', p:'Die Übergänge sind fließend und in beide Richtungen möglich. Gerade im riskanten Bereich wirkt frühe Intervention am besten. Nicht die Menge allein entscheidet, sondern Funktion und Folgen.'}]},
+    {t:'sort', id:'sort_konti', q:'Ordne die fünf Jugendlichen ein (alle fiktiv):', cats:['Unproblematisch','Riskant','Abhängig'], items:[
+      {s:'Lea (17)', txt:'trinkt auf Geburtstagen ein, zwei Gläser Sekt, fährt danach nie Auto und hat noch nie die Kontrolle verloren.', c:0, why:'Seltener, maßvoller Konsum ohne Gefährdung und ohne Folgen. Unter 18 ist auch das nicht risikofrei, gilt aber als risikoarm.'},
+      {s:'Tim (16)', txt:'trinkt fast jedes Wochenende fünf Bier oder mehr, zweimal hatte er einen Filmriss. Unter der Woche trinkt er nichts.', c:1, why:'Rauschtrinken mit Filmriss ist riskant: Unfall-, Gewalt- und Vergiftungsgefahr. Kontrollverlust im Alltag oder Vorrang vor anderem zeigt sich (noch) nicht.'},
+      {s:'Jana (17)', txt:'kifft seit einem Jahr täglich, auch vor der Berufsschule. Zwei Versuche aufzuhören hat sie abgebrochen, weil sie nicht schlafen konnte. Ihre Freundinnen sieht sie kaum noch.', c:2, why:'Kontrollverlust, Vorrang, Entzugssymptome (Schlafstörungen) und Weitermachen trotz Folgen über 12 Monate: deutliche Hinweise auf eine Abhängigkeit. Die Diagnose stellen Fachleute.'},
+      {s:'Ben (15)', txt:'spielt am Wochenende oft vier Stunden am Stück. Unter der Woche spielt er kaum, geht zum Training, seine Noten sind stabil.', c:0, why:'Viel Zeit allein ist kein Kriterium. Ben setzt Grenzen, Alltag und Freundschaften laufen: intensive, aber unproblematische Nutzung.'},
+      {s:'Can (16)', txt:'hat sich in drei Monaten 250 Euro geliehen, um in einem Spiel kostenpflichtige Überraschungskisten (Lootboxen) zu kaufen, und spielt oft bis 3 Uhr nachts. Die Berufsschule schafft er noch.', c:1, why:'Schulden und Schlafmangel zeigen ein riskantes Muster mit Glücksspielcharakter. Ob schon Kontrollverlust besteht, klärt erst ein Gespräch. Genau hier wirkt frühe Intervention am besten.'}],
+      pdf:'Zuordnung: unproblematisch, riskant, abhängig'}
+  ]}]},
+{id:'s2', sec:'Jugendliche: Substanzen und Spiele', posts:[{a:'dd', vis:{bg:GR.teal, em:'🌿', h:'Cannabis seit dem 1. April 2024', p:'Was hat die Teillegalisierung verändert?'}, likes:7410,
+  cap:'Seit dem 1. April 2024 gilt das Konsumcannabisgesetz (KCanG). Die Drogenaffinitätsstudie des Bundesinstituts für Öffentliche Gesundheit (BIÖG) hat 2023 und 2025 jeweils rund 7.000 junge Menschen befragt.',
+  blocks:[
+    {t:'poll', id:'p_cannabis', q:'Was schätzt du: Wie hat sich der Anteil der 12- bis 17-Jährigen entwickelt, die im letzten Jahr Cannabis konsumiert haben?', opts:['Deutlich gestiegen','Leicht gestiegen','Leicht gesunken','Mehr als verdoppelt'], correct:2,
+      reveal:'<b>Leicht gesunken: von 6,7 % (2023) auf 6,1 % (2025).</b> Einen problematischen Konsum zeigen 0,6 % der 12- bis 17-Jährigen. Bei jungen Männern von 18 bis 25 Jahren ist der Konsum dagegen über zehn Jahre deutlich gestiegen: von 20,6 % (2015) auf 31,6 % (2025). Die Evaluation des Gesetzes (EKOCAN) sieht bisher keinen kurzfristigen Effekt auf die Zahl der Konsumierenden. Sie stellt aber fest, dass deutlich weniger Jugendliche in Frühinterventionsprogrammen ankommen, weil Polizei und Justiz seltener vermitteln.', pdf:'Schätzfrage Cannabis bei Jugendlichen'},
+    {t:'carousel', id:'car_kcang', title:'Was das KCanG für Jugendliche regelt', slides:[
+      {bg:GR.dark, em:'🔞', h:'Unter 18: verboten', p:'Besitz, Erwerb und Konsum bleiben für Minderjährige verboten. Statt Strafe sieht das Gesetz die Vermittlung in Frühintervention vor.'},
+      {bg:GR.ind, em:'🏫', h:'Schutzzonen', p:'Kein Konsum in Sichtweite von Schulen, Kinder- und Jugendeinrichtungen und Spielplätzen und nicht in Gegenwart von Minderjährigen.'},
+      {bg:GR.teal, em:'⚖️', h:'18 bis 21 Jahre', p:'Aus Anbauvereinigungen höchstens 30 Gramm pro Monat und höchstens 10 % THC. Grund: Das Gehirn reift bis Mitte 20.'},
+      {bg:GR.amber, em:'🦺', h:'Arbeit und Ausbildung', p:'Legal heißt nicht erlaubt bei der Arbeit. Die Unfallversicherung (DGUV) fordert: „NULL Alkohol und NULL Cannabis bei Arbeit und Bildung“.'}]}
+  ]}]},
+{id:'s3', sec:'Jugendliche: Substanzen und Spiele', posts:[{a:'nn', vis:{bg:GR.pink, em:'🧠🌿', h:'THC trifft ein Gehirn im Umbau', p:'Neue Story ansehen'}, likes:5230,
+  cap:'Warum das Alter beim ersten Konsum so entscheidend ist und was das für Ausbildung und Baustelle heißt.',
+  blocks:[{t:'story', id:'st_thc', a:'nn', title:'Cannabis und Jugendgehirn', slides:[
+    {bg:GR.pink, em:'🧩', h:'Ein System im Umbau', p:'Das körpereigene Endocannabinoid-System steuert in der Pubertät mit, welche Verbindungen im Gehirn ausgebaut und welche abgebaut werden. THC greift genau dort ein.'},
+    {bg:GR.ind, em:'1️⃣ / 🔟', h:'1 von 10, aber 1 von 6', p:'Etwa jede zehnte Person, die Cannabis konsumiert, wird abhängig. Wer vor dem 18. Geburtstag beginnt, hat ein höheres Risiko: etwa jede sechste Person.'},
+    {bg:GR.dark, em:'⚠️', h:'Früh, oft, stark', p:'Je früher der Einstieg, je häufiger der Konsum und je höher der THC-Gehalt, desto größer das Risiko für Abhängigkeit, Gedächtnis- und Aufmerksamkeitsprobleme und Psychosen.'},
+    {bg:GR.amber, em:'🪜', h:'Reaktion und Gleichgewicht', p:'THC verlangsamt Reaktionen und stört Koordination und Gleichgewicht. Die Wirkung kann Stunden anhalten, auch wenn man sich wieder fit fühlt.'},
+    {bg:GR.teal, em:'🦺', quiz:{id:'q_dguv', q:'Ein Ausbilder hat den Eindruck, dass ein Azubi auf der Baustelle unter Drogeneinfluss steht. Was gilt nach DGUV Vorschrift 1?', opts:['Er braucht erst einen positiven Drogentest','Er darf ihn nicht mit Arbeiten beschäftigen, die er erkennbar nicht gefahrlos ausführen kann','Er muss sofort die Polizei rufen','Nichts, Cannabis ist ja legal'], correct:1,
+      reveal:'<b>§ 7 Abs. 2 DGUV Vorschrift 1:</b> Wer erkennbar nicht gefahrlos arbeiten kann, darf mit dieser Arbeit nicht beschäftigt werden. Dafür reicht der begründete Eindruck, ein Test ist nicht nötig. Umgekehrt dürfen sich Beschäftigte nach § 15 Abs. 2 nicht durch Alkohol, Drogen oder Medikamente in einen Zustand versetzen, in dem sie sich oder andere gefährden. Erst schützen, dann reden.', pdf:'Quiz Arbeitssicherheit (DGUV Vorschrift 1)'}}
+  ]}]}]},
+{id:'s4', sec:'Jugendliche: Substanzen und Spiele', posts:[{a:'dd', likes:4480, cap:'Alkohol und Nikotin: die Klassiker unter den Suchtmitteln. Wisch durch 👉 Quelle: BIÖG-Drogenaffinitätsstudie 2025.',
+  blocks:[{t:'carousel', id:'car_alk', slides:[
+    {bg:GR.sky, em:'🍺', h:'32,9 %', p:'der 12- bis 17-Jährigen haben in den letzten 30 Tagen Alkohol getrunken. 2004 waren es noch 58,4 %. Jugendliche trinken heute seltener und fangen später an.'},
+    {bg:GR.amber, em:'🥴', h:'Knapp 15 %', p:'der 12- bis 17-Jährigen haben in den letzten 30 Tagen Rauschtrinken praktiziert, also viel Alkohol bei einer Gelegenheit. Hier gibt es keine Entwarnung.'},
+    {bg:GR.dark, em:'🚬', h:'Von 6,1 auf 9,6 %', p:'So stark ist der Anteil rauchender 12- bis 17-Jähriger zwischen 2021 und 2025 gestiegen. E-Zigaretten, auch Einweg-E-Zigaretten (Vapes), sind ein wichtiger Treiber.'},
+    {bg:GR.ind, em:'🧠', h:'Was alle Suchtmittel verbindet', p:'Ob Alkohol, Cannabis, E-Zigarette oder Glücksspielelemente in Spielen: Alle sprechen das Belohnungssystem an. Gefährlich wird es, wenn das Mittel eine Funktion übernimmt: entspannen, dazugehören, Gefühle dämpfen.'}]}]}]},
+{id:'s5', sec:'Jugendliche: Substanzen und Spiele', posts:[{a:'pd', vis:{bg:GR.ind, em:'🎮💸', h:'Wenn Spiele Geld kosten', p:'Glücksspielelemente in Videospielen'}, likes:3890,
+  cap:'Viele Videospiele verkaufen sogenannte Lootboxen: virtuelle Überraschungskisten, deren Inhalt man erst nach dem Kauf erfährt. Sie funktionieren nach demselben Prinzip wie der Belohnungs-Automat von vorhin, also mit variabler Belohnung, nur mit echtem Geld. Fachleute sehen darin eine Nähe zum Glücksspiel.',
+  blocks:[{t:'slider', id:'s_gaming', unit:'%', q:'DAK-Studie (Herbst 2025): Wie viel Prozent der 10- bis 17-Jährigen spielen digitale Spiele pathologisch, also süchtig?', min:0, max:20, step:0.5, start:10, correct:4.5,
+    reveal:'<b>4,5 %</b> spielen pathologisch, weitere <b>6,6 %</b> riskant. Insgesamt sind das hochgerechnet mehr als 700.000 Kinder und Jugendliche mit problematischem Spielverhalten. Warnzeichen sind Kontrollverlust, Vernachlässigung von Schule, Ausbildung und Schlaf, Konflikte und Geldprobleme. Schulden für Spiele sind ein Hinweis, den man ernst nehmen sollte.', pdf:'Schätzfrage Gaming-Sucht'}]}]},
+
+/* ===== Theorien und Handeln ===== */
+{id:'t1', sec:'Theorien und Handeln', posts:[{a:'ak', vis:{bg:GR.ind, em:'🧭', h:'Was wir schon wissen', p:'Sechs Sitzungen, sechs Erklärungen für Sucht.'}, likes:72,
+  cap:'Du kennst die Theorien schon aus unseren Sitzungen. Welche erklärt welchen Mechanismus von Sucht im Jugendalter?',
+  blocks:[{t:'match', id:'m_theo', q:'Ordne jedem Thema den passenden Mechanismus zu:', opts:[
+      'Konsum als Symbol für Erwachsensein und Zugehörigkeit, als Weg, Entwicklungsaufgaben zu bewältigen',
+      'Das Belohnungssystem reift früher als die Impulskontrolle',
+      'Gleichaltrige erhöhen die Risikobereitschaft, und den Konsum anderer überschätzt man',
+      'Hoher Neurotizismus, niedrige Gewissenhaftigkeit und ausgeprägte Suche nach neuen, intensiven Reizen (Sensation Seeking) als Risikofaktoren',
+      'Selbstmedikation: Konsum, um Niedergeschlagenheit und Leere zu dämpfen',
+      'Spannungsreduktion: Konsum oder Rückzug ins Spiel senkt kurzfristig die Angst'],
+    rows:[
+      {l:'Identität und Entwicklungsaufgaben', c:0, why:'Silbereisen und Kastner beschreiben Konsum im Jugendalter als funktional: Er demonstriert Erwachsenenstatus, sichert Zugehörigkeit und dämpft Stress bei Entwicklungsaufgaben. Für Maßnahmen heißt das: Welche Funktion erfüllt der Konsum, und wie lässt sie sich anders erfüllen?'},
+      {l:'Neuropsychologie im Jugendalter', c:1, why:'Dual-Systems-Modell (Steinberg, Casey): Das Belohnungssystem ist in der Adoleszenz besonders empfänglich, der präfrontale Kortex reift bis Mitte 20. Unter Aufregung, Müdigkeit oder vor anderen kippt die Balance Richtung Risiko.'},
+      {l:'Peerbeziehungen im Jugendalter', c:2, why:'Im Fahrsimulator gingen Jugendliche mehr Risiken ein, wenn Gleichaltrige zuschauten (Gardner und Steinberg, 2005). Zugleich überschätzen viele, wie verbreitet Konsum ist: Nur rund 6 % der 12- bis 17-Jährigen haben im letzten Jahr gekifft. Wer Jugendlichen die tatsächlich niedrigen Zahlen zeigt, korrigiert diese Fehleinschätzung. Das ist selbst eine wirksame Intervention (Social-Norms-Ansatz).'},
+      {l:'Persönlichkeit (Big Five)', c:3, why:'Meta-Analysen (Kotov u. a., 2010) zeigen bei Substanzstörungen vor allem hohen Neurotizismus und niedrige Gewissenhaftigkeit. Programme wie PreVenture (Conrod) setzen gezielt an Persönlichkeitsprofilen an, etwa an starker Reizsuche (Sensation Seeking), Impulsivität oder Ängstlichkeit.'},
+      {l:'Depression im Jugendalter', c:4, why:'Nach der Selbstmedikationshypothese (Khantzian) dient Konsum dazu, belastende Gefühle zu regulieren. Depression und Sucht treten häufig gemeinsam auf. Wer Sucht sieht, sollte immer auch nach der Stimmung fragen, und umgekehrt.'},
+      {l:'Angst: Prüfungsangst und soziale Angst', c:5, why:'Spannungsreduktion wirkt als negative Verstärkung: Die Angst sinkt kurzfristig, also wird das Verhalten wiederholt. Sozial ängstliche Jugendliche nutzen Alkohol, Cannabis oder Online-Welten oft als Krücke. Langfristig bleibt die Angst, und die Krücke wird unverzichtbar.'}],
+    pdf:'Theorien-Abgleich: Themen und Mechanismen'},
+    {t:'comment', id:'c_theo', min:40, q:'Welche dieser Theorien hilft dir am meisten, wenn du über Maßnahmen für einen Jugendlichen mit riskantem Konsum nachdenkst? Warum?', ph:'Kurz begründen …', pdf:'Hilfreichste Theorie für Maßnahmen'}
+  ]}]},
+{id:'t2', sec:'Theorien und Handeln', posts:[{a:'pd', likes:6020, cap:'Wie spricht man Konsum an, ohne zu moralisieren? Speichern für die Praxis 🔖',
+  blocks:[
+    {t:'carousel', id:'car_mi', slides:[
+      {bg:GR.dark, em:'☝️', h:'Moralisieren wirkt nicht', p:'Belehrungen, Drohungen und Schreckensbilder erzeugen Widerstand (Reaktanz). Der Jugendliche verteidigt dann seinen Konsum, statt ihn zu hinterfragen.'},
+      {bg:GR.teal, em:'⚖️', h:'Motivierende Gesprächsführung', p:'Miller und Rollnick: Ambivalenz ernst nehmen. Konsum hat aus Sicht des Jugendlichen Vor- und Nachteile. Ziel ist, dass er selbst Gründe für eine Veränderung ausspricht.'},
+      {bg:GR.ind, em:'🗣️', h:'Vier Grundtechniken', p:'Offene Fragen stellen, Anerkennung zeigen, reflektierend zuhören, zusammenfassen. In der Literatur nach den englischen Begriffen als OARS abgekürzt (Open questions, Affirmations, Reflections, Summaries).'},
+      {bg:GR.sky, em:'🪜', h:'Stufen der Veränderung', p:'Prochaska und DiClemente: Absichtslosigkeit, Absichtsbildung, Vorbereitung, Handlung, Aufrechterhaltung. Ein Gespräch muss zur Stufe des Jugendlichen passen, nicht zum Wunsch der Lehrkraft.'},
+      {bg:GR.amber, em:'👀', h:'Beobachten statt deuten', p:'Sprich über konkretes Verhalten („Du bist diese Woche zweimal eingeschlafen“) statt über Vermutungen („Du kiffst doch“). Das schützt die Beziehung und dich.'},
+      {bg:GR.pink, em:'🤝', h:'Nicht allein handeln', p:'Schulsozialarbeit, Beratungslehrkraft, Suchtberatung vor Ort, Frühintervention wie FreD. Bei akuter Gefährdung, etwa bei der Arbeitssicherheit, gilt: erst schützen, dann reden.'}]},
+    {t:'poll', id:'q_mi', q:'Welcher Einstieg passt am besten zur motivierenden Gesprächsführung?', opts:['„Du bist doch süchtig, so geht das nicht weiter.“','„Wenn du so weitermachst, verlierst du deinen Ausbildungsplatz.“','„Mir ist aufgefallen, dass du morgens oft sehr müde bist. Wie geht es dir gerade?“','„Ich hab gelesen, dass Gaming dumm macht.“'], correct:2,
+      reveal:'<b>Beobachtung plus offene Frage.</b> Der Satz beschreibt Verhalten, ohne zu bewerten, und lädt zum Erzählen ein. Die anderen Varianten etikettieren, drohen oder belehren und erzeugen meist Abwehr.', pdf:'Quiz Gesprächseinstieg'},
+    {t:'comment', id:'c_mi', min:40, q:'Formuliere selbst einen nicht moralisierenden Einstiegssatz für ein Gespräch mit einem Jugendlichen, bei dem du riskanten Konsum vermutest.', ph:'„Mir ist aufgefallen, …“', pdf:'Eigener Gesprächseinstieg'}
+  ]}]},
+{id:'d22', sec:'Ausblick: Jugendliche', empty:1, posts:[{a:'ak', vis:{bg:GR.ind, em:'🗓️', h:'Zwei Fragen für unsere Präsenzsitzung', p:'Deine Gedanken sind unser Startpunkt.'}, likes:58,
+  cap:'Wir greifen deine Antworten am 13.01. auf.',
+  blocks:[
+    {t:'comment', id:'c_peers', min:50, q:'Peers: Welche Rolle spielen Likes, Gruppenchats und tägliche Kontaktzähler (Streaks) für jemanden, für den Zugehörigkeit gerade das Wichtigste überhaupt ist?', ph:'Deine Überlegungen …', pdf:'Peers und Zugehörigkeit'},
+    {t:'comment', id:'c_ident', min:50, q:'Identität und Persönlichkeit: Was bedeutet es, die eigene Identität vor Publikum zu entwickeln? Welche Persönlichkeitsmerkmale könnten anfälliger machen?', ph:'Deine Überlegungen …', pdf:'Identität und Persönlichkeit'}
+  ]}]},
+{id:'d23', sec:'Abschluss', posts:[{a:'feed', vis:{bg:GR.dark, em:'🪞', h:'Dein Feed-Rückblick', p:'Was du heute getan hast, ohne es zu merken.'}, likes:0, nolikes:true,
+  cap:'Die ganze Zeit über hat diese App mitgezählt. Hier ist dein Spiegel.',
+  blocks:[
+    {t:'mirror', kind:'final'},
+    {t:'comment', id:'c_final', min:80, q:'Selbstverstehen und Fremdverstehen: Was hast du heute über dich gelernt? Und was bedeutet das für deinen Blick auf die Jugendlichen, mit denen du arbeitest oder arbeiten wirst?', ph:'Deine abschließende Reflexion …', pdf:'Abschließende Reflexion'},
+    {t:'comment', id:'c_vorsatz', min:15, q:'Eine konkrete Sache, die du in der nächsten Woche ausprobierst:', ph:'Zum Beispiel …', pdf:'Mein Vorsatz'},
+    {t:'button', id:'end', label:'Abschließen und PDF erstellen'}
+  ]}]}
+];
+FLOW.forEach(d => d.posts.forEach((p,i) => p.id = d.id + '_' + i));
+const BLKP = {}; FLOW.forEach(d => d.posts.forEach(p => BLKP[p.id] = p));
+const BLK = {};
+FLOW.forEach(d => d.posts.forEach(p => p.blocks.forEach(b => { if (b.id) BLK[b.id] = {b, p, d}; if (b.t==='story') b.slides.forEach(s => { if (s.quiz) BLK[s.quiz.id] = {b:s.quiz, p, d, inStory:true}; }); })));
+const REQ = t => !['text','mirror'].includes(t);
+
+/* ---------- Füllbeiträge (Endlos-Feed) ---------- */
+const FACC = ['travel.diary','katzen.daily','kochen.in.10','memes.fuer.studis','fit.mit.flo','wohnideen','fakten.flash','stadt.lichter','quote.mood','hundeliebe','bayreuth.entdecken','gaming.clips','minimal.life','backen.mit.ben','astro.facts','studi.hacks','plant.parent','outfit.check','nature.walks','musik.moment','franken.food','uni.memes','sunset.club','daily.dose'];
+const FEMO = ['🏝️','🐈','🍝','🥲','🏋️','🪴','🦒','🌆','💭','🐕','🏛️','🎮','☕','🍰','🌌','📝','🌵','👟','🍂','🎧','🥨','🎓','🌅','✨'];
+const FGR = [GR.teal, GR.amber, GR.sun, GR.dark, GR.ind, GR.mint, GR.sky, GR.pink];
+const PHOTO_CAPS = ['Kleine Auszeit ☀️','Heute so.','Mehr davon bitte 🙌','Wochenende, endlich.','Einfach mal raus.','Moment des Tages ✨','Dieser Blick 😍','Throwback 📸','Ohne Worte.','Sonntagsstimmung','Kann man so lassen.','Speichern für später 🔖','Wer kommt mit?','Das Leben ist zu kurz für schlechte Laune','Mood. 🫶','Vibes ✨'];
+const MEMES = [
+  ['memes.fuer.studis','Ich nach 5 Minuten Lernen: „Ich hab mir eine Pause verdient.“','🥲'],
+  ['uni.memes','Wenn der Prof sagt: „Das kommt nicht in der Klausur dran“ und es kommt doch dran.','💀'],
+  ['quote.mood','„Irgendwann ist jetzt.“','💭'],
+  ['memes.fuer.studis','Mein Akku: 3 %. Ich: Nur noch ein Video.','🔋'],
+  ['daily.dose','Niemand: … Ich um 2 Uhr nachts: Dokus über Tiefseefische.','🐟'],
+  ['uni.memes','Gruppenarbeit: 1 Person arbeitet, 3 Personen „schauen drüber“.','👀'],
+  ['quote.mood','„Du musst nicht alles heute schaffen.“','🌱'],
+  ['fakten.flash','Fun Fact: Giraffen schlafen oft weniger als zwei Stunden am Tag.','🦒'],
+  ['fakten.flash','Fun Fact: Oktopusse haben drei Herzen.','🐙'],
+  ['memes.fuer.studis','„Ich geh heute früh schlafen.“ Spoiler: Nein.','🌙']
+];
+const REELS = [
+  {a:'daily.dose', bg:GR.ind, e:'📱', fr:['POV: Du öffnest „nur kurz“ Instagram','5 Minuten später …','40 Minuten später …','Wo ist der Abend hin? 🫠']},
+  {a:'studi.hacks', bg:GR.teal, e:'🧠', fr:['3 Lernhacks, die keiner kennt 🤯','1. Handy in einen anderen Raum','2. 25 Minuten Fokus, 5 Pause','3. Erklär es deinem Kuscheltier 🧸','Folg für Teil 2 👀']},
+  {a:'uni.memes', bg:GR.dark, e:'⏰', fr:['Wecker: 6:00','Snooze','Snooze','Snooze Nr. 7 😴','„Warum bin ich so müde?“']},
+  {a:'kochen.in.10', bg:GR.sun, e:'🍝', fr:['Rate, was dieses Gericht kostet 👀','Pasta, Tomaten, Basilikum','Unter 2 € pro Portion!','Rezept im nächsten Reel 😏']},
+  {a:'uni.memes', bg:GR.pink, e:'📈', fr:['Dinge, die nur Studis kennen','Abgabe um 23:59','Hochgeladen um 23:58','Adrenalin 📈']},
+  {a:'daily.dose', bg:GR.sky, e:'🫧', fr:['Satisfying 🫧','Warte …','Gleich …','Nochmal? 🔁']},
+  {a:'daily.dose', bg:GR.dark, e:'👁️', fr:['Wenn der Algorithmus dich besser kennt als du selbst','👁️👄👁️']},
+  {a:'fakten.flash', bg:GR.mint, e:'🦴', fr:['Mini-Quiz 🧠','Wie viele Knochen hat ein erwachsener Mensch?','206 🦴','Wusstest du’s? Schreib’s in die Kommentare']},
+  {a:'gaming.clips', bg:GR.ind, e:'🎮', fr:['Letzte Runde.','1 gegen 3.','Und dann …','Teil 2 auf meinem Profil 🔥']},
+  {a:'hundeliebe', bg:GR.amber, e:'🐕', fr:['Wenn du „Gassi“ sagst …','… und es nicht so meinst','😂']}
+];
+const POLLS = [['Pizza oder Pasta?','🍕 Pizza','🍝 Pasta'],['Früh aufstehen oder lange wach bleiben?','🌅 Früh','🌙 Lange wach'],['Sommer oder Winter?','☀️ Sommer','❄️ Winter'],['Sprachnachricht oder Text?','🎙️ Sprachi','💬 Text'],['Berge oder Meer?','⛰️ Berge','🌊 Meer'],['Kaffee oder Tee?','☕ Kaffee','🍵 Tee'],['Serie bingen oder Kino?','🛋️ Serie','🍿 Kino'],['Lernen in der Bib oder zu Hause?','📚 Bib','🏠 Zuhause'],['Handy nachts im Schlafzimmer?','📱 Ja, klar','🚪 Nein, draußen']];
+const SERIALS = [
+  {a:'daily.dose', t:'Die Sache mit dem WG-Kühlschrank', parts:['Mein Mitbewohner hat heute im Kühlschrank etwas gefunden, das da definitiv nicht hingehört. Und es hat sich bewegt. 😳','Okay. Es war kein Tier. Aber es war auch kein Essen mehr. Es war mal ein Joghurt. Von März.','Wir haben eine WG-Sitzung einberufen. Niemand will es gewesen sein. Aber auf dem Deckel steht ein Name …','… meiner. 💀 Ich ziehe aus.']},
+  {a:'studi.hacks', t:'Mein erster Praktikumstag', parts:['Erster Tag im Praktikum. Ich komme rein, alle schauen mich an. Dann sagt der Chef: „Ach, du bist das.“ 😶','Ich hatte keine Ahnung, was er meint. Bis er mir mein eigenes Bewerbungsfoto zeigt. Ausgedruckt. An der Kaffeemaschine.','Darunter stand: „Kann alles außer Kaffee kochen.“ Das hatte ich im Anschreiben geschrieben. Als Witz.','Ich koche jetzt jeden Tag Kaffee. Für 14 Leute. ☕ Karma.']},
+  {a:'memes.fuer.studis', t:'Der verlorene Schlüssel', parts:['Ich hab mich ausgesperrt. Um 23 Uhr. Im Schlafanzug. 🔑','Die Nachbarin hat einen Ersatzschlüssel! Denke ich. Sie öffnet und sagt: „Welcher Ersatzschlüssel?“','Plan B: das Fenster im Erdgeschoss. Ich bin halb drin. Dann geht das Licht an. Im falschen Zimmer.','Es war die Wohnung nebenan. Wir sind jetzt befreundet. Den Schlüssel hab ich immer noch nicht. 😅']}
+];
+const ADS = [['sprachen.app','🗣️','Lerne Spanisch in 5 Minuten am Tag. Jetzt kostenlos testen.'],['snack.box','🥨','Deine Snackbox für die Lernphase. Jetzt 20 % sparen.'],['zeit.planer','🗓️','Nie wieder Prokrastination? Unser Planer hilft.'],['sneaker.drop','👟','Nur heute: der neue Drop. Bevor er weg ist.']];
+const FTYPES = ['photo','reel','photo','poll','meme','photo','carousel','photo','reel','ad','photo','meme','photo','reel','poll','photo','carousel','meme'];
+const seeded = n => { const x = Math.sin(n*9301 + 49297) * 233280; return x - Math.floor(x); };
+const pick = (arr, n) => arr[Math.floor(seeded(n)*arr.length) % arr.length];
+const imgURL = (seed, w=600, h=600) => `https://picsum.photos/seed/ak${seed}/${w}/${h}`;
+const HEARTSVG = `<div class="heartpop"><svg width="96" height="96" viewBox="0 0 24 24"><path fill="#fff" d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.7 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.3 0 5.4 3.2 4.2 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg></div>`;
+let fillerN = 0;
+function fHead(acc, sub, i, bg, em){ return `<div class="ph"><span class="av" style="background:${bg}">${em}</span><div><div class="nm">${acc}</div><div class="sub">${sub}</div></div><button class="more" data-act="menu" data-p="f${i}" aria-label="Optionen">···</button></div>`; }
+function fActs(i, likes, cmts){ return `<div class="acts"><button data-act="flike" aria-label="Gefällt mir">${HEART}</button><button>${ICM}</button><button>${ISEND}</button><span class="sv">${ISAVE}</span></div><div class="likes">Gefällt ${likes} Mal</div>`; }
+function fFoot(i, cmts){ return `${cmts?`<div class="cmts"><span class="more-c">Alle ${cmts.toLocaleString('de-DE')} Kommentare ansehen</span></div>`:''}<div class="time">vor ${1 + Math.floor(seeded(i+7)*22)} Stunden</div>`; }
+function makeFiller(){
+  const i = fillerN++;
+  const r = seeded(i), likesN = Math.floor(200 + r*48000), likes = likesN.toLocaleString('de-DE'), cmts = Math.floor(r*900);
+  if (i === 11) return `<div class="caught filler" data-f="${i}"><div class="ck">${CHECK.replace('width="14" height="14"','width="28" height="28"')}</div><b>Du bist auf dem neuesten Stand</b><span>Du hast alle neuen Beiträge der letzten 3 Tage gesehen.<br>Hier kommen ältere und vorgeschlagene Beiträge.</span></div>`;
+  // Fortsetzungsgeschichten: Teil 1 bis 4 in festen Abständen
+  const cyc = i % 34, slot = [5,12,19,26].indexOf(cyc);
+  if (slot >= 0){
+    const S = SERIALS[Math.floor(i/34) % SERIALS.length]; const em = FEMO[FACC.indexOf(S.a)] || '📖';
+    return `<article class="post filler" data-f="${i}">${fHead(S.a, 'Vorgeschlagen für dich', i, GR.amber, em)}
+      <div class="serial" data-dbl="f${i}"><div class="pt">Teil ${slot+1} von 4</div><h4>${S.t}</h4><p>${S.parts[slot]}</p>${slot<3?`<div class="nx">Teil ${slot+2} folgt weiter unten 👇</div>`:'<div class="nx">Ende. Folg mir für die nächste Geschichte ✨</div>'}${HEARTSVG}</div>
+      ${fActs(i, likes)}<div class="cap"><b>${S.a}</b> ${slot<3?'Ihr wolltet wissen, wie’s weitergeht … 👀':'Danke fürs Mitfiebern 🫶'}</div>${fFoot(i, cmts)}</article>`;
+  }
+  const type = FTYPES[i % FTYPES.length];
+  const ai = Math.floor(seeded(i+3)*FACC.length), acc = FACC[ai], em = FEMO[ai], bg = FGR[ai % FGR.length];
+  if (type === 'ad'){ const ad = ADS[Math.floor(i/9) % ADS.length];
+    return `<article class="post filler" data-f="${i}">${fHead(ad[0], 'Gesponsert', i, GR.dark, ad[1])}<div class="vis" style="background:${GR.paper};color:var(--ink)"><img class="photo" src="${imgURL('ad'+i)}" alt="" loading="lazy" onerror="this.remove()"><div class="ovtxt" style="background:rgba(255,255,255,.88);border-radius:14px;padding:14px 16px;margin-top:auto"><b>${ad[2]}</b></div></div><div class="acts"><button data-act="flike">${HEART}</button><button>${ICM}</button><button>${ISEND}</button><span class="sv">${ISAVE}</span></div><div class="blk"><button class="btn full" style="background:var(--mist);color:var(--ink)" data-act="ad">Mehr dazu</button></div></article>`; }
+  if (type === 'reel'){
+    const R = REELS[Math.floor(i/3) % REELS.length]; const rem = FEMO[FACC.indexOf(R.a)] || '🎬';
+    return `<article class="post filler" data-f="${i}">${fHead(R.a, 'Reels · Original-Audio', i, R.bg, rem)}
+      <div class="reel" data-reel="f${i}" style="background:${R.bg}"><div class="remo">${R.e}</div>${R.fr.map((t,k)=>`<div class="fr${k?'':' on'}">${t}</div>`).join('')}<div class="rplay">▶</div><div class="rmeta">▶ ${(likesN*7).toLocaleString('de-DE')} Aufrufe</div><div class="rsnd">🔇</div><div class="rbar"></div></div>
+      ${fActs(i, likes)}<div class="cap"><b>${R.a}</b> ${R.fr[0]} <span class="ht">#fürdich #reels</span></div>${fFoot(i, cmts)}</article>`;
+  }
+  if (type === 'poll'){
+    const P = POLLS[Math.floor(i/4) % POLLS.length];
+    return `<article class="post filler" data-f="${i}">${fHead(acc, 'Vorgeschlagen für dich', i, bg, em)}
+      <div class="fpoll" id="fp${i}"><div class="fq">${P[0]}</div><button class="fo" data-act="fpoll" data-f="${i}" data-o="0"><i></i><span>${P[1]}</span><em></em></button><button class="fo" data-act="fpoll" data-f="${i}" data-o="1"><i></i><span>${P[2]}</span><em></em></button><div class="fn">${(likesN*3).toLocaleString('de-DE')} Stimmen · tippe zum Abstimmen</div></div>
+      ${fActs(i, likes)}<div class="cap"><b>${acc}</b> Stimmt ab! Ergebnis direkt sichtbar 👇</div>${fFoot(i, cmts)}</article>`;
+  }
+  if (type === 'meme'){
+    const M = MEMES[Math.floor(i/5) % MEMES.length]; const mi = FACC.indexOf(M[0]);
+    return `<article class="post filler" data-f="${i}">${fHead(M[0], 'Vorgeschlagen für dich', i, FGR[mi % FGR.length], FEMO[mi])}
+      <div class="vis" data-dbl="f${i}" style="background:${GR.paper};color:var(--ink)"><div class="em">${M[2]}</div><p style="font-size:20px;font-weight:800;max-width:26ch">${M[1]}</p>${HEARTSVG}</div>
+      ${fActs(i, likes)}<div class="cap"><b>${M[0]}</b> 😂 Markiere jemanden, der das kennt</div>${fFoot(i, cmts)}</article>`;
+  }
+  if (type === 'carousel'){
+    return `<article class="post filler" data-f="${i}">${fHead(acc, 'Vorgeschlagen für dich', i, bg, em)}
+      <div class="car" data-fcar><div class="trk">${[0,1,2,3].map(k=>`<div class="sl"><div class="vis" style="background:${FGR[(ai+k)%FGR.length]}"><div class="em">${em}</div><img class="photo" src="${imgURL(i+'c'+k)}" alt="" loading="lazy" onerror="this.remove()"></div></div>`).join('')}</div><span class="num">1/4</span><button class="arr l" data-act="carl" aria-label="Zurück">‹</button><button class="arr r" data-act="carr" aria-label="Weiter">›</button><div class="dots">${[0,1,2,3].map(k=>`<i class="${k?'':'on'}"></i>`).join('')}</div></div>
+      ${fActs(i, likes)}<div class="cap"><b>${acc}</b> ${pick(PHOTO_CAPS, i+1)} Wisch durch 👉</div>${fFoot(i, cmts)}</article>`;
+  }
+  // Foto
+  return `<article class="post filler" data-f="${i}">${fHead(acc, 'Vorgeschlagen für dich', i, bg, em)}
+    <div class="vis" data-dbl="f${i}" style="background:${bg}"><div class="em" style="font-size:90px">${em}</div><img class="photo" src="${imgURL(i)}" alt="" loading="lazy" onerror="this.remove()">${HEARTSVG}</div>
+    ${fActs(i, likes)}<div class="cap"><b>${acc}</b> ${pick(PHOTO_CAPS, i)} <span class="ht">#${['moments','weekend','instadaily','fürdich','mood','life'][i%6]}</span></div>${fFoot(i, cmts)}</article>`;
+}
+function bindFillerCarousels(root){
+  (root || document).querySelectorAll('[data-fcar]').forEach(c => {
+    if (c._b) return; c._b = 1;
+    const trk = c.querySelector('.trk'), n = trk.children.length;
+    trk.addEventListener('scroll', () => { const k = Math.round(trk.scrollLeft / trk.clientWidth); c.querySelector('.num').textContent = (k+1)+'/'+n; c.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on', j===k)); }, {passive:true});
+  });
+}
+/* Reels abspielen, sobald sie im Bild sind */
+const reelIO = new IntersectionObserver(es => es.forEach(e => { const r = e.target; if (e.isIntersecting){ if (!r.classList.contains('paused')) r.classList.add('play'); r._vis = true; } else { r.classList.remove('play'); r._vis = false; } }), {threshold:.6});
+function observeReels(root){ (root || document).querySelectorAll('.reel').forEach(r => { if (!r._o){ r._o = 1; reelIO.observe(r); } }); }
+setInterval(() => {
+  document.querySelectorAll('.reel.play').forEach(r => {
+    const fr = r.querySelectorAll('.fr'); if (!fr.length) return;
+    r._k = ((r._k || 0) + 1) % fr.length;
+    fr.forEach((f,k) => f.classList.toggle('on', k === r._k));
+    const bar = r.querySelector('.rbar'); if (bar){ bar.style.transition = r._k ? 'width 2.2s linear' : 'none'; bar.style.width = ((r._k+1)/fr.length*100)+'%'; }
+    if (r._k === 0 && r.dataset.reel && r.dataset.reel[0]==='f' && state) { state.stats.reelLoops = (state.stats.reelLoops||0) + 1; }
+  });
+}, 2200);
+
+const HUNT_HTML = `<article class="post" id="huntPost"><div class="ph">${avHTML('ak')}<div><div class="nm">arbeitskunde ${VER}</div><div class="sub">Gefunden!</div></div></div><div class="vis" style="background:${GR.teal}"><div class="em">🎯</div><h3>Gefunden!</h3><p>Moment mal …</p></div></article>`;
+
+/* ---------- Zustand ---------- */
+let state = null;
+function newState(name){
+  return {v:1, code:genCode(), name, created:Date.now(), updated:Date.now(), onb:{}, step:0, delivered:[], emptyPending:0,
+    ans:{}, done:{}, liked:{}, likes:{}, activity:[], unread:0, seenStories:{}, includeSC:false, finished:null,
+    hunt:null, lukas:{}, reports:{}, follows:{}, stats:{activeSec:0, pulls:0, emptyPulls:0, blockedPulls:0, fillerSeen:0, doomSec:0, notifShown:0, notifTaps:0, slotPulls:0, peeks:0, likesGiven:0, likesReceived:0, secTime:{}}};
+}
+function genCode(){ const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s=''; const r = crypto.getRandomValues(new Uint8Array(8)); for (const x of r) s += A[x % A.length]; return s.slice(0,4)+'-'+s.slice(4); }
+const normCode = c => { const s = String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''); return s.length===8 ? s.slice(0,4)+'-'+s.slice(4) : s; };
+function fixState(s){ if (!s) return s; s.lukas = s.lukas || {}; s.reports = s.reports || {}; s.follows = s.follows || {}; s.seenStories = s.seenStories || {}; return s; }
+function loadLocal(){ try { const s = JSON.parse(localStorage.getItem(LS_KEY)); return s && s.code ? fixState(s) : null; } catch(e){ return null; } }
+let lsTimer = null;
+function save(now){
+  if (!state) return;
+  state.updated = Date.now();
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e){}
+  scheduleRemote(now);
+}
+/* Online-Sicherung */
+let remoteT = null, lastRemoteOk = null, remoteErr = false;
+async function rpc(fn, body, keepalive){
+  const r = await fetch(SB_URL.replace(/\/$/,'') + '/rest/v1/rpc/' + fn, {method:'POST', keepalive:!!keepalive,
+    headers:Object.assign({'Content-Type':'application/json', apikey:SB_KEY}, SB_KEY.startsWith('eyJ') ? {Authorization:'Bearer '+SB_KEY} : {}), body:JSON.stringify(body)});
+  if (!r.ok) throw new Error('HTTP '+r.status);
+  const t = await r.text(); return t ? JSON.parse(t) : null;
+}
+function scheduleRemote(now){
+  if (!SB_ON) return;
+  clearTimeout(remoteT);
+  remoteT = setTimeout(pushRemote, now ? 0 : 1500);
+}
+async function pushRemote(keepalive){
+  if (!SB_ON || !state) return;
+  try { await rpc('medien_save_progress', {p_code:state.code, p_data:state}, keepalive); lastRemoteOk = Date.now(); remoteErr = false; }
+  catch(e){ remoteErr = true; clearTimeout(remoteT); remoteT = setTimeout(pushRemote, 15000); }
+}
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{});
+document.addEventListener('visibilitychange', () => { if (document.visibilityState==='hidden' && state){ try{localStorage.setItem(LS_KEY, JSON.stringify(state));}catch(e){} pushRemote(true); } });
+window.addEventListener('pagehide', () => { if (state){ try{localStorage.setItem(LS_KEY, JSON.stringify(state));}catch(e){} pushRemote(true); } });
+
+const first = () => (state?.name || '').trim().split(/\s+/)[0] || 'du';
+const T = s => String(s).replace(/\{first\}/g, esc(first()));
+
+/* ---------- Toast & Push ---------- */
+let toastT;
+function toast(msg, ms=2600){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('show'), ms); }
+function vib(p){ try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} }
+
+/* ---------- Rendering: Beiträge ---------- */
+function visibleBlocks(p){
+  const out = [];
+  for (const b of p.blocks){ out.push(b); if (REQ(b.t) && b.id && !state.done[b.id]) break; }
+  return out;
+}
+function renderPost(p, isNew){
+  if (p.video) return renderLukasPost(p);
+  const a = AU[p.a];
+  const liked = state.liked[p.id];
+  const likes = (p.likes||0) + (liked?1:0);
+  const vis = p.vis ? `<div class="vis" data-dbl="${p.id}" style="background:${p.vis.bg};${p.darktext?'color:var(--ink)':''}"><div class="em">${p.vis.em}</div><h3>${T(p.vis.h)}</h3>${p.vis.p?`<p>${T(p.vis.p)}</p>`:''}<div class="heartpop"><svg width="96" height="96" viewBox="0 0 24 24"><path fill="#fff" d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.7 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.3 0 5.4 3.2 4.2 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg></div></div>` : '';
+  const vb = visibleBlocks(p);
+  const all = p.blocks.filter(b=>REQ(b.t)).length, shown = vb.filter(b=>REQ(b.t)).length;
+  const locked = shown < all ? `<div class="locked">Es geht gleich weiter, sobald du oben geantwortet hast.</div>` : '';
+  const capFirst = p.blocks[0]?.t==='carousel' && !p.vis;
+  const blocksHTML = vb.map((b,i) => (capFirst && i===0) ? '' : renderBlock(b, p)).join('');
+  return `<article class="post${isNew?' new':''}" id="post-${p.id}">
+   <div class="ph">${avHTML(p.a)}<div><div class="nm">${a.n} ${a.ver?VER:''}</div><div class="sub">${a.sub}</div></div><button class="more" data-act="menu" data-p="${p.id}" aria-label="Optionen">···</button></div>
+   ${capFirst ? renderBlock(p.blocks[0], p) : vis}
+   <div class="acts"><button data-act="like" data-p="${p.id}" class="${liked?'liked':''}" aria-label="Gefällt mir">${HEART}</button><button>${ICM}</button><button>${ISEND}</button><span class="sv">${ISAVE}</span></div>
+   ${p.nolikes?'':`<div class="likes">Gefällt ${likes.toLocaleString('de-DE')} Mal</div>`}
+   ${p.cap?`<div class="cap"><b>${a.n}</b> ${T(p.cap)}</div>`:''}
+   ${p.fake?`<div class="cmts">${p.fake.map(([u,t])=>`<div class="c"><b>${u}</b> ${t}</div>`).join('')}</div>`:''}
+   ${blocksHTML}${locked}
+   <div class="time">${timeAgo(p)}</div></article>`;
+}
+function timeAgo(p){ return 'gerade eben'; }
+function rerenderPost(p){ const el = document.getElementById('post-'+p.id); if (el) el.outerHTML = renderPost(p); bindCarousels(); observeReels(); }
+
+function taskWrap(b, inner, open){ return `<div class="blk" id="blk-${b.id}"><div class="task${open?' open':''}">${inner}</div></div>`; }
+
+function renderBlock(b, p){
+  const done = b.id && state.done[b.id];
+  const A = state.ans[b.id];
+  switch(b.t){
+  case 'text': return `<div class="blk">${T(b.html)}</div>`;
+  case 'button':
+    return `<div class="blk" id="blk-${b.id}">${done?`<div class="done-tag">${CHECK} Erledigt</div>`:`<button class="btn g full" data-act="btn" data-id="${b.id}">${b.label}</button>`}</div>`;
+  case 'poll': case 'multi': return taskWrap(b, renderChoice(b, A, done), !done);
+  case 'slider': {
+    if (!done) return taskWrap(b, `<div class="q">${b.q}</div><div class="rngv" id="rv-${b.id}">${fmtV(b,b.start)}</div><input class="rng" type="range" min="${b.min}" max="${b.max}" step="${b.step}" value="${b.start}" data-act="rng" data-id="${b.id}" aria-label="Schätzung"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:12px"><span>${fmtV(b,b.min)}</span><span>${fmtV(b,b.max)}</span></div><button class="btn full" data-act="sld" data-id="${b.id}">Tipp abgeben</button>`, true);
+    return taskWrap(b, `<div class="q">${b.q}</div><div style="font-size:14px">Dein Tipp: <b>${fmtV(b,A)}</b> · Tatsächlich: <b>${fmtV(b,b.correct)}</b></div><div class="reveal">${b.reveal}</div>`);
+  }
+  case 'comment': return taskWrap(b, renderComment(b, A, done), !done);
+  case 'input': {
+    if (!done) return taskWrap(b, `<div class="q">${b.q}</div><div class="hint">${b.hint}</div><div class="flds">${b.fields.map(f=>`<div class="fld${f.wide?' wide':''}"><label for="in-${b.id}-${f.k}">${f.l}</label><input id="in-${b.id}-${f.k}" type="number" inputmode="numeric" min="${f.min}" max="${f.max}" data-k="${f.k}"></div>`).join('')}</div><button class="btn full" data-act="inp" data-id="${b.id}">Eintragen</button>`, true);
+    return taskWrap(b, `<div class="q">${b.q}</div><div style="font-size:14px">Ø ${fmtMin(A.h*60 + A.m)} pro Tag · ${A.pick} Entsperrungen</div>`);
+  }
+  case 'mirror': return `<div class="blk">${renderMirror(b.kind)}</div>`;
+  case 'carousel': return renderCarousel(b, done);
+  case 'story': {
+    return `<div class="blk" id="blk-${b.id}"><button class="card" data-act="story" data-id="${b.id}">${avHTML(b.a,40)}<span><span class="t">Story: ${b.title}</span><br><span class="s">${done?'Angesehen':b.slides.length+' Slides · tippen zum Ansehen'}</span></span><span class="go">${done?CHECK:'Ansehen'}</span></button></div>`;
+  }
+  case 'dm': {
+    return `<div class="blk" id="blk-${b.id}"><button class="card" data-act="dm" data-id="${b.id}">${avHTML(b.a,40)}<span><span class="t">${done?'Nachricht beantwortet':'1 neue Nachricht'}</span><br><span class="s">von ${AU[b.a].n}</span></span><span class="go">${done?CHECK:'Öffnen'}</span></button></div>`;
+  }
+  case 'timer': {
+    if (!done) return taskWrap(b, `<div class="q">Bereit? Der Timer läuft 3 Minuten.</div><button class="btn g full" data-act="timer" data-id="${b.id}">Timer starten</button>`, true);
+    return taskWrap(b, `<div class="done-tag">${CHECK} 3 Minuten geschafft</div><div style="font-size:14px;margin-top:6px">Zwischendurch aufs Display getippt oder zurückgekommen: <b>${A.peeks}×</b></div>`);
+  }
+  case 'slot': return taskWrap(b, renderSlot(b, A, done), !done);
+  case 'check': return taskWrap(b, renderCheck(b, A, done), !done);
+  case 'sort': return taskWrap(b, renderSort(b, A, done), !done);
+  case 'match': return taskWrap(b, renderMatch(b, A, done), !done);
+  case 'hunt': {
+    if (!done) return taskWrap(b, `<div class="q">🔍 Scroll nach unten und finde den versteckten Beitrag.</div><div class="hint" style="margin:0">Er liegt irgendwo zwischen den vorgeschlagenen Beiträgen.</div>`, true);
+    return taskWrap(b, `<div class="done-tag">${CHECK} Gefunden</div><div style="font-size:14px;margin-top:6px">Auf dem Weg dorthin: <b>${A.n} Beiträge</b> in <b>${fmtSec(A.sec)}</b>. Erinnert hast du: „${esc(A.mem)}“</div>`);
+  }
+  }
+  return '';
+}
+function renderChoice(b, A, done){
+  const multi = b.t==='multi';
+  let h = `<div class="q">${b.q}</div>${b.hint?`<div class="hint">${b.hint}</div>`:''}`;
+  if (!done){
+    const sel = (state.tmp?.[b.id]) || [];
+    h += b.opts.map((o,i)=>`<button class="opt${sel.includes(i)?' sel':''}" data-act="${multi?'mtog':'poll'}" data-id="${b.id}" data-i="${i}">${o}</button>`).join('');
+    if (multi) h += `<button class="btn full" data-act="mchk" data-id="${b.id}" ${sel.length?'':'disabled'}>Auswahl prüfen</button>`;
+    return h;
+  }
+  const chosen = multi ? A : [A];
+  h += b.opts.map((o,i)=>{
+    let cls = '';
+    const isC = b.correct==null ? null : (multi ? b.correct.includes(i) : b.correct===i);
+    if (chosen.includes(i)) cls = isC===null ? 'sel' : (isC ? 'ok' : 'no');
+    else if (isC) cls = 'ok';
+    return `<button class="opt ${cls}" disabled>${o}${chosen.includes(i)?' · deine Wahl':''}</button>`;
+  }).join('');
+  return h + `<div class="reveal">${b.reveal}</div>`;
+}
+function renderComment(b, A, done){
+  if (!done){
+    const draft = state.ans['_draft_'+b.id] || '';
+    return `<div class="q">${b.q}</div><textarea class="ta" id="ta-${b.id}" data-act="ta" data-id="${b.id}" placeholder="${b.ph||''}" maxlength="3000">${esc(draft)}</textarea>
+    <div class="cnt"><span id="cn-${b.id}">${cntTxt(draft.trim().length, b.min)}</span><button class="btn" data-act="post" data-id="${b.id}" ${draft.trim().length>=b.min?'':'disabled'}>Posten</button></div>`;
+  }
+  const lk = state.likes[b.id]?.n || 0;
+  return `<div class="q" style="font-weight:600;font-size:13.5px;color:var(--mut)">${b.q}</div><div class="mycm"><span class="av" style="width:28px;height:28px;background:var(--g);font-size:12px">${esc(first()[0]||'?').toUpperCase()}</span><div class="bub"><b>${esc(first().toLowerCase())}</b> ${esc(A)}</div>${b.social?`<span class="lk" id="lk-${b.id}"><svg viewBox="0 0 24 24"><path fill="${lk?'#FF3B5C':'none'}" stroke="${lk?'#FF3B5C':'#6B7080'}" stroke-width="2" d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.7 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.3 0 5.4 3.2 4.2 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg>${lk||''}</span>`:''}</div>`;
+}
+const cntTxt = (n, min) => n >= min ? `<span class="okc">✓ ${n} Zeichen</span>` : `${n} / mind. ${min} Zeichen`;
+function renderCarousel(b, done){
+  const n = b.slides.length;
+  return `<div class="car" id="blk-${b.id}" data-car="${b.id}">${b.title?`<div style="padding:0 12px 8px;font-weight:700">${b.title}</div>`:''}
+  <div class="trk">${b.slides.map(s=>`<div class="sl"><div class="vis" style="background:${s.bg}">${s.em?`<div class="em">${s.em}</div>`:''}<h3 style="${s.em?'':'font-size:58px'}">${s.h}</h3><p>${s.p}</p></div></div>`).join('')}</div>
+  <span class="num">1/${n}</span><button class="arr l" data-act="carl" aria-label="Zurück">‹</button><button class="arr r" data-act="carr" aria-label="Weiter">›</button>
+  <div class="dots">${b.slides.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+  ${done?'':`<div class="locked" style="padding-top:2px">Wisch dich bis zur letzten Slide 👉</div>`}</div>`;
+}
+function bindCarousels(){
+  document.querySelectorAll('[data-car]').forEach(c => {
+    if (c._b) return; c._b = 1;
+    const trk = c.querySelector('.trk'), id = c.dataset.car, n = BLK[id].b.slides.length;
+    trk.addEventListener('scroll', () => {
+      const i = Math.round(trk.scrollLeft / trk.clientWidth);
+      c.querySelector('.num').textContent = (i+1)+'/'+n;
+      c.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on', k===i));
+      if (i === n-1 && !state.done[id]){ complete(id, true); const l = c.querySelector('.locked'); if (l) l.remove(); }
+    }, {passive:true});
+  });
+}
+function renderSlot(b, A, done){
+  const s = A || {pulls:0, hearts:0};
+  if (done) return `<div class="done-tag">${CHECK} Automat verlassen</div><div style="font-size:14px;margin-top:6px">Du hast <b>${s.pulls} Mal</b> gezogen und <b>${s.hearts} Herzen</b> gewonnen. Pflicht waren 5 Züge.${s.pulls>5?` Die ${s.pulls-5} zusätzlichen hast du freiwillig gemacht.`:''}</div>`;
+  return `<div class="slot"><div class="reels" id="reels"><div>❤️</div><div>⭐</div><div>🎁</div></div><div class="slotmsg" id="slotmsg">${s.pulls?'':'Zieh den Hebel!'}</div>
+  <button class="btn g full" data-act="slot">🎰 Ziehen</button>
+  <div class="slotstat" id="slotstat">${s.pulls} Züge · ${s.hearts} ❤️ gewonnen</div>
+  ${s.pulls>=5?`<button class="btn ghost full" data-act="slotstop">Aufhören und weiter</button>`:''}</div>`;
+}
+function renderSort(b, A, done){
+  const tmp = (state.tmp && state.tmp[b.id]) || {};
+  let h = `<div class="q">${b.q}</div>`;
+  b.items.forEach((it, i) => {
+    h += `<div class="ci"><p><b>${it.s}</b> ${it.txt}</p>`;
+    if (!done) h += `<div class="yn">${b.cats.map((c,k)=>`<button class="${tmp[i]===k?'sel':''}" data-act="sortpick" data-id="${b.id}" data-i="${i}" data-c="${k}">${c}</button>`).join('')}</div>`;
+    else { const ok = A[i] === it.c; h += `<div style="font-size:13.5px;margin-bottom:6px"><b style="color:${ok?'#16A37F':'#E5484D'}">${ok?'✓':'✗'} Deine Wahl: ${b.cats[A[i]]}</b>${ok?'':` · Einschätzung: <b>${b.cats[it.c]}</b>`}</div><div class="reveal" style="margin-top:0">${it.why}</div>`; }
+    h += `</div>`;
+  });
+  if (!done) h += `<button class="btn full" style="margin-top:10px" data-act="sortchk" data-id="${b.id}" ${Object.keys(tmp).length===b.items.length?'':'disabled'}>Einordnung prüfen</button>`;
+  else { const n = b.items.filter((it,i)=>A[i]===it.c).length; h += `<div class="reveal"><b>${n} von ${b.items.length} wie in der Fachliteratur eingeordnet.</b> Die Grenzen sind fließend: Entscheidend sind Funktion und Folgen, nicht die Menge allein.</div>`; }
+  return h;
+}
+function renderMatch(b, A, done){
+  const tmp = (state.tmp && state.tmp[b.id]) || {};
+  let h = `<div class="q">${b.q}</div>`;
+  b.rows.forEach((r, i) => {
+    h += `<div class="ci"><p><b>${r.l}</b></p>`;
+    if (!done) h += `<select class="msel" data-act="msel" data-id="${b.id}" data-i="${i}" aria-label="${r.l}"><option value="">Mechanismus wählen …</option>${b.opts.map((o,k)=>`<option value="${k}" ${tmp[i]===k?'selected':''}>${o}</option>`).join('')}</select>`;
+    else { const ok = A[i] === r.c; h += `<div style="font-size:13.5px;margin-bottom:6px"><b style="color:${ok?'#16A37F':'#E5484D'}">${ok?'✓':'✗'} ${b.opts[A[i]]}</b>${ok?'':`<br>Passend: <b>${b.opts[r.c]}</b>`}</div><div class="reveal" style="margin-top:0">${r.why}</div>`; }
+    h += `</div>`;
+  });
+  if (!done) h += `<button class="btn full" style="margin-top:10px" data-act="matchchk" data-id="${b.id}" ${Object.keys(tmp).length===b.rows.length?'':'disabled'}>Zuordnung prüfen</button>`;
+  else { const n = b.rows.filter((r,i)=>A[i]===r.c).length; h += `<div class="reveal"><b>${n} von ${b.rows.length} richtig zugeordnet.</b> In der Praxis wirken meist mehrere Mechanismen zusammen.</div>`; }
+  return h;
+}
+function renderCheck(b, A, done){
+  const a = A || {};
+  if (done){
+    const yes = Object.values(a).filter(v=>v===1).length;
+    return `<div class="q">Dein Selbstcheck: ${yes} von 9 Fragen mit Ja</div><div class="reveal">${yes>=5?'Nach dieser Skala ist das ein <b>Hinweis auf eine problematische Nutzung</b>. Das ist keine Diagnose, aber ein guter Anlass, genauer hinzuschauen. Ansprechpartner sind zum Beispiel Suchtberatungsstellen vor Ort oder die Hausarztpraxis.':'Nach dieser Skala ist das <b>kein Hinweis auf eine problematische Nutzung</b> (ab 5 Ja-Antworten wird es auffällig). Einzelne Ja-Antworten sind trotzdem einen zweiten Blick wert.'}</div>`;
+  }
+  const n = Object.keys(a).length;
+  return `<div class="q">Selbstcheck: In den letzten 12 Monaten …</div>${b.items.map((it,i)=>`<div class="ci"><p>${i+1}. ${it}</p><div class="yn"><button class="${a[i]===1?'sel':''}" data-act="yn" data-id="${b.id}" data-i="${i}" data-v="1">Ja</button><button class="${a[i]===0?'sel':''}" data-act="yn" data-id="${b.id}" data-i="${i}" data-v="0">Nein</button></div></div>`).join('')}
+  <button class="btn full" style="margin-top:10px" data-act="ckdone" data-id="${b.id}" ${n===b.items.length?'':'disabled'}>Auswerten</button>`;
+}
+function renderMirror(kind){
+  if (kind==='est'){
+    const rc = state.ans.rc; if (!rc) return '';
+    const est = state.onb.estMin || 0, real = rc.h*60 + rc.m, diff = real - est;
+    const pct = est ? Math.round(diff/est*100) : 0;
+    return `<div class="mir"><h4>🪞 Selbstbild und Realität</h4>
+    <div class="row"><span>Deine Schätzung zu Beginn</span><b>${fmtMin(est)}</b></div>
+    <div class="row"><span>Laut deinem Handy</span><b>${fmtMin(real)}</b></div>
+    <div class="row"><span>Unterschied</span><b>${diff>=0?'+':'−'}${fmtMin(Math.abs(diff))}${est?` (${pct>=0?'+':''}${pct} %)`:''}</b></div>
+    <div class="row"><span>Entsperrungen geschätzt / echt</span><b>${state.onb.unlocks ?? '?'} / ${rc.pick}</b></div>
+    <p>${Math.abs(diff)<=20?'Erstaunlich nah dran. Die meisten Menschen liegen deutlich daneben.':(diff>0?'Du nutzt dein Handy mehr, als du dachtest. Damit bist du nicht allein: Viele unterschätzen ihre Nutzung deutlich.':'Du nutzt dein Handy weniger, als du geschätzt hast. Spannend, warum du es höher eingeschätzt hast.')}</p></div>`;
+  }
+  if (kind==='final'){
+    const s = state.stats, rc = state.ans.rc;
+    return `<div class="mir"><h4>🪞 Was diese App über dich gezählt hat</h4>
+    <div class="row"><span>Aktive Zeit in der App</span><b>${fmtMin(s.activeSec/60)}</b></div>
+    <div class="row"><span>Runtergezogen zum Aktualisieren</span><b>${s.pulls}×</b></div>
+    <div class="row"><span>Gezogen, obwohl noch etwas offen war</span><b>${s.blockedPulls}×</b></div>
+    <div class="row"><span>Vorgeschlagene Beiträge angeschaut</span><b>${s.fillerSeen}</b></div>
+    <div class="row"><span>Zeit im Endlos-Feed</span><b>${fmtSec(s.doomSec)}</b></div>
+    <div class="row"><span>Push-Nachrichten angetippt</span><b>${s.notifTaps} von ${s.notifShown}</b></div>
+    <div class="row"><span>Züge am Belohnungs-Automaten</span><b>${s.slotPulls}</b></div>
+    <div class="row"><span>Likes verteilt / erhalten (simuliert)</span><b>${s.likesGiven} / ${s.likesReceived}</b></div>
+    <div class="row"><span>Story-Slides angesehen</span><b>${s.storySlides||0}</b></div>
+    <div class="row"><span>Suchen / Entdecken-Beiträge</span><b>${s.searches||0} / ${s.exploreOpens||0}</b></div>
+    <div class="row"><span>Video von Lukas angesehen</span><b>${fmtSec(state.lukas.watchSec||0)}</b></div>
+    <div class="row"><span>Video von Lukas gemeldet</span><b>${state.lukas.reported?'Ja':'Nein'}</b></div>
+    ${rc?`<div class="row"><span>Bildschirmzeit geschätzt / echt</span><b>${fmtMin(state.onb.estMin)} / ${fmtMin(rc.h*60+rc.m)}</b></div>`:''}
+    <p>Niemand hat dich gezwungen, durch die vorgeschlagenen Beiträge zu scrollen, Push-Nachrichten anzutippen. Diese Zahlen landen auch in deinem PDF.</p>
+    <p>${state.lukas.reported ? `Du hast das Video von Lukas gemeldet (${esc(state.lukas.reported.reason)}). Niemand hatte dich dazu aufgefordert.` : 'Das Video von Lukas hast du nicht gemeldet. Die Möglichkeit dazu gab es die ganze Zeit über das Menü ··· am Beitrag.'}</p></div>`;
+  }
+  return '';
+}
+
+/* ---------- Feed aufbauen ---------- */
+function renderAll(){
+  const posts = [];
+  state.delivered.slice().reverse().forEach(id => { const d = FLOW.find(x=>x.id===id); d.posts.slice().reverse().forEach(p => posts.push(renderPost(p))); });
+  // innerhalb eines Drops die Reihenfolge der Posts beibehalten
+  const html = state.delivered.slice().reverse().map(id => FLOW.find(x=>x.id===id).posts.map(p=>renderPost(p)).join('')).join('');
+  $('#drops').innerHTML = html;
+  bindCarousels(); renderStories(); updateChrome(); observeReels();
+}
+function currentDrop(){ return state.delivered.length ? FLOW.find(x=>x.id===state.delivered[state.delivered.length-1]) : null; }
+function dropComplete(d){ if (!d) return true; return d.posts.every(p => p.blocks.every(b => !REQ(b.t) || !b.id || state.done[b.id])); }
+function firstOpenBlock(d){ for (const p of d.posts) for (const b of p.blocks) if (REQ(b.t) && b.id && !state.done[b.id]) return b; return null; }
+let pillTimer = null;
+function updateChrome(){
+  const pct = Math.round(state.delivered.length / FLOW.length * 100) * (state.finished?1:1);
+  $('#progBar').style.width = (state.finished?100:Math.min(pct,99)) + '%';
+  $('#meAv').textContent = (first()[0]||'?').toUpperCase();
+  const b = $('#badgeAct'); b.textContent = state.unread; b.classList.toggle('hidden', !state.unread);
+  const dmOpen = currentDrop() && currentDrop().posts.some(p=>p.blocks.some(x=>x.t==='dm' && !state.done[x.id]));
+  $('#badgeDm').classList.toggle('hidden', !dmOpen);
+  // Pill
+  const pill = $('#pill'); const ready = dropComplete(currentDrop()) && state.step < FLOW.length && state.done.go;
+  clearTimeout(pillTimer); pill.classList.add('hidden'); pill.classList.remove('wiggle');
+  if (ready){
+    const touch = matchMedia('(hover:none)').matches;
+    pillTimer = setTimeout(() => { if (dropComplete(currentDrop()) && state.step < FLOW.length){ pill.textContent = touch ? '↓ Zieh den Feed runter' : '↻ Neue Beiträge laden'; pill.classList.remove('hidden'); pill.classList.add('wiggle'); } }, touch ? 9000 : 600);
+  }
+}
+
+/* ---------- Abschließen von Interaktionen ---------- */
+function complete(id, val, opts={}){
+  if (val !== true) state.ans[id] = val;
+  state.done[id] = true;
+  delete state.ans['_draft_'+id];
+  const ref = BLK[id];
+  const sec = ref?.d.sec; if (sec && !state.stats.secTime[sec]) state.stats.secTime[sec] = 0;
+  save(true);
+  if (ref && !ref.inStory && !opts.noRender) rerenderPost(ref.p);
+  if (ref?.b.social) startLikes(id);
+  if (dropComplete(currentDrop())){
+    if (id !== 'go' && id !== 'end' && state.step < FLOW.length) setTimeout(()=>toast('Alles erledigt. Zieh den Feed runter für Neues ↓'), 600);
+  }
+  updateChrome();
+}
+
+/* ---------- Pull-to-refresh ---------- */
+const feed = $('#feed'), ptr = $('#ptr');
+let ptrStart = null, ptrDy = 0, refreshing = false, wheelAcc = 0, wheelT;
+function setPtr(h, drag){ ptr.classList.toggle('drag', !!drag); ptr.style.height = h+'px'; $('#reel').style.transform = `rotate(${h*5}deg)`; $('#ptrTxt').textContent = h>=60 ? 'Loslassen zum Aktualisieren' : 'Zum Aktualisieren ziehen'; }
+feed.addEventListener('touchstart', e => { if (feed.scrollTop <= 0 && !refreshing && !$('#layer').children.length){ ptrStart = e.touches[0].clientY; ptrDy = 0; } }, {passive:true});
+feed.addEventListener('touchmove', e => {
+  if (ptrStart == null) return;
+  ptrDy = e.touches[0].clientY - ptrStart;
+  if (ptrDy > 0 && feed.scrollTop <= 0){ if (e.cancelable) e.preventDefault(); setPtr(Math.min(ptrDy*.5, 95), true); }
+  else if (ptrDy < -5){ ptrStart = null; setPtr(0); }
+}, {passive:false});
+feed.addEventListener('touchend', () => { if (ptrStart == null) return; const h = Math.min(ptrDy*.5, 95); ptrStart = null; if (h >= 60) doRefresh(); else setPtr(0); });
+feed.addEventListener('wheel', e => { if (feed.scrollTop <= 0 && e.deltaY < 0){ wheelAcc += -e.deltaY; clearTimeout(wheelT); wheelT = setTimeout(()=>wheelAcc=0, 400); if (wheelAcc > 260){ wheelAcc = 0; doRefresh(); } } }, {passive:true});
+$('#pill').addEventListener('click', () => { feed.scrollTo({top:0, behavior:'smooth'}); doRefresh(); });
+
+async function doRefresh(){
+  if (refreshing || !state) return;
+  if (!state.done.go){ setPtr(0); return; }
+  const d = currentDrop();
+  if (!dropComplete(d)){
+    setPtr(0); state.stats.blockedPulls++; save();
+    const b = firstOpenBlock(d); toast('Da wartet noch etwas auf dich 👇');
+    const el = document.getElementById('blk-'+b.id);
+    if (el){ el.scrollIntoView({behavior:'smooth', block:'center'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+    vib(30); return;
+  }
+  if (state.step >= FLOW.length){ setPtr(0); toast(state.finished ? 'Du bist durch. Dein PDF findest du im Profil.' : 'Keine neuen Beiträge.'); return; }
+  refreshing = true; $('#pill').classList.add('hidden');
+  state.stats.pulls++;
+  setPtr(64); ptr.classList.add('spin');
+  await sleep(rnd(650, 1900));
+  ptr.classList.remove('spin'); setPtr(0); refreshing = false;
+  if (state.emptyPending > 0){
+    state.emptyPending--; state.stats.emptyPulls++; save();
+    const r = Math.random();
+    if (r < .45) toast('Keine neuen Beiträge. Versuch’s nochmal 🌀');
+    else if (r < .75) toast('Fast … zieh nochmal 👀');
+    else { const n = rint(2,6); addActivity(`${n} Personen gefällt dein Profil`); toast(`❤️ ${n} neue Likes, aber noch kein neuer Beitrag`); }
+    updateChrome(); return;
+  }
+  deliverNext();
+}
+function deliverNext(){
+  const d = FLOW[state.step];
+  state.delivered.push(d.id); state.step++; state.emptyPending = 0;
+  if (d.id === 'd10'){ startHunt(); setTimeout(placeHunt, 50); }
+  if (d.id === 'd5' && !state.notifStart) state.notifStart = Date.now();
+  save(true);
+  const html = d.posts.map(p => renderPost(p, true)).join('');
+  $('#drops').insertAdjacentHTML('afterbegin', html);
+  bindCarousels(); renderStories(); updateChrome(); observeReels();
+  feed.scrollTo({top:0});
+  vib(12);
+  if (d.id === 'd4') scheduleNotif(35);
+}
+
+/* ---------- Endlos-Feed & Zähler ---------- */
+const visFill = new Set();
+const io = new IntersectionObserver(es => es.forEach(e => {
+  const el = e.target; if (!state) return;
+  if (e.isIntersecting){ visFill.add(el); if (!el.dataset.seen){ el.dataset.seen = 1; state.stats.fillerSeen++; } if (el.id==='huntPost') huntFound(); }
+  else visFill.delete(el);
+}), {root:feed, threshold:.6});
+function addFillers(n){ const box = $('#fillers'); for (let i=0;i<n;i++){ box.insertAdjacentHTML('beforeend', makeFiller()); io.observe(box.lastElementChild); } bindFillerCarousels(box); observeReels(box); placeHunt(); }
+let fLoading = false;
+$('#sentinel').innerHTML = `<div class="loadmore"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#E4E6EE" stroke-width="4"/><path d="M20 4a16 16 0 0 1 16 16" fill="none" stroke="#3B3FD8" stroke-width="4" stroke-linecap="round"/></svg></div>`;
+new IntersectionObserver(es => { if (!state || !state.delivered.length || !es[0].isIntersecting || fLoading) return; fLoading = true; setTimeout(() => { addFillers(6); fLoading = false; }, rint(350, 900)); }, {root:feed, rootMargin:'500px'}).observe($('#sentinel'));
+
+/* Versteckter Beitrag */
+function startHunt(){ state.hunt = {start:Date.now(), seen0:state.stats.fillerSeen}; }
+function placeHunt(){
+  if (!state || !state.hunt || state.done.hunt || document.getElementById('huntPost')) return;
+  const box = $('#fillers'); if (box.children.length < 22) return;
+  box.children[20].insertAdjacentHTML('afterend', HUNT_HTML); io.observe(document.getElementById('huntPost'));
+}
+let huntOpen = false;
+function huntFound(){
+  if (!state.hunt || state.done.hunt || huntOpen) return;
+  huntOpen = true;
+  const n = state.stats.fillerSeen - state.hunt.seen0, sec = Math.round((Date.now()-state.hunt.start)/1000);
+  const L = $('#layer');
+  L.innerHTML = `<div class="ov dark"><div class="timer" style="justify-content:flex-start;padding-top:60px"><div style="font-size:64px">✋</div><h2 style="margin:0;font-size:30px">Stopp.</h2>
+  <p>Du hast gerade <b>${n} Beiträge</b> in <b>${fmtSec(sec)}</b> durchgescrollt.</p>
+  <p style="opacity:1">Ohne zurückzuscrollen: <b>An welche drei Beiträge erinnerst du dich?</b></p>
+  <textarea class="ta" id="huntMem" style="color:var(--ink);max-width:380px" placeholder="1. … 2. … 3. …"></textarea>
+  <button class="btn g full" style="max-width:380px" id="huntGo" disabled>Weiter</button></div></div>`;
+  const ta = $('#huntMem'), go = $('#huntGo');
+  ta.addEventListener('input', () => go.disabled = ta.value.trim().length < 5);
+  go.onclick = () => {
+    const mem = ta.value.trim();
+    L.innerHTML = `<div class="ov dark"><div class="timer" style="justify-content:flex-start;padding-top:50px;text-align:left;align-items:stretch;max-width:420px;margin:0 auto">
+    <div style="font-size:52px">♾️</div><h2 style="margin:0;font-size:26px">Das war Doomscrolling im Kleinformat.</h2>
+    <p>Ein Feed ohne Ende, jeder Beitrag kurz, immer die Hoffnung, dass der nächste besser ist. Was fehlt, ist ein <b>Stoppsignal</b>: Es gibt keine letzte Seite und kein „Fertig“.</p>
+    <p>Typisch dabei: Wir erinnern uns kaum an das Gesehene. Das Gehirn speichert wenig von dem, was nur überflogen wird, die Zeit ist trotzdem weg.</p>
+    <p>Der Begriff „Doomscrolling“ stammt eigentlich vom endlosen Lesen schlechter Nachrichten. Heute steht er allgemein für Scrollen, das man eigentlich beenden will, aber nicht kann.</p>
+    <button class="btn g full" id="huntEnd">Zurück in den Feed</button></div></div>`;
+    $('#huntEnd').onclick = () => { L.innerHTML = ''; huntOpen = false; complete('hunt', {n, sec, mem}); feed.scrollTo({top:0, behavior:'smooth'}); setTimeout(()=>{ const el = document.getElementById('blk-c_doom'); el && el.scrollIntoView({behavior:'smooth', block:'center'}); }, 500); };
+  };
+}
+
+/* ---------- Simulierte Likes & Aktivität ---------- */
+const LIKERS = ['jonas.k','sara_lernt','nele.x','tim_b','annika.m','felix.studiert','lea.ma','paul_92','hannah.r','max.mustermann'];
+function startLikes(id){ if (!state.likes[id]) { state.likes[id] = {n:0, target:rint(9,34), next:Date.now()+rint(12,25)*1000}; save(); } }
+function addActivity(text){ state.activity.unshift({t:Date.now(), text}); state.activity = state.activity.slice(0,60); state.unread++; updateChrome(); }
+function tickLikes(){
+  const now = Date.now();
+  for (const [id, L] of Object.entries(state.likes)){
+    if (L.n >= L.target || now < L.next) continue;
+    const add = Math.min(L.target - L.n, rint(1,4)); L.n += add; state.stats.likesReceived += add;
+    L.next = now + rint(18,55)*1000;
+    const who = LIKERS[rint(0, LIKERS.length-1)];
+    addActivity(add>1 ? `${who} und ${add-1} weitere Personen gefällt dein Kommentar` : `${who} gefällt dein Kommentar`);
+    const el = document.getElementById('lk-'+id); if (el){ el.innerHTML = `<svg viewBox="0 0 24 24"><path fill="#FF3B5C" stroke="#FF3B5C" stroke-width="2" d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.7 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.3 0 5.4 3.2 4.2 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg>${L.n}`; }
+    vib(8); save();
+  }
+}
+
+/* ---------- Push-Benachrichtigungen ---------- */
+const PUSHES = [['mia.studiert','hat dich in einem Beitrag markiert 👀'],['arbeitskunde','Du hast 3 neue Benachrichtigungen'],['jonas.k','hat auf deinen Kommentar geantwortet'],['lena.lightlife','ist jetzt live 🔴'],['daten.dealer','hat einen neuen Beitrag gepostet: „Das glaubt dir keiner …“'],['sara_lernt','hat dir eine Nachricht geschickt 💬'],['arbeitskunde','Deine Freunde sind gerade aktiv. Schau rein!']];
+let nextNotif = null, pushT = null, pushShown = false;
+function scheduleNotif(sec){ nextNotif = Date.now() + sec*1000; }
+function maybeNotif(){
+  if (!nextNotif || pushShown || Date.now() < nextNotif || $('#layer').children.length || state.finished) return;
+  const p = PUSHES[state.stats.notifShown % PUSHES.length];
+  $('#pushT').textContent = p[0]; $('#pushS').textContent = p[1];
+  $('#push').classList.add('show'); pushShown = true; state.stats.notifShown++; save(); vib([10,60,10]);
+  clearTimeout(pushT); pushT = setTimeout(hidePush, 5500);
+  scheduleNotif(rint(140, 260));
+}
+function hidePush(){ $('#push').classList.remove('show'); pushShown = false; }
+$('#push').addEventListener('click', () => { if (!pushShown) return; state.stats.notifTaps++; save(); hidePush(); toast('Nichts Wichtiges. Aber du hast getippt. 😉'); });
+
+/* ---------- Haupttakt ---------- */
+let tick = 0;
+setInterval(() => {
+  if (!state || !state.delivered.length || document.visibilityState !== 'visible') return;
+  tick++;
+  if (!state.finished){
+    state.stats.activeSec++;
+    const d = currentDrop(); if (d){ state.stats.secTime[d.sec] = (state.stats.secTime[d.sec]||0) + 1; }
+    if (visFill.size || $('#xpost')) state.stats.doomSec++;
+    if ($('#xov') || $('#xpost')) state.stats.exploreSec = (state.stats.exploreSec||0) + 1;
+    const lr = document.querySelector('[data-reel="lukas"]'); if (lr && lr.classList.contains('play') && !$('#layer').children.length){ state.lukas.watchSec = (state.lukas.watchSec||0) + 1; }
+  }
+  tickLikes(); maybeNotif();
+  if (tick % 5 === 0) { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e){} }
+  if (tick % 30 === 0) scheduleRemote();
+}, 1000);
+
+/* ---------- Klicks im Feed ---------- */
+let lastTap = 0;
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]');
+  const dbl = e.target.closest('[data-dbl]');
+  if (dbl && !t){ const now = Date.now(); if (now - lastTap < 320) likePost(dbl.dataset.dbl, true, dbl); lastTap = now; return; }
+  const reel = e.target.closest('.reel');
+  if (reel && !t && !e.target.closest('.reported')){ const p = reel.classList.toggle('paused'); reel.classList.toggle('play', !p && reel._vis !== false); return; }
+  if (!t) return;
+  const act = t.dataset.act, id = t.dataset.id;
+  switch(act){
+    case 'like': likePost(t.dataset.p, false); break;
+    case 'flike': { t.classList.toggle('liked'); if (t.classList.contains('liked')) { state.stats.likesGiven++; save(); } break; }
+    case 'btn': onButton(id); break;
+    case 'poll': { const i = +t.dataset.i; complete(id, i); break; }
+    case 'mtog': { state.tmp = state.tmp || {}; const s = state.tmp[id] || []; const i = +t.dataset.i; state.tmp[id] = s.includes(i) ? s.filter(x=>x!==i) : [...s, i]; rerenderPost(BLK[id].p); break; }
+    case 'mchk': { const s = (state.tmp?.[id] || []).slice().sort(); delete state.tmp[id]; complete(id, s); break; }
+    case 'sld': { const v = +document.querySelector(`[data-act="rng"][data-id="${id}"]`).value; complete(id, v); break; }
+    case 'post': { const v = $('#ta-'+id).value.trim(); if (v.length >= BLK[id].b.min){ complete(id, v); vib(15); } break; }
+    case 'inp': {
+      const b = BLK[id].b, v = {}; let ok = true;
+      b.fields.forEach(f => { const el = document.getElementById(`in-${id}-${f.k}`); const n = parseInt(el.value, 10); if (isNaN(n) || n < f.min || n > f.max){ ok = false; el.style.borderColor = '#E5484D'; } else { v[f.k] = n; el.style.borderColor = ''; } });
+      if (!ok){ toast('Bitte alle Felder mit gültigen Zahlen ausfüllen.'); break; }
+      complete(id, v); break;
+    }
+    case 'story': openStory(id); break;
+    case 'dm': openDM(id); break;
+    case 'timer': openTimer(id); break;
+    case 'slot': pullSlot(); break;
+    case 'slotstop': { complete('slot', state.ans.slot); break; }
+    case 'yn': { const a = state.ans.sc || {}; a[t.dataset.i] = +t.dataset.v; state.ans.sc = a; save(); rerenderPost(BLK.sc.p); break; }
+    case 'ckdone': complete('sc', state.ans.sc); break;
+    case 'sortpick': { state.tmp = state.tmp || {}; const m = state.tmp[id] = state.tmp[id] || {}; m[t.dataset.i] = +t.dataset.c; save(); rerenderPost(BLK[id].p); break; }
+    case 'sortchk': case 'matchchk': { const m = state.tmp[id]; const n = BLK[id].b.items ? BLK[id].b.items.length : BLK[id].b.rows.length; const arr = []; for (let k=0;k<n;k++) arr.push(m[k]); delete state.tmp[id]; complete(id, arr); break; }
+    case 'carl': case 'carr': { const trk = t.closest('.car').querySelector('.trk'); trk.scrollBy({left:(act==='carr'?1:-1)*trk.clientWidth, behavior:'smooth'}); break; }
+    case 'me': openProfile(); break;
+    case 'menu': openMenu(t.dataset.p); break;
+    case 'lkall': state.ui_lkAll = true; rerenderPost(BLKP[LUKAS_PID]); break;
+    case 'lkfocus': { const i = $('#lkIn'); if (i) i.focus(); break; }
+    case 'lkpost': { const v = $('#lkIn').value.trim(); if (v){ state.lukas.comment = v; save(true); rerenderPost(BLKP[LUKAS_PID]); } break; }
+    case 'fpoll': {
+      const box = t.closest('.fpoll'); if (box.dataset.v) break; box.dataset.v = 1;
+      const a = Math.round(25 + seeded(+t.dataset.f + 11) * 50); const pc = [a, 100 - a];
+      box.querySelectorAll('.fo').forEach((o,k) => { o.querySelector('i').style.width = pc[k] + '%'; o.querySelector('em').textContent = pc[k] + ' %'; if (k === +t.dataset.o) o.style.outline = '2px solid var(--indigo)'; });
+      box.querySelector('.fn').textContent = 'Danke fürs Abstimmen! 🙌'; state.stats.fillerTaps = (state.stats.fillerTaps||0) + 1; save(); vib(10); break; }
+    case 'ad': toast('Das ist nur eine simulierte Werbung. 😉'); state.stats.adTaps = (state.stats.adTaps||0) + 1; save(); break;
+    case 'amb': openAmb(t.dataset.k); break;
+    case 'mystory': openMyStory(); break;
+    case 'stag': { const i = $('#sIn'); if (i){ i.value = t.dataset.t; i.dispatchEvent(new Event('input')); } break; }
+    case 'sacc': openAccount(t.dataset.k); break;
+    case 'spost': { exploreActive = false; $('#layer').innerHTML = ''; const el = document.getElementById('post-' + t.dataset.p); if (el){ el.scrollIntoView({behavior:'smooth', block:'start'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } break; }
+    case 'xopen': openExplorePost(+t.dataset.x); break;
+    case 'xback': { const o = $('#xpost'); if (o) o.remove(); break; }
+    case 'aback': { const o = $('#aov'); if (o) o.remove(); break; }
+    case 'follow': { state.follows[t.dataset.k] = !state.follows[t.dataset.k]; if (state.follows[t.dataset.k]) state.stats.follows = (state.stats.follows||0) + 1; save(); t.textContent = state.follows[t.dataset.k] ? 'Gefolgt' : 'Folgen'; t.classList.toggle('ghost', !!state.follows[t.dataset.k]); break; }
+  }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.act === 'ta'){ const id = t.dataset.id, b = BLK[id].b, n = t.value.trim().length; state.ans['_draft_'+id] = t.value; $('#cn-'+id).innerHTML = cntTxt(n, b.min); t.closest('.task').querySelector('[data-act="post"]').disabled = n < b.min; clearTimeout(t._s); t._s = setTimeout(()=>save(), 600); }
+  if (t.dataset.act === 'msel'){ state.tmp = state.tmp || {}; const m = state.tmp[t.dataset.id] = state.tmp[t.dataset.id] || {}; if (t.value === '') delete m[t.dataset.i]; else m[t.dataset.i] = +t.value; save(); const b = BLK[t.dataset.id].b; const btn = document.querySelector(`[data-act="matchchk"][data-id="${t.dataset.id}"]`); if (btn) btn.disabled = Object.keys(m).length !== b.rows.length; }
+  if (t.id === 'lkIn'){ const b = t.parentElement.querySelector('button'); if (b) b.disabled = !t.value.trim(); }
+  if (t.dataset.act === 'rng'){ $('#rv-'+t.dataset.id).textContent = fmtV(BLK[t.dataset.id].b, +t.value); }
+});
+function likePost(pid, viaDbl, visEl){
+  if (pid[0] === 'f'){ const art = visEl.closest('.post'); const b = art && art.querySelector('[data-act="flike"]'); if (b && !b.classList.contains('liked')){ b.classList.add('liked'); state.stats.likesGiven++; save(); } popHeart(visEl); return; }
+  const was = !!state.liked[pid];
+  if (viaDbl && was){ popHeart(visEl); return; }
+  state.liked[pid] = !was; if (!was) state.stats.likesGiven++;
+  save();
+  const btn = document.querySelector(`[data-act="like"][data-p="${pid}"]`); if (btn) btn.classList.toggle('liked', !was);
+  const post = document.getElementById('post-'+pid); const lk = post && post.querySelector('.likes');
+  const P = FLOW.flatMap(d=>d.posts).find(p=>p.id===pid);
+  if (lk && P) lk.textContent = `Gefällt ${((P.likes||0)+(!was?1:0)).toLocaleString('de-DE')} Mal`;
+  if (viaDbl) popHeart(visEl);
+}
+function popHeart(el){ const h = el && el.querySelector('.heartpop'); if (!h) return; h.classList.remove('go'); void h.offsetWidth; h.classList.add('go'); }
+function onButton(id){
+  if (id === 'go'){ complete('go', true); showTutorial(); }
+  if (id === 'end'){ const d = currentDrop(); if (!dropComplete({posts:d.posts.map(p=>({blocks:p.blocks.filter(b=>b.id!=='end')}))})){ toast('Bitte beantworte zuerst alle Fragen oben.'); return; } state.finished = Date.now(); complete('end', true); openProfile(); }
+}
+
+/* ---------- Tutorial ---------- */
+function showTutorial(){
+  const L = $('#layer');
+  L.innerHTML = `<div class="tut" id="tut"><div class="hand">👆</div><h2>Zieh den Feed nach unten</h2><p>So lädst du neue Beiträge, genau wie in jeder Social-Media-App. Probier’s gleich aus!</p><button class="btn g" id="tutOk" style="margin-top:8px">Verstanden</button></div>`;
+  $('#tutOk').onclick = () => { L.innerHTML = ''; feed.scrollTo({top:0, behavior:'smooth'}); updateChrome(); };
+}
+
+/* ---------- Stories (Instagram-Takt) ---------- */
+const STORY_MS = 5000;          // Grundtakt pro Slide
+const STORY_READTIME = true;    // Textreiche Slides bleiben so lange, wie man zum Lesen braucht (false = immer exakt 5 Sekunden)
+const slideMs = s => {
+  if (!STORY_READTIME) return STORY_MS;
+  const txt = [s.h, s.p, s.quiz && state.done[s.quiz.id] ? stripTags(s.quiz.reveal) : ''].join(' ');
+  return Math.max(STORY_MS, txt.split(/\s+/).filter(Boolean).length * 290 + 1200);
+};
+const AMB = {
+  ak:   [{after:0, slides:[{bg:GR.ind, logo:true, h:'Pause machen ist erlaubt', p:'Die App merkt sich deinen Stand. Du kannst jederzeit aufhören und später weitermachen.'},{bg:GR.teal, em:'🧭', h:'Kein Menü, kein Kapitel', p:'Neues kommt nur, wenn du den Feed runterziehst. Achte mal darauf, wie sich das anfühlt.'}]},
+         {after:16, slides:[{bg:GR.dark, em:'🏁', h:'Endspurt', p:'Nur noch wenige Beiträge bis zu deinem PDF.'}]}],
+  mia:  [{after:0, slides:[{bg:GR.mint, em:'☕', h:'Kaffee Nr. 3', p:'Prüfungsphase hat offiziell begonnen 🫠'},{bg:GR.sky, em:'📚', h:'Noch 214 Seiten', p:'Wer sitzt auch in der Bib? 2. Stock, Fensterplatz'},{bg:GR.mint, em:'🍜', h:'Mensa um 12?', p:'Bin dabei, wer noch? 🙋‍♀️'}]},
+         {after:13, slides:[{bg:GR.dark, em:'📵', h:'Heute: handyfreier Abend', p:'Mal schauen, wie lange ich durchhalte 😅'},{bg:GR.dark, em:'⏰', h:'Update: 47 Minuten', p:'Dann wollte ich nur kurz auf die Uhr schauen …'}]}],
+  dd:   [{after:0, slides:[{bg:GR.sky, em:'📞', h:'26 Minuten', p:'So lange wird laut Bitkom täglich mit dem Smartphone telefoniert. Von insgesamt 180 Minuten Nutzung.'},{bg:GR.ind, em:'📺', h:'98 %', p:'der Menschen ab 14 nutzen täglich irgendein Medienangebot (ARD/ZDF-Medienstudie 2025).'}]},
+         {after:18, slides:[{bg:GR.amber, em:'🧒', h:'157 Minuten', p:'Social Media nutzen 10- bis 17-Jährige an einem normalen Schultag (DAK-Studie, Erhebung 2024).'},{bg:GR.pink, em:'📈', h:'1,5 Millionen', p:'Kinder und Jugendliche nutzen Social Media laut DAK riskant oder pathologisch.'}]}],
+  pd:   [{after:6, slides:[{bg:GR.amber, em:'⚫⚪', h:'Tipp: Graustufen', p:'Stell dein Display testweise auf Schwarz-Weiß. Bunte Icons und rote Zähler sind kleine Belohnungsreize.'},{bg:GR.amber, em:'🔕', h:'Tipp: Push aus', p:'Schalte für einen Tag alle Benachrichtigungen außer Anrufen aus. Was verpasst du wirklich?'},{bg:GR.amber, em:'🛏️', h:'Tipp: Schlafzimmer', p:'Lade dein Handy über Nacht außerhalb des Schlafzimmers. Ein einfacher Wecker reicht.'}]}],
+  lena: [{after:0, slides:[{bg:GR.sun, em:'🍵', h:'Matcha-Time', p:'Mit Code LENA15 sparst du 15 % 💚 (Werbung)'},{bg:GR.sun, em:'🧘‍♀️', h:'Morning Flow', p:'Wer ist morgen um 5 dabei? 🔥'},{bg:GR.pink, em:'✨', h:'312.000', p:'Danke, ihr seid die Besten ❤️'}]},
+         {after:15, slides:[{bg:GR.dark, em:'😴', h:'Ehrlich gesagt …', p:'Heute war kein 5-Uhr-Tag. Ich bin bis 9 liegen geblieben. Und das ist okay.'}]}]
+};
+function ambSets(k){ return (AMB[k] || []).map((s,idx)=>({...s, key:k+'_'+idx})).filter(s => state.step >= s.after); }
+function ambUnseen(k){ return ambSets(k).some(s => !state.seenStories[s.key]); }
+function renderStories(){
+  const st = [];
+  st.push(`<button class="st" data-act="mystory"><div class="ring seen"><div style="background:var(--g);color:#fff;font-weight:800;font-size:22px">${esc(first()[0]||'?').toUpperCase()}</div></div><span>Deine Story</span></button>`);
+  const req = [];
+  state.delivered.forEach(id => FLOW.find(x=>x.id===id).posts.forEach(p => p.blocks.forEach(b => { if (b.t==='story') req.push(b); })));
+  req.slice().reverse().filter(b=>!state.done[b.id]).forEach(b => st.push(`<button class="st" data-act="story" data-id="${b.id}"><div class="ring"><div>${avHTML(b.a,54)}</div></div><span>${AU[b.a].n}</span></button>`));
+  const amb = Object.keys(AMB).filter(k => ambSets(k).length);
+  amb.sort((x,y) => ambUnseen(y) - ambUnseen(x));
+  amb.forEach(k => st.push(`<button class="st" data-act="amb" data-k="${k}"><div class="ring ${ambUnseen(k)?'':'seen'}"><div>${avHTML(k,54)}</div></div><span>${AU[k].n}</span></button>`));
+  req.slice().reverse().filter(b=>state.done[b.id]).forEach(b => st.push(`<button class="st" data-act="story" data-id="${b.id}"><div class="ring seen"><div>${avHTML(b.a,54)}</div></div><span>${AU[b.a].n}</span></button>`));
+  $('#stories').innerHTML = st.join('');
+}
+/* Allgemeiner Story-Player: {a, slides}, Callbacks onEnd (nach letzter Slide) und onClose (vorzeitig geschlossen) */
+function playStory(story, onEnd, onClose){
+  const L = $('#layer'); let i = 0, el = 0, last = 0, held = false, downAt = 0, raf, alive = true, dur = STORY_MS;
+  const blocked = () => { const q = story.slides[i].quiz; return q && !state.done[q.id]; };
+  const draw = () => {
+    const s = story.slides[i]; const q = s.quiz; el = 0; dur = slideMs(s);
+    state.stats.storySlides = (state.stats.storySlides||0) + 1;
+    let body = s.logo ? `<div style="margin-bottom:14px">${logoSVG(64)}</div>` : `<div class="em">${s.em||''}</div>`;
+    if (q){
+      body += `<h3 style="font-size:21px">${q.q}</h3>`;
+      if (!state.done[q.id]) body += q.opts.map((o,k)=>`<button class="opt" data-sq="${k}">${o}</button>`).join('');
+      else { const A = state.ans[q.id]; body += q.opts.map((o,k)=>`<button class="opt ${k===q.correct?'ok':(k===A?'no':'')}" disabled>${o}${k===A?' · deine Wahl':''}</button>`).join('') + `<div class="reveal">${q.reveal}</div>`; }
+    } else body += `<h3>${T(s.h)}</h3><p>${T(s.p)}</p>`;
+    L.innerHTML = `<div class="story" id="story"><div class="segs">${story.slides.map((_,k)=>`<i><b style="width:${k<i?100:0}%"></b></i>`).join('')}</div>
+      <div class="sth">${avHTML(story.a,32)} ${AU[story.a].n} <span style="font-weight:400;opacity:.7">· ${story.ago||'vor 2 Std.'}</span><button class="x" id="stX" aria-label="Schließen">×</button></div>
+      <div class="stb" id="stb" style="background:${s.bg}">${body}<div class="stpause">❚❚</div></div>
+      <div class="stn"><span>${blocked()?'Antworte, dann geht es weiter':'Gedrückt halten zum Pausieren · Tippen links/rechts zum Springen'}</span></div></div>`;
+    $('#stX').onclick = e => { e.stopPropagation(); stop(); L.innerHTML=''; onClose && onClose(); };
+    L.querySelectorAll('[data-sq]').forEach(btn => btn.onclick = e => { e.stopPropagation(); state.ans[q.id] = +btn.dataset.sq; state.done[q.id] = true; save(true); vib(12); draw(); });
+    const stb = $('#stb');
+    stb.addEventListener('pointerdown', e => { if (e.target.closest('.opt:not([disabled])')) return; downAt = performance.now(); held = true; stb.classList.add('paused'); });
+    stb.addEventListener('pointerup', e => { if (e.target.closest('.opt:not([disabled])')) return; const short = performance.now() - downAt < 230; held = false; stb.classList.remove('paused');
+      if (!short) return; const r = stb.getBoundingClientRect(); if (e.clientX - r.left < r.width*0.3) prev(); else if (!blocked()) next(); });
+    stb.addEventListener('pointerleave', () => { held = false; stb.classList.remove('paused'); });
+  };
+  const next = () => { if (i < story.slides.length-1){ i++; draw(); } else { stop(); L.innerHTML=''; onEnd && onEnd(); } };
+  const prev = () => { if (i > 0){ i--; draw(); } else { el = 0; } };
+  const stop = () => { alive = false; cancelAnimationFrame(raf); };
+  const loop = t => {
+    if (!alive) return;
+    const dt = last ? t - last : 0; last = t;
+    if (!held && !blocked() && document.visibilityState==='visible') el += dt;
+    const bar = L.querySelectorAll('.segs b')[i]; if (bar) bar.style.width = Math.min(100, el/dur*100) + '%';
+    if (el >= dur) next();
+    if (alive) raf = requestAnimationFrame(loop);
+  };
+  draw(); raf = requestAnimationFrame(loop);
+}
+function openStory(id){
+  const b = BLK[id].b;
+  playStory({a:b.a, slides:b.slides, ago:'gerade eben'},
+    () => { if (!state.done[id]) complete(id, true); renderStories(); },
+    () => { if (!state.done[id]) toast('Schau dir die Story bis zum Ende an, um weiterzukommen.'); renderStories(); });
+}
+function openAmb(k, chain){
+  const sets = ambSets(k); const unseen = sets.filter(s=>!state.seenStories[s.key]);
+  const use = unseen.length ? unseen : sets;
+  const slides = use.flatMap(s => s.slides);
+  playStory({a:k, slides, ago:['vor 1 Std.','vor 3 Std.','vor 5 Std.','vor 8 Std.'][k.length%4]}, () => {
+    use.forEach(s => state.seenStories[s.key] = 1); state.stats.storiesWatched = (state.stats.storiesWatched||0) + 1; save(); renderStories();
+    const nxt = Object.keys(AMB).find(x => x!==k && ambUnseen(x));
+    if (nxt) openAmb(nxt, true);
+  }, () => { use.forEach(s => state.seenStories[s.key] = 1); save(); renderStories(); });
+}
+function openMyStory(){
+  const s = state.stats;
+  playStory({a:'feed', ago:'jetzt', slides:[
+    {bg:GR.dark, em:'🪞', h:'Deine Story heute', p:`Du bist seit ${fmtMin(s.activeSec/60)} in diesem Feed.`},
+    {bg:GR.ind, em:'🔄', h:`${s.pulls}× aktualisiert`, p:'Jedes Mal mit kurzer Spannung, was wohl als Nächstes kommt.'},
+    {bg:GR.teal, em:'♾️', h:`${s.fillerSeen} Beiträge`, p:'hast du dir im Endlos-Feed unter deinen Aufgaben angeschaut.'}
+  ]}, null, null);
+}
+
+/* ---------- Video von Lukas ---------- */
+const LUKAS_CMTS = [
+  ['kev1n','😂😂😂 Kapuze auf beim Essen, der Style'],
+  ['jessi_04','Ich find das nicht witzig. Setzt euch halt mal zu ihm.'],
+  ['tobi_bayreuth','der isst echt jeden Tag allein lol'],
+  ['elias.bt','Wer filmt sowas? Löscht das. Man darf niemanden ohne Erlaubnis filmen und posten.'],
+  ['yannik.k','Bro hat mehr Freunde im Brot als im echten Leben 💀'],
+  ['leonie.mrk','Der tut mir ehrlich leid 😔'],
+  ['sophie.r','@e10a.real das ist Mobbing, nicht lustig.'],
+  ['kev1n','chillt mal, ist doch nur Spaß'],
+  ['felix.lng','🤣🤣 Tag 48 kommt morgen oder?'],
+  ['annika.m','Vielleicht will er einfach seine Ruhe. Trotzdem: Video ohne Erlaubnis geht gar nicht.']
+];
+function lukasScene(){
+  const sk='#f1d3bd', sh='#44474d', hc='#3a2a1e';
+  return `<svg class="scene" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="lkw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd6de"/><stop offset="1" stop-color="#a9b2bd"/></linearGradient><filter id="lkb"><feGaussianBlur stdDeviation="4"/></filter></defs>
+  <rect width="400" height="500" fill="url(#lkw)"/>
+  <rect x="20" y="30" width="110" height="120" rx="4" fill="#eef3f8" opacity=".8"/><rect x="145" y="30" width="110" height="120" rx="4" fill="#eef3f8" opacity=".8"/><rect x="270" y="30" width="110" height="120" rx="4" fill="#eef3f8" opacity=".8"/>
+  <rect y="250" width="400" height="250" fill="#8f9aa6"/>
+  <g filter="url(#lkb)" opacity=".85">
+    <rect x="10" y="232" width="120" height="10" fill="#7a6450"/>
+    <circle cx="35" cy="190" r="13" fill="#d9b38c"/><rect x="22" y="204" width="26" height="30" rx="9" fill="#b5523b"/>
+    <circle cx="72" cy="186" r="13" fill="#8d5a3b"/><rect x="59" y="200" width="26" height="34" rx="9" fill="#3b6ea5"/>
+    <circle cx="108" cy="190" r="13" fill="#f1cfa7"/><rect x="95" y="204" width="26" height="30" rx="9" fill="#e0a43a"/>
+  </g>
+  <g transform="translate(140 138) scale(2.4)">
+    <path d="M21 64C17 30 31 13 50 13C69 13 83 30 79 64L70 76L30 76Z" fill="${sh}"/>
+    <path d="M12 100C12 80 29 71 50 71C71 71 88 80 88 100Z" fill="${sh}"/>
+    <path d="M40 71L50 82L60 71" fill="none" stroke="#0003" stroke-width="2"/>
+    <rect x="43" y="62" width="14" height="12" rx="4" fill="${sk}"/>
+    <ellipse cx="30" cy="49" rx="4" ry="6" fill="${sk}"/><ellipse cx="70" cy="49" rx="4" ry="6" fill="${sk}"/>
+    <ellipse cx="50" cy="46" rx="20" ry="23" fill="${sk}"/>
+    <path d="M34 36C36 28 43 26 50 26C57 26 64 28 66 36C60 32 40 32 34 36Z" fill="${hc}"/>
+    <path d="M38 41L46 41 M54 41L62 41" stroke="${hc}" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <circle cx="42" cy="48" r="2.3" fill="#2a211b"/><circle cx="58" cy="48" r="2.3" fill="#2a211b"/>
+    <path d="M50 49L48 55L51 55" stroke="#00000040" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <path d="M44 60Q50 59 56 60" stroke="#7a3f33" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+  <rect x="-20" y="352" width="440" height="22" fill="#b08a64"/><rect x="-20" y="374" width="440" height="126" fill="#7b6249"/>
+  <rect x="190" y="338" width="90" height="14" rx="3" fill="#d5dbe1"/><circle cx="212" cy="336" r="10" fill="#e8d3a8"/><rect x="240" y="330" width="22" height="9" rx="3" fill="#c96b3b"/>
+  <rect x="122" y="322" width="12" height="30" rx="3" fill="#8ec5e8" opacity=".9"/>
+  <g class="lk-arm"><rect x="312" y="318" width="18" height="62" rx="9" fill="${sh}"/><circle cx="321" cy="380" r="8" fill="${sk}"/><rect x="307" y="382" width="28" height="13" rx="5" fill="#e3c38c"/><rect x="307" y="386" width="28" height="4" fill="#7fb069"/></g>
+  </svg>`;
+}
+function renderLukasPost(p){
+  const L = state.lukas || {}; const liked = state.liked[p.id]; const all = state.ui_lkAll;
+  const cm = all ? LUKAS_CMTS : LUKAS_CMTS.slice(0,3);
+  return `<article class="post" id="post-${p.id}">
+   <div class="ph"><span class="av" style="background:${GR.dark}">🎬</span><div><div class="nm">e10a.real</div><div class="sub">Reels · Original-Audio</div></div><button class="more" data-act="menu" data-p="${p.id}" aria-label="Optionen">···</button></div>
+   <div class="reel" data-reel="lukas" style="background:#2a2d36">${lukasScene()}
+     <div class="fr on">wenn du in der Pause niemanden hast 💀</div><div class="fr">Tag 47 😂</div><div class="fr">#einsam #mittagspause</div>
+     <div class="rplay">▶</div><div class="rmeta">▶ 2.318 Aufrufe</div><div class="rsnd">🔇</div><div class="rbar"></div>
+     ${L.reported?`<div class="reported"><div style="font-size:30px">🚩</div><b>Du hast diesen Beitrag gemeldet</b>Danke. Wir prüfen den Beitrag.</div>`:''}</div>
+   <div class="acts"><button data-act="like" data-p="${p.id}" class="${liked?'liked':''}" aria-label="Gefällt mir">${HEART}</button><button data-act="lkfocus">${ICM}</button><button>${ISEND}</button><span class="sv">${ISAVE}</span></div>
+   <div class="likes">Gefällt ${(214 + (liked?1:0)).toLocaleString('de-DE')} Mal</div>
+   <div class="cap"><b>e10a.real</b> Mittagspause an der Berufsschule 😂😂 <span class="ht">#einsam #mensa #fürdich</span></div>
+   <div class="cmts">${cm.map(([u,t])=>`<div class="c"><b>${u}</b> ${t}</div>`).join('')}
+     ${L.comment?`<div class="c"><b>${esc(first().toLowerCase())}</b> ${esc(L.comment)}</div>`:''}
+     ${all?'':`<button class="more-c" data-act="lkall">Alle 34 Kommentare ansehen</button>`}</div>
+   ${L.comment?'':`<div class="optc"><input id="lkIn" placeholder="Kommentieren …" maxlength="500" aria-label="Kommentar"><button data-act="lkpost" disabled>Posten</button></div>`}
+   <div class="time">vor 3 Stunden</div></article>`;
+}
+
+/* ---------- Beitragsmenü & Melden ---------- */
+const REPORT_REASONS = ['Mobbing oder Belästigung','Verletzung der Privatsphäre (Person ohne Einwilligung gefilmt)','Hassrede oder Beleidigung','Gewalt oder gefährliche Inhalte','Etwas anderes'];
+function sheet(html){ const L = $('#layer'); L.insertAdjacentHTML('beforeend', `<div class="sheet-bg" id="sheetBg"><div class="sheet" role="dialog">${'<div class="grab"></div>' + html}</div></div>`); $('#sheetBg').addEventListener('click', e => { if (e.target.id === 'sheetBg') closeSheet(true); }); }
+let sheetCtx = null;
+function closeSheet(aborted){ const s = $('#sheetBg'); if (s) s.remove(); if (aborted && sheetCtx && sheetCtx.reporting && sheetCtx.pid === LUKAS_PID){ state.lukas.reportAborted = (state.lukas.reportAborted||0) + 1; save(); } sheetCtx = null; }
+const LUKAS_PID = 'd14v_0';
+function openMenu(pid){
+  if (pid === LUKAS_PID){ state.lukas.menuOpened = (state.lukas.menuOpened||0) + 1; save(); }
+  sheetCtx = {pid};
+  const already = pid === LUKAS_PID ? state.lukas.reported : state.reports[pid];
+  sheet(`${already?'<p class="sub">Du hast diesen Beitrag bereits gemeldet.</p>':'<button class="srow red" data-sh="report">Melden</button>'}
+    <button class="srow" data-sh="ni">Nicht interessiert</button><button class="srow" data-sh="link">Link kopieren</button><button class="srow" data-sh="about">Infos zu diesem Konto</button><button class="srow" data-sh="cancel" style="border:0">Abbrechen</button>`);
+  $('#sheetBg').querySelectorAll('[data-sh]').forEach(b => b.onclick = () => {
+    const a = b.dataset.sh;
+    if (a === 'report'){ closeSheet(); openReport(pid); }
+    else if (a === 'ni'){ closeSheet(); toast('Du siehst weniger Beiträge wie diesen.'); }
+    else if (a === 'link'){ closeSheet(); toast('Link kopiert.'); }
+    else if (a === 'about'){ closeSheet(); toast(pid===LUKAS_PID ? 'Konto seit 3 Wochen aktiv · 41 Follower' : 'Konto seit 2019 aktiv'); }
+    else closeSheet();
+  });
+}
+function openReport(pid){
+  sheetCtx = {pid, reporting:true, reason:null};
+  sheet(`<h3>Melden</h3><p class="sub">Warum meldest du diesen Beitrag? Deine Meldung ist anonym, außer bei Verletzungen geistigen Eigentums.</p>
+    ${REPORT_REASONS.map((r,k)=>`<button class="srow" data-rr="${k}">${r}</button>`).join('')}
+    <div style="margin-top:14px;font-weight:700;font-size:14.5px">Begründe deine Meldung</div>
+    <p class="sub" style="text-align:left;margin:4px 0 8px">Was genau ist an diesem Beitrag problematisch?</p>
+    <textarea class="ta" id="rpTa" placeholder="Deine Begründung …" maxlength="1500"></textarea>
+    <div class="cnt"><span id="rpCn">${cntTxt(0,20)}</span></div>
+    <button class="btn full" style="margin-top:10px;background:#E5484D" id="rpGo" disabled>Meldung absenden</button>
+    <button class="srow" id="rpX" style="text-align:center;border:0">Abbrechen</button>`);
+  const ok = () => { const n = $('#rpTa').value.trim().length; $('#rpCn').innerHTML = cntTxt(n, 20); $('#rpGo').disabled = !(sheetCtx.reason!=null && n >= 20); };
+  $('#sheetBg').querySelectorAll('[data-rr]').forEach(b => b.onclick = () => { sheetCtx.reason = +b.dataset.rr; $('#sheetBg').querySelectorAll('[data-rr]').forEach(x=>x.classList.toggle('sel', x===b)); ok(); });
+  $('#rpTa').addEventListener('input', ok);
+  $('#rpX').onclick = () => closeSheet(true);
+  $('#rpGo').onclick = () => {
+    const rec = {reason:REPORT_REASONS[sheetCtx.reason], text:$('#rpTa').value.trim(), t:Date.now()};
+    if (pid === LUKAS_PID){ state.lukas.reported = rec; } else state.reports[pid] = rec;
+    state.stats.reports = (state.stats.reports||0) + 1;
+    save(true); sheetCtx = null; $('#sheetBg').remove();
+    sheet(`<div style="text-align:center;padding:10px 0 6px"><div style="font-size:42px">✅</div><h3>Danke für deine Meldung</h3><p class="sub">Wir prüfen den Beitrag und melden uns, sobald es Neuigkeiten gibt. Rückmeldungen wie deine helfen, die Community sicher zu halten.</p></div><button class="btn full" id="rpOk">Fertig</button>`);
+    $('#rpOk').onclick = () => closeSheet();
+    if (pid === LUKAS_PID){ const P = BLKP[LUKAS_PID]; if (P) rerenderPost(P); }
+    else { const f = document.querySelector(`[data-f="${pid.slice(1)}"]`); if (f) f.style.opacity = .35; }
+  };
+}
+
+/* ---------- Suche & Entdecken ---------- */
+let exploreN = 0;
+function exploreTile(){
+  const i = 5000 + exploreN++; const k = exploreN;
+  const big = k % 10 === 3;
+  if (k % 4 === 2){ const R = REELS[k % REELS.length]; return `<button class="tile${big?' big':''}" data-act="xopen" data-x="${i}" style="background:${R.bg}"><span style="font-size:40px">${R.e}</span><span class="rl">▶</span></button>`; }
+  return `<button class="tile${big?' big':''}" data-act="xopen" data-x="${i}" style="background:${FGR[k%FGR.length]}">${FEMO[k%FEMO.length]}<img src="${imgURL(i,300,300)}" alt="" loading="lazy" onerror="this.remove()"></button>`;
+}
+function searchIndex(){
+  const acc = Object.entries(AU).map(([k,a]) => ({k, n:a.n, sub:a.sub, own:true}));
+  acc.push({k:'e10a', n:'e10a.real', sub:'Reels', own:true});
+  FACC.forEach((n,i) => acc.push({k:'f:'+i, n, sub:'Vorgeschlagen für dich'}));
+  const posts = [];
+  state.delivered.forEach(id => FLOW.find(x=>x.id===id).posts.forEach(p => {
+    const txt = stripTags([p.vis?.h, p.vis?.p, p.cap, ...p.blocks.map(b=>b.q||'')].join(' ').replace(/\{first\}/g, first()));
+    posts.push({p, txt: p.video ? 'Mittagspause an der Berufsschule #einsam #mensa e10a.real Lukas Video' : txt});
+  }));
+  return {acc, posts};
+}
+const TAGS = ['#medienkonsum','#sucht','#dopamin','#doomscrolling','#fürdich','#thatgirl','#morningroutine','#einsam','#mensa','#studium','#reels','#lernen','#fomo','#phubbing'];
+function openSearch(q0){
+  state.stats.searchOpens = (state.stats.searchOpens||0) + 1; save();
+  const L = $('#layer'); exploreN = 0; exploreActive = true;
+  L.innerHTML = `<div class="ov" id="xov"><div class="sbar"><input id="sIn" type="search" placeholder="Suchen" autocomplete="off" value="${esc(q0||'')}" aria-label="Suchen"><button class="x" id="sX">Abbrechen</button></div><div class="ovb" id="sBody" style="padding:0"></div></div>`;
+  const body = $('#sBody'), inp = $('#sIn');
+  const grid = () => { body.innerHTML = `<div class="res"><h5>Beliebt</h5>${TAGS.slice(0,8).map(t=>`<button class="tagchip" data-act="stag" data-t="${t}">${t}</button>`).join('')}</div><div class="grid" id="xgrid"></div><div id="xsent" style="height:40px"></div>`; moreTiles(24); xio.observe($('#xsent')); };
+  const run = () => {
+    const q = inp.value.trim().toLowerCase().replace(/^#/,'');
+    if (!q){ grid(); return; }
+    clearTimeout(run._t); run._t = setTimeout(() => { state.stats.searches = (state.stats.searches||0) + 1; save(); }, 900);
+    const ix = searchIndex();
+    const acc = ix.acc.filter(a => a.n.toLowerCase().includes(q) || (a.sub||'').toLowerCase().includes(q)).slice(0,8);
+    const tags = TAGS.filter(t => t.includes(q));
+    const posts = ix.posts.filter(x => x.txt.toLowerCase().includes(q)).slice(0,12);
+    body.innerHTML = `<div class="res">
+      ${acc.length?`<h5>Konten</h5>${acc.map(a=>`<button class="racc" data-act="sacc" data-k="${a.k}">${a.k.startsWith('f:')?`<span class="av" style="width:44px;height:44px;background:${FGR[+a.k.slice(2)%FGR.length]}">${FEMO[+a.k.slice(2)]}</span>`:(a.k==='e10a'?`<span class="av" style="width:44px;height:44px;background:${GR.dark}">🎬</span>`:avHTML(a.k,44))}<span><span class="t">${a.n}</span><br><span class="s">${a.sub||''}</span></span></button>`).join('')}`:''}
+      ${tags.length?`<h5>Hashtags</h5>${tags.map(t=>`<button class="tagchip" data-act="stag" data-t="${t}">${t}</button>`).join('')}`:''}
+      ${posts.length?`<h5>Beiträge in deinem Feed</h5>${posts.map(x=>`<button class="rpost" data-act="spost" data-p="${x.p.id}"><span class="mini" style="background:${x.p.vis?.bg || (x.p.video?GR.dark:GR.ind)}">${x.p.video?'🎬':(x.p.vis?.em||'📄').slice(0,2)}</span><span class="tx"><b>${x.p.video?'e10a.real':AU[x.p.a].n}</b> ${esc(x.txt.slice(0,110))}…</span></button>`).join('')}`:''}
+      ${!acc.length && !tags.length && !posts.length ? `<p style="color:var(--mut);padding:20px 0;text-align:center">Keine Ergebnisse für „${esc(inp.value.trim())}“.</p>` : ''}
+    </div><h5 style="margin:14px 12px 6px;font-size:13px;color:var(--mut)">Das könnte dir auch gefallen</h5><div class="grid" id="xgrid"></div><div id="xsent" style="height:40px"></div>`;
+    moreTiles(12); xio.observe($('#xsent'));
+  };
+  inp.addEventListener('input', run);
+  $('#sX').onclick = () => { exploreActive = false; L.innerHTML = ''; };
+  run(); if (!q0) setTimeout(()=>inp.focus(), 50);
+}
+let exploreActive = false;
+function moreTiles(n){ const g = $('#xgrid'); if (!g) return; let h = ''; for (let k=0;k<n;k++) h += exploreTile(); g.insertAdjacentHTML('beforeend', h); }
+const xio = new IntersectionObserver(es => { if (es[0].isIntersecting) moreTiles(12); }, {rootMargin:'600px'});
+function openExplorePost(x){
+  state.stats.exploreOpens = (state.stats.exploreOpens||0) + 1; save();
+  const keep = fillerN; fillerN = x; let html = makeFiller() + makeFiller() + makeFiller(); fillerN = keep;
+  $('#layer').insertAdjacentHTML('beforeend', `<div class="ov" id="xpost" style="z-index:35"><div class="ovh"><button class="x" data-act="xback" aria-label="Zurück">‹</button><span class="tt">Entdecken</span></div><div class="ovb" style="padding:0">${html}<div class="loadmore">${$('#reel').outerHTML.replace('id="reel"','')}</div></div></div>`);
+  const ov = $('#xpost'); bindFillerCarousels(ov); observeReels(ov);
+  let n = x + 3; ov.querySelector('.ovb').addEventListener('scroll', function(){ if (this.scrollTop + this.clientHeight > this.scrollHeight - 700){ const k = fillerN; fillerN = n; const h2 = makeFiller() + makeFiller(); n += 2; fillerN = k; this.querySelector('.loadmore').insertAdjacentHTML('beforebegin', h2); bindFillerCarousels(ov); observeReels(ov); state.stats.exploreOpens++; } });
+}
+function openAccount(k){
+  let name, em, bg, sub, tiles = '', own = false, posts = [];
+  if (k.startsWith('f:')){ const i = +k.slice(2); name = FACC[i]; em = FEMO[i]; bg = FGR[i%FGR.length]; sub = 'Content Creator'; }
+  else if (k === 'e10a'){ name = 'e10a.real'; em = '🎬'; bg = GR.dark; sub = 'unsere klasse, unser chaos 😂'; posts = state.delivered.includes('d14v') ? [BLKP[LUKAS_PID]] : []; own = true; }
+  else { const a = AU[k]; name = a.n; sub = a.sub; em = a.logo ? '💬' : (a.e && a.e.length < 3 && /[A-Z]/.test(a.e) ? '📷' : a.e); bg = a.c ? `linear-gradient(140deg,${a.c[0]},${a.c[1]})` : GR.ind; own = true; posts = state.delivered.flatMap(id => FLOW.find(x=>x.id===id).posts).filter(p => p.a === k); }
+  if (own) tiles = posts.map(p => `<button class="tile" data-act="spost" data-p="${p.id}" style="background:${p.vis?.bg || GR.dark}">${p.video?'🎬':(p.vis?.em||'📄')}</button>`).join('');
+  let extra = ''; for (let j=0;j<(own?3:12);j++) extra += `<button class="tile" data-act="xopen" data-x="${7000 + j + name.length*31}" style="background:${FGR[j%FGR.length]}">${em}<img src="${imgURL(name+j,300,300)}" alt="" loading="lazy" onerror="this.remove()"></button>`;
+  const avatar = (k.startsWith('f:') || k==='e10a') ? `<span class="av" style="width:80px;height:80px;font-size:36px;background:${bg}">${em}</span>` : avHTML(k,80);
+  const fol = state.follows?.[k];
+  $('#layer').insertAdjacentHTML('beforeend', `<div class="ov" id="aov" style="z-index:36"><div class="ovh"><button class="x" data-act="aback" aria-label="Zurück">‹</button><span class="tt">${name}</span></div><div class="ovb" style="padding:0">
+    <div class="aprof">${avatar}<div class="n"><span><b>${posts.length + (own?3:12)}</b>Beiträge</span><span><b>${k==='lena'?'312 Tsd.':k==='e10a'?'41':(1200 + name.length*977).toLocaleString('de-DE')}</b>Follower</span><span><b>${180 + name.length*13}</b>Gefolgt</span></div></div>
+    <div class="abio"><b>${name}</b>${esc(sub||'')}</div>
+    <button class="btn ${fol?'ghost':''} fbtn" data-act="follow" data-k="${k}">${fol?'Gefolgt':'Folgen'}</button>
+    <div class="grid">${tiles}${extra}</div></div></div>`);
+}
+
+/* ---------- Direktnachricht ---------- */
+async function openDM(id){
+  const b = BLK[id].b, L = $('#layer');
+  const done = state.done[id];
+  L.innerHTML = `<div class="ov"><div class="ovh"><button class="x" id="dmX" aria-label="Zurück">‹</button>${avHTML(b.a,32)}<span class="tt">${AU[b.a].n}</span></div><div class="chat" id="chat"></div><div class="compose hidden" id="cmp"></div></div>`;
+  $('#dmX').onclick = () => { L.innerHTML = ''; };
+  const chat = $('#chat');
+  const add = (txt, out) => { chat.insertAdjacentHTML('beforeend', `<div class="msg ${out?'out':'in'}">${out?esc(txt):T(txt)}</div>`); chat.scrollTop = chat.scrollHeight; };
+  if (done){ b.msgs.forEach(m=>add(m)); add(state.ans[id], true); add(b.after); return; }
+  for (const m of b.msgs){
+    chat.insertAdjacentHTML('beforeend', `<div class="typing" id="typ"><i></i><i></i><i></i></div>`); chat.scrollTop = chat.scrollHeight;
+    await sleep(Math.min(500 + m.length*18, 1800));
+    const ty = $('#typ'); if (!ty) return; ty.remove(); add(m); vib(6);
+  }
+  const cmp = $('#cmp'); if (!cmp) return;
+  const draft = state.ans['_draft_'+id] || '';
+  cmp.classList.remove('hidden');
+  cmp.innerHTML = `${b.q?`<div style="font-size:12.5px;color:var(--mut);margin-bottom:6px">${b.q}</div>`:''}<textarea class="ta" id="dmTa" placeholder="Nachricht schreiben …">${esc(draft)}</textarea><div class="cnt"><span id="dmCn">${cntTxt(draft.trim().length, b.min)}</span><button class="btn" id="dmSend" ${draft.trim().length>=b.min?'':'disabled'}>Senden</button></div>`;
+  const ta = $('#dmTa');
+  ta.addEventListener('input', () => { const n = ta.value.trim().length; $('#dmCn').innerHTML = cntTxt(n, b.min); $('#dmSend').disabled = n < b.min; state.ans['_draft_'+id] = ta.value; clearTimeout(ta._s); ta._s = setTimeout(()=>save(),600); });
+  $('#dmSend').onclick = async () => {
+    const v = ta.value.trim(); if (v.length < b.min) return;
+    cmp.classList.add('hidden'); add(v, true);
+    complete(id, v);
+    chat.insertAdjacentHTML('beforeend', `<div class="typing" id="typ"><i></i><i></i><i></i></div>`); chat.scrollTop = chat.scrollHeight;
+    await sleep(1300); const ty = $('#typ'); if (ty){ ty.remove(); add(b.after); }
+  };
+}
+$('#btnDm').addEventListener('click', () => {
+  const d = currentDrop(); const b = d && d.posts.flatMap(p=>p.blocks).find(x=>x.t==='dm');
+  if (b) openDM(b.id); else toast('Keine neuen Nachrichten.');
+});
+
+/* ---------- Timer ---------- */
+function openTimer(id){
+  const L = $('#layer'); const total = BLK[id].b.sec;
+  const T0 = Date.now(); let peeks = 0, lastPeek = 0, iv;
+  const end = T0 + total*1000;
+  L.innerHTML = `<div class="ov dark" id="tov"><div class="timer"><div style="font-size:48px">📵</div><div class="big" id="tbig">3:00</div><p>Leg dein Handy jetzt mit dem Display nach unten weg. Nichts tun. Nur wahrnehmen.</p><div class="peek" id="tpeek"></div><button class="btn ghost" id="tAbort" style="margin-top:20px;background:rgba(255,255,255,.12);color:#fff">Abbrechen</button></div></div>`;
+  const peek = () => { const now = Date.now(); if (now - lastPeek > 2500 && now < end){ peeks++; lastPeek = now; $('#tpeek') && ($('#tpeek').textContent = `Zwischendurch hingeschaut: ${peeks}×`); } };
+  $('#tov').addEventListener('pointerdown', e => { if (e.target.id !== 'tAbort') peek(); });
+  const vis = () => { if (document.visibilityState === 'visible') peek(); };
+  document.addEventListener('visibilitychange', vis);
+  const stop = () => { clearInterval(iv); document.removeEventListener('visibilitychange', vis); };
+  $('#tAbort').onclick = () => { stop(); state.stats.peeks += peeks; save(); L.innerHTML = ''; toast('Abgebrochen. Du kannst den Timer jederzeit neu starten.'); };
+  iv = setInterval(() => {
+    const left = Math.max(0, Math.ceil((end - Date.now())/1000));
+    const el = $('#tbig'); if (el) el.textContent = `${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+    if (left <= 0){
+      stop(); vib([200,100,200]);
+      try { const ac = new (window.AudioContext||window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 660; g.gain.value = .08; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + .35); } catch(e){}
+      state.stats.peeks += peeks;
+      L.innerHTML = `<div class="ov dark"><div class="timer"><div style="font-size:56px">✅</div><div class="big" style="font-size:44px">Geschafft</div><p>Du hast ${peeks===0?'kein einziges Mal':peeks+' Mal'} zwischendurch aufs Display getippt oder bist zurückgekommen.</p><button class="btn g" id="tOk">Zurück und reflektieren</button></div></div>`;
+      $('#tOk').onclick = () => { L.innerHTML = ''; complete(id, {peeks}); setTimeout(()=>{ const el = document.getElementById('blk-c_timer'); el && el.scrollIntoView({behavior:'smooth', block:'center'}); }, 300); };
+    }
+  }, 250);
+}
+
+/* ---------- Spielautomat ---------- */
+let slotBusy = false;
+async function pullSlot(){
+  if (slotBusy) return; slotBusy = true;
+  const A = state.ans.slot || {pulls:0, hearts:0};
+  const reels = $('#reels'); reels.classList.add('roll');
+  const sym = ['❤️','⭐','🎁','💎','🍀','🔔','✨'];
+  const spin = setInterval(() => reels.querySelectorAll('div').forEach(d => d.textContent = sym[rint(0,sym.length-1)]), 80);
+  $('#slotmsg').textContent = '…';
+  await sleep(rnd(700, 1400));
+  clearInterval(spin); reels.classList.remove('roll');
+  const r = Math.random(); let win = 0, msg, show;
+  if (r < .06){ win = 50; show = ['💎','💎','💎']; msg = 'JACKPOT! +50 ❤️'; vib([30,40,30,40,80]); }
+  else if (r < .3){ win = rint(3,12); show = ['❤️','❤️', sym[rint(1,6)]]; msg = `+${win} ❤️`; vib(25); }
+  else if (r < .45){ win = 1; show = ['⭐','❤️','🍀']; msg = '+1 ❤️'; }
+  else { show = [sym[rint(1,6)], sym[rint(1,6)], sym[rint(1,6)]]; if (show[0]===show[1]) show[1] = '🔔'; msg = ['Knapp daneben!','Fast! Nochmal?','Nichts. Beim nächsten Mal bestimmt …'][rint(0,2)]; }
+  reels.querySelectorAll('div').forEach((d,k) => d.textContent = show[k]);
+  A.pulls++; A.hearts += win; state.ans.slot = A; state.stats.slotPulls = A.pulls; save();
+  slotBusy = false;
+  rerenderPost(BLK.slot.p);
+  $('#slotmsg').textContent = msg; $('#reels').querySelectorAll('div').forEach((d,k)=>d.textContent = show[k]);
+}
+
+/* ---------- Aktivität & Profil ---------- */
+$('#btnAct').addEventListener('click', () => {
+  state.unread = 0; save(); updateChrome();
+  const L = $('#layer');
+  L.innerHTML = `<div class="ov"><div class="ovh"><button class="x" id="aX" aria-label="Zurück">‹</button><span class="tt">Aktivität</span></div><div class="ovb">${state.activity.length ? state.activity.map(a=>`<div class="act"><span style="font-size:20px">❤️</span><span>${esc(a.text)}</span><span class="w">${ago(a.t)}</span></div>`).join('') : '<p style="color:var(--mut)">Noch keine Aktivität. Kommentiere Beiträge, dann tut sich hier etwas.</p>'}</div></div>`;
+  $('#aX').onclick = () => L.innerHTML = '';
+});
+const ago = t => { const s = (Date.now()-t)/1000; return s < 60 ? 'gerade' : s < 3600 ? Math.floor(s/60)+' Min.' : Math.floor(s/3600)+' Std.'; };
+$('#nMe').addEventListener('click', openProfile);
+$('#nHome').addEventListener('click', () => { $('#layer').innerHTML=''; feed.scrollTo({top:0, behavior:'smooth'}); });
+$('#nSearch').addEventListener('click', () => openSearch());
+['#nPlus','#nReels'].forEach(s => $(s).addEventListener('click', () => toast('Hier gibt’s heute nichts zu sehen. Dein Feed wartet 😉')));
+
+function openProfile(){
+  const L = $('#layer'); const pct = state.finished ? 100 : Math.round(state.delivered.length/FLOW.length*100);
+  const saveInfo = SB_ON ? (remoteErr ? '⚠️ Online-Sicherung gerade nicht erreichbar. Deine Antworten sind trotzdem auf diesem Gerät gespeichert, die App versucht es automatisch weiter.' : `☁️ Online gesichert${lastRemoteOk?' (zuletzt vor '+ago(lastRemoteOk)+')':''}. Mit deinem Code kannst du auf jedem Gerät weitermachen.`)
+    : '💾 Gespeichert in diesem Browser. Bitte nutze immer dasselbe Gerät und denselben Browser und lösche zwischendurch nicht den Verlauf.';
+  L.innerHTML = `<div class="ov"><div class="ovh"><button class="x" id="pX" aria-label="Zurück">‹</button><span class="tt">${esc(first().toLowerCase())}</span></div><div class="ovb"><div class="prof">
+   <div class="hd"><div class="bigav">${esc(first()[0]||'?').toUpperCase()}</div><div><div class="nm">${esc(state.name)}</div><div style="color:var(--mut);font-size:14px">Code: <b style="color:var(--ink);letter-spacing:.05em">${state.code}</b></div></div></div>
+   <div class="box"><h4>Fortschritt</h4><div class="pbar"><i style="width:${pct}%"></i></div>${pct} % · aktive Zeit ${fmtMin(state.stats.activeSec/60)}</div>
+   <div class="box" style="font-size:13.5px">${saveInfo}</div>
+   <div class="box"><h4>${state.finished?'Dein PDF':'PDF (Zwischenstand)'}</h4>
+     <p style="margin:0 0 10px">${state.finished?'Fertig! Erstelle jetzt dein PDF. '+UPLOAD_HINT:'Das vollständige PDF gibt es am Ende deines Feeds. Einen Zwischenstand kannst du jederzeit erstellen.'}</p>
+     ${state.done.sc?`<label class="sw" style="margin-bottom:12px"><input type="checkbox" id="incSC" ${state.includeSC?'checked':''}><span>Ergebnis meines Selbstchecks (Anzahl der Ja-Antworten) ins PDF aufnehmen. Ohne Haken erscheint nur meine Reflexion dazu.</span></label>`:''}
+     <button class="btn ${state.finished?'g':''} full" id="pdfBtn">${state.finished?'PDF erstellen':'Zwischenstand als PDF'}</button>
+     <p id="pdfMsg" style="margin:8px 0 0;font-size:13px;color:var(--mut)"></p></div>
+  </div></div></div>`;
+  $('#pX').onclick = () => L.innerHTML = '';
+  const inc = $('#incSC'); if (inc) inc.onchange = () => { state.includeSC = inc.checked; save(); };
+  $('#pdfBtn').onclick = makePDF;
+}
+
+/* ---------- PDF ---------- */
+function pdfSafe(s){
+  return String(s ?? '').replace(/[„“”]/g,'"').replace(/[‚‘’]/g,"'").replace(/[–—]/g,'-').replace(/…/g,'...').replace(/›/g,'>').replace(/[≠]/g,'ist nicht').replace(/ /g,' ')
+    .replace(/[^\x09\x0A\x0D\x20-\x7E -ÿ€]/gu,'').replace(/[ \t]{2,}/g,' ').trim();
+}
+const stripTags = h => String(h).replace(/<br\s*\/?>/g,'\n').replace(/<\/div>/g,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/\n{2,}/g,'\n').trim();
+function collectEntries(){
+  const out = [];
+  state.delivered.forEach(did => {
+    const d = FLOW.find(x=>x.id===did);
+    if (did === 'd14v'){ const L = state.lukas;
+      let a = `Angesehen: ${fmtSec(L.watchSec||0)} · Gefällt mir: ${state.liked[LUKAS_PID]?'ja':'nein'} · Eigener Kommentar: ${L.comment ? '"' + L.comment + '"' : 'keiner'}`;
+      a += L.reported ? `\nGEMELDET: Ja. Grund: ${L.reported.reason}\nBegründung: ${L.reported.text}` : `\nGEMELDET: Nein`;
+      if (!L.reported && L.menuOpened) a += ` (Menü am Beitrag ${L.menuOpened}x geöffnet${L.reportAborted ? ', Meldung begonnen und abgebrochen' : ''})`;
+      out.push({sec:d.sec, label:'Das Video von Lukas (Meldung war freiwillig, es gab keine Aufforderung)', q:'', a}); }
+    d.posts.forEach(p => {
+      const bl = [];
+      p.blocks.forEach(b => { bl.push(b); if (b.t==='story') b.slides.forEach(s => s.quiz && bl.push(s.quiz)); });
+      bl.forEach(b => {
+        if (!b.id || !state.done[b.id] || !(b.pdf || ['rc','sc','timer','hunt','slot'].includes(b.id))) return;
+        const A = state.ans[b.id]; let q = b.q || '', a = '';
+        if (b.t==='comment' || b.t==='dm') a = A;
+        else if (b.t!=='match' && b.opts && !Array.isArray(A)) a = `Deine Antwort: ${b.opts[A]}` + (b.correct!=null ? (A===b.correct ? ' (richtig)' : `\nAuflösung: ${b.opts[b.correct]}`) : '');
+        else if (b.t==='multi') { const ok = b.correct && JSON.stringify(A)===JSON.stringify(b.correct); a = `Deine Auswahl: ${A.map(i=>b.opts[i]).join('; ')}` + (b.correct ? (ok ? ' (vollständig richtig)' : `\nAuflösung: ${b.correct.map(i=>b.opts[i]).join('; ')}`) : ''); }
+        else if (b.t==='sort') a = b.items.map((it,i)=>`${it.s}: ${b.cats[A[i]]}${A[i]===it.c?' (passend)':' (Einschätzung: '+b.cats[it.c]+')'}`).join('\n');
+        else if (b.t==='match') a = b.rows.map((r,i)=>`${r.l}: ${b.opts[A[i]]}${A[i]===r.c?' (richtig)':' (passend: '+b.opts[r.c]+')'}`).join('\n');
+        else if (b.t==='slider') a = `Dein Tipp: ${fmtV(b,A)}. Tatsächlich: ${fmtV(b,b.correct)}.`;
+        else if (b.id==='rc') { q = 'Reality-Check Bildschirmzeit'; a = `Ø ${fmtMin(A.h*60+A.m)} pro Tag, ${A.pick} Entsperrungen (Schätzung zu Beginn: ${fmtMin(state.onb.estMin)}, ${state.onb.unlocks} Entsperrungen)`; }
+        else if (b.id==='sc') { q = 'Selbstcheck (Social Media Disorder Scale)'; const y = Object.values(A).filter(v=>v===1).length; a = state.includeSC ? `${y} von 9 Fragen mit Ja beantwortet.` : 'Ergebnis nicht freigegeben.'; }
+        else if (b.id==='timer') { q = 'Handy-weg-Experiment (3 Minuten)'; a = `Unterbrechungen: ${A.peeks}`; }
+        else if (b.id==='hunt') { q = 'Versteckter Beitrag (Doomscrolling)'; a = `${A.n} Beiträge in ${fmtSec(A.sec)} gescrollt. Erinnert: ${A.mem}`; }
+        else if (b.id==='slot') { q = 'Belohnungs-Automat'; a = `${A.pulls} Züge (Pflicht: 5), ${A.hearts} Herzen gewonnen`; }
+        out.push({sec:d.sec, label:b.pdf || q, q:stripTags(q), a:String(a)});
+      });
+    });
+  });
+  return out;
+}
+function makePDF(){
+  const msg = $('#pdfMsg');
+  if (!window.jspdf){ msg.textContent = 'Die PDF-Funktion lädt noch oder ist blockiert. Es öffnet sich stattdessen eine Druckansicht: Wähle dort „Als PDF sichern“.'; return printFallback(); }
+  try {
+    const { jsPDF } = window.jspdf; const doc = new jsPDF({unit:'mm', format:'a4'});
+    const W = 210, M = 18, CW = W - 2*M; let y = 0;
+    const need = h => { if (y + h > 282){ doc.addPage(); y = 18; } };
+    const txt = (s, size, style, color, gap) => { doc.setFont('helvetica', style||'normal'); doc.setFontSize(size); doc.setTextColor(...(color||[20,22,31])); const lines = doc.splitTextToSize(pdfSafe(s), CW); lines.forEach(l => { need(size*.42); doc.text(l, M, y); y += size*.42; }); y += (gap ?? 2); };
+    doc.setFillColor(59,63,216); doc.rect(0,0,W,34,'F'); doc.setFillColor(18,181,166); doc.rect(0,34,W,2,'F');
+    doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(19); doc.text('Medienkonsum und Sucht: Mein Feed-Protokoll', M, 16);
+    doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.text(pdfSafe(`Seminar Arbeitskunde · ${state.name} · Code ${state.code}`), M, 25);
+    y = 46;
+    const s = state.stats, rc = state.ans.rc;
+    txt(`Erstellt am ${new Date().toLocaleString('de-DE')} · ${state.finished ? 'vollständig bearbeitet' : 'ZWISCHENSTAND (' + Math.round(state.delivered.length/FLOW.length*100) + ' %)'} · aktive Bearbeitungszeit ${fmtMin(s.activeSec/60)}`, 9.5, 'normal', [107,112,128], 5);
+    const head = h => { need(14); y += 2; doc.setFillColor(243,244,248); doc.rect(M, y-5, CW, 8, 'F'); txt(h, 12, 'bold', [59,63,216], 3); };
+    head('Selbsteinschätzung zu Beginn');
+    const o = state.onb;
+    txt(`Geschätzte Bildschirmzeit: ${fmtMin(o.estMin)} pro Tag · Geschätzte Entsperrungen: ${o.unlocks} · Meistgenutzte App: ${o.app} · Erster Griff zum Handy: ${o.grab} · "Ich habe meinen Medienkonsum gut im Griff": ${o.control} von 5`, 10, 'normal', null, 2);
+    if (rc) txt(`Laut Handy: ${fmtMin(rc.h*60+rc.m)} pro Tag, ${rc.pick} Entsperrungen (Abweichung ${rc.h*60+rc.m-o.estMin >= 0 ? '+' : ''}${rc.h*60+rc.m-o.estMin} Min.)`, 10, 'bold', null, 3);
+    head('Mein Verhalten in der App');
+    [['Feed aktualisiert (runtergezogen)', s.pulls+'x'],['Gezogen, obwohl noch eine Aufgabe offen war', s.blockedPulls+'x'],['Vorgeschlagene Beiträge im Endlos-Feed angeschaut', String(s.fillerSeen)],['Zeit im Endlos-Feed', fmtSec(s.doomSec)],['Push-Nachrichten angetippt', `${s.notifTaps} von ${s.notifShown}`],['Züge am Belohnungs-Automaten (Pflicht: 5)', String(s.slotPulls)],['Likes verteilt / erhalten (simuliert)', `${s.likesGiven} / ${s.likesReceived}`],['Story-Slides angesehen', String(s.storySlides||0)],['Suchen / geöffnete Entdecken-Beiträge', `${s.searches||0} / ${s.exploreOpens||0}`],['Video von Lukas gemeldet', state.lukas.reported?'Ja':'Nein']]
+      .forEach(([k,v]) => { need(5); doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(20,22,31); doc.text(pdfSafe(k), M, y); doc.setFont('helvetica','bold'); doc.text(pdfSafe(v), W-M, y, {align:'right'}); y += 5.2; });
+    y += 2;
+    let cur = '';
+    collectEntries().forEach(e => {
+      if (e.sec !== cur){ cur = e.sec; head(e.sec); }
+      need(12);
+      txt(e.label, 10.5, 'bold', null, 0.6);
+      if (e.q && e.q !== e.label) txt(e.q, 9, 'italic', [107,112,128], 1);
+      txt(e.a || '(keine Angabe)', 10, 'normal', null, 4);
+    });
+    need(10); y += 4;
+    txt('Hinweis: Alle Konten, Likes und Push-Nachrichten in der App waren simuliert. Quellen der Zahlen: Bitkom (2025, 2026), Gloria Mark (UC Irvine), Hunt et al. (2018), PINTA-Studie (2011), BZgA Drogenaffinitätsstudie (2019), DAK/UKE Mediensuchtstudie (2025/26), Sherman et al. (2016), van den Eijnden et al. (2016), BIÖG Drogenaffinitätsstudie (2025), EKOCAN (2025, 2026), DGUV Vorschrift 1, Gardner und Steinberg (2005), Kotov u. a. (2010), Miller und Rollnick, Prochaska und DiClemente.', 8, 'normal', [107,112,128], 0);
+    const pages = doc.getNumberOfPages();
+    for (let i=1;i<=pages;i++){ doc.setPage(i); doc.setFontSize(8); doc.setTextColor(150,150,160); doc.text(`Seite ${i} von ${pages}`, W-M, 292, {align:'right'}); }
+    const fn = `Medienkonsum_Sucht_${pdfSafe(state.name).replace(/[^A-Za-z0-9äöüÄÖÜß]+/g,'_')}${state.finished?'':'_Zwischenstand'}.pdf`;
+    doc.save(fn);
+    msg.innerHTML = `PDF erstellt. Falls kein Download startet: <a href="#" id="pdfOpen">PDF in neuem Tab öffnen</a>.`;
+    $('#pdfOpen').onclick = ev => { ev.preventDefault(); window.open(doc.output('bloburl'), '_blank'); };
+  } catch(err){ console.error(err); msg.textContent = 'Das PDF konnte nicht erstellt werden. Es öffnet sich eine Druckansicht: Wähle dort „Als PDF sichern“.'; printFallback(); }
+}
+function printFallback(){
+  const w = window.open('', '_blank'); if (!w) { toast('Bitte erlaube Pop-ups für diese Seite.'); return; }
+  const ents = collectEntries(); let cur = '';
+  w.document.write(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Feed-Protokoll ${esc(state.name)}</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#14161F;line-height:1.5}h1{color:#3B3FD8;font-size:22px}h2{font-size:16px;background:#F3F4F8;padding:4px 8px;color:#3B3FD8}.l{font-weight:700;margin-top:10px}.q{color:#6B7080;font-style:italic;font-size:13px}.a{white-space:pre-wrap}</style></head><body><h1>Medienkonsum und Sucht: Mein Feed-Protokoll</h1><p>${esc(state.name)} · Code ${state.code} · ${new Date().toLocaleString('de-DE')}</p>${renderMirror('final').replace(/class="mir"/,'style="border:1px solid #ccc;padding:10px;border-radius:8px"')}${ents.map(e=>`${e.sec!==cur?(cur=e.sec,`<h2>${esc(e.sec)}</h2>`):''}<div class="l">${esc(e.label)}</div>${e.q&&e.q!==e.label?`<div class="q">${esc(e.q)}</div>`:''}<div class="a">${esc(e.a)}</div>`).join('')}<script>setTimeout(()=>print(),400)<\/script></body></html>`);
+  w.document.close();
+}
+
+/* ---------- Onboarding ---------- */
+function onb(html){ $('#layer').innerHTML = `<div class="onb"><div class="in">${html}</div></div>`; }
+function showWelcome(){
+  onb(`<div class="splash-logo">${logoSVG(92)}</div><h1>Medienkonsum und Sucht</h1>
+   <p>Eigenarbeit statt Präsenz, ca. 90 Minuten. Du bleibst dabei ganz du selbst: Alles, was du hier tust und schreibst, kommt aus deiner Perspektive.</p>
+   <p>Am Ende erstellst du ein PDF mit deinen Antworten und lädst es hoch. Du kannst jederzeit Pausen machen, die App merkt sich deinen Stand.</p>
+   <button class="btn g full" id="wNew">Neu starten</button>
+   <button class="btn ghost full" id="wCode">Ich habe schon einen Code</button>`);
+  $('#wNew').onclick = askName; $('#wCode').onclick = askCode;
+}
+function askCode(){
+  onb(`<h2>Mit deinem Code weitermachen</h2>${SB_ON?'<p>Gib deinen persönlichen Code ein, z. B. ABCD-1234.</p><input type="text" id="cIn" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX"><div class="err" id="cErr"></div><button class="btn g full" id="cGo">Fortsetzen</button>':'<p>Das Fortsetzen per Code ist nur möglich, wenn die Online-Speicherung eingerichtet ist. Dein Stand liegt in dem Browser, in dem du begonnen hast. Öffne die App bitte dort.</p>'}<button class="btn ghost full" id="cBack">Zurück</button>`);
+  $('#cBack').onclick = showWelcome;
+  if (!SB_ON) return;
+  $('#cGo').onclick = async () => {
+    const c = normCode($('#cIn').value); $('#cErr').textContent = '';
+    if (c.length !== 9){ $('#cErr').textContent = 'Der Code hat 8 Zeichen, z. B. ABCD-1234.'; return; }
+    $('#cGo').disabled = true; $('#cGo').textContent = 'Wird geladen …';
+    try { const r = await rpc('medien_get_progress', {p_code:c}); if (!r || !r.code) throw new Error('nf'); state = fixState(r); save(); $('#layer').innerHTML = ''; startFeed(); toast('Willkommen zurück, ' + first() + '!'); }
+    catch(e){ $('#cErr').textContent = e.message==='nf' ? 'Zu diesem Code wurde nichts gefunden. Prüfe die Schreibweise.' : 'Keine Verbindung. Prüfe dein Internet und versuche es erneut.'; $('#cGo').disabled = false; $('#cGo').textContent = 'Fortsetzen'; }
+  };
+}
+function askName(){
+  onb(`<div class="step">Schritt 1 von 7</div><h2>Wie heißt du?</h2><p>Vor- und Nachname. Er erscheint auf deinem PDF.</p><input type="text" id="nIn" autocomplete="name" placeholder="Vorname Nachname"><button class="btn g full" id="nGo" disabled>Weiter</button>`);
+  const i = $('#nIn'), g = $('#nGo'); i.focus();
+  i.oninput = () => g.disabled = i.value.trim().length < 3;
+  g.onclick = () => { state = newState(i.value.trim()); save(true); showCode(); };
+}
+function showCode(){
+  onb(`<div class="step">Schritt 2 von 7</div><h2>Dein persönlicher Code</h2><div class="codebox">${state.code}</div>
+   <p>${SB_ON?'Mit diesem Code kannst du jederzeit auf jedem Gerät weitermachen, auch wenn dein Browser zwischendurch gelöscht wird. <b>Mach jetzt einen Screenshot oder schreib ihn dir auf.</b>':'Dein Fortschritt wird automatisch in diesem Browser gespeichert. Bitte nutze immer dasselbe Gerät und denselben Browser. Notiere dir den Code trotzdem.'}</p>
+   <label class="chk"><input type="checkbox" id="cOk"> Ich habe meinen Code notiert</label><button class="btn g full" id="cNext" disabled>Weiter</button>`);
+  $('#cOk').onchange = e => $('#cNext').disabled = !e.target.checked;
+  $('#cNext').onclick = () => qEst();
+}
+function qEst(){
+  onb(`<div class="step">Schritt 3 von 7 · Profil einrichten</div><h2>Was schätzt du: Wie lange nutzt du dein Handy an einem durchschnittlichen Tag?</h2><p>Nicht nachschauen! Einfach aus dem Bauch heraus.</p><div class="rngv" id="eV">3 Std. 0 Min.</div><input class="rng" type="range" min="0" max="600" step="15" value="180" id="eR" aria-label="Geschätzte Bildschirmzeit"><button class="btn g full" id="eGo">Weiter</button>`);
+  $('#eR').oninput = e => $('#eV').textContent = fmtMin(+e.target.value);
+  $('#eGo').onclick = () => { state.onb.estMin = +$('#eR').value; save(); qChoice(4, 'Welche App nutzt du am meisten?', ['Instagram','TikTok','YouTube','WhatsApp','Snapchat','Reddit','Eine andere'], 'app', qGrab); };
+}
+function qChoice(n, q, opts, key, next){
+  onb(`<div class="step">Schritt ${n} von 7 · Profil einrichten</div><h2>${q}</h2>${opts.map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join('')}`);
+  document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { state.onb[key] = opts[+b.dataset.o]; save(); next(); });
+}
+function qGrab(){ qChoice(5, 'Wann greifst du morgens zum ersten Mal zum Handy?', ['Noch im Bett, direkt nach dem Wecker','In den ersten 15 Minuten','Nach dem Frühstück','Erst später am Vormittag'], 'grab', qUnlock); }
+function qUnlock(){
+  onb(`<div class="step">Schritt 6 von 7 · Profil einrichten</div><h2>Wie oft entsperrst du dein Handy an einem Tag?</h2><p>Wieder geschätzt.</p><div class="rngv" id="uV">50×</div><input class="rng" type="range" min="0" max="300" step="5" value="50" id="uR" aria-label="Geschätzte Entsperrungen"><button class="btn g full" id="uGo">Weiter</button>`);
+  $('#uR').oninput = e => $('#uV').textContent = e.target.value + '×';
+  $('#uGo').onclick = () => { state.onb.unlocks = +$('#uR').value; save(); qControl(); };
+}
+function qControl(){
+  onb(`<div class="step">Schritt 7 von 7 · Profil einrichten</div><h2>„Ich habe meinen Medienkonsum gut im Griff.“</h2><p>1 = trifft gar nicht zu, 5 = trifft voll zu</p><div style="display:flex;gap:8px">${[1,2,3,4,5].map(n=>`<button class="opt" style="text-align:center;font-size:20px" data-c="${n}">${n}</button>`).join('')}</div>`);
+  document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { state.onb.control = +b.dataset.c; save(true); ready(); });
+}
+function ready(){
+  onb(`<div class="splash-logo">${logoSVG(92)}</div><h1>Dein Feed ist bereit, ${esc(first())}.</h1><p>Lies, schau, antworte. Und achte nebenbei darauf, was die App mit dir macht.</p><button class="btn g full" id="rGo">Feed öffnen</button>`);
+  $('#rGo').onclick = () => { $('#layer').innerHTML = ''; startFeed(); };
+}
+
+/* ---------- Start ---------- */
+function startFeed(){
+  if (!state.delivered.length){ state.delivered.push(FLOW[0].id); state.step = 1; save(true); }
+  state.emptyPending = 0;
+  if (state.step >= 4 && !state.notifStart) scheduleNotif(rint(60,120)); else if (state.step >= 4) scheduleNotif(rint(60,140));
+  renderAll(); visFill.clear(); $('#fillers').innerHTML = ''; fillerN = 0; addFillers(8);
+  feed.scrollTo({top:0});
+  if (state.done.go && !dropComplete(currentDrop())){
+    const b = firstOpenBlock(currentDrop()); setTimeout(()=>{ const el = document.getElementById('blk-'+b.id); el && el.scrollIntoView({block:'center'}); }, 300);
+  }
+}
+(async function boot(){
+  const local = loadLocal();
+  if (local){
+    state = local; startFeed();
+    if (SB_ON){ try { const r = await rpc('medien_get_progress', {p_code:state.code}); if (r && r.updated > state.updated + 2000){ state = fixState(r); save(); startFeed(); toast('Neuerer Stand von einem anderen Gerät geladen.'); } else pushRemote(); } catch(e){} }
+  } else showWelcome();
+})();
+window.__ak = { get state(){ return state; }, FLOW, complete, deliverNext, dropComplete, currentDrop, makePDF, collectEntries };
+</script>
+</body>
+</html>
